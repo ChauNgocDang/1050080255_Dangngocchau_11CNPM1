@@ -1,0 +1,17 @@
+section,metric_name,model_or_scenario,value,secondary_value,p_value_holm,notes
+M1_ranking_stability,spearman_rho_mean,E2a_weight_perturbation__H_VRS_Full,0.998175,0.001039,,min=0.996992; tau_mean=0.987228; runs=150
+M1_ranking_stability,spearman_rho_mean,E2b_cve_bootstrap_subsample__B0_CVSS_Sum,0.994757,0.002909,,min=0.986466; tau_mean=0.968421; runs=150
+M1_ranking_stability,spearman_rho_mean,E2b_cve_bootstrap_subsample__B1_CVSS_Mean,0.953133,0.052912,,min=0.76391; tau_mean=0.890877; runs=150
+M1_ranking_stability,spearman_rho_mean,E2b_cve_bootstrap_subsample__H_VRS_Full,0.983789,0.017644,,min=0.930827; tau_mean=0.943368; runs=150
+M1_ranking_stability,spearman_rho_mean,E2c_epss_daily_jitter__H_VRS_Full,0.999168,0.000863,,min=0.996992; tau_mean=0.994175; runs=150
+M2_stress_test,score_drop_mean_hvrs_vs_b0,E3a_FP_HighCVSS_LowEPSS,3.845,10.6956,3.7089880334192985e-27,w_stat=6044.0; rank_biserial_r=-0.73227; significant_0_05=True
+M2_stress_test,score_drop_mean_hvrs_vs_b0,E3b_FP_FreshCVE_LowAge,2.2302,9.6069,4.897720344229169e-32,w_stat=4570.0; rank_biserial_r=-0.797564; significant_0_05=True
+M2_stress_test,score_drop_mean_hvrs_vs_b0,E3c_TP_HighRisk_Control,31.8019,11.1145,7.3001804701661175e-50,w_stat=0.0; rank_biserial_r=1.0; significant_0_05=True
+M2_discrimination_ratio,DR_a_E3c_over_E3a,H_VRS_Full_vs_B0_CVSS_Sum,8.271,1.0392,,B1_CVSS_Mean=1.0641
+M2_discrimination_ratio,DR_b_E3c_over_E3b,H_VRS_Full_vs_B0_CVSS_Sum,14.2598,1.1569,,B1_CVSS_Mean=1.2712
+M4_ablation,spearman_rho_vs_hvrs_full,A1_No_EPSS,0.945865,1.1,,kendall_tau=0.873684; max_abs_rank_diff=7; top5_jaccard=1.0
+M4_ablation,spearman_rho_vs_hvrs_full,A2_No_PatchAge,0.93985,1.1,,kendall_tau=0.852632; max_abs_rank_diff=7; top5_jaccard=1.0
+M4_ablation,spearman_rho_vs_hvrs_full,A3_No_Density,0.945865,1.2,,kendall_tau=0.831579; max_abs_rank_diff=5; top5_jaccard=1.0
+M4_ablation,spearman_rho_vs_hvrs_full,B0_CVSS_Sum,0.908271,1.8,,kendall_tau=0.778947; max_abs_rank_diff=6; top5_jaccard=1.0
+M4_ablation,spearman_rho_vs_hvrs_full,B1_CVSS_Mean,0.383459,4.2,,kendall_tau=0.231579; max_abs_rank_diff=14; top5_jaccard=1.0
+M5_scalability,wall_time_20_vendors_s,full_cohort_20,5.9802,6.3768,,rss_max_mb=167.61; ms_per_vendor=313.93; r_squared=0.941649

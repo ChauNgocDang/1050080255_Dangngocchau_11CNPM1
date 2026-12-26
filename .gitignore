@@ -1,0 +1,53 @@
+# Environment, Credentials & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+credentials.*
+
+# Python Virtual Environments, Bytecode & Test Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Heavy Databases / Raw Archives exceeding GitHub limits (>100 MB)
+*.sqlite
+*.sqlite3
+*.db
+**/data/raw/*
+!**/data/raw/.gitkeep
+*.gz
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Word / Office Temporary Lock Files
+~$*.doc
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+*.bak
+*.cache
+*.log
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

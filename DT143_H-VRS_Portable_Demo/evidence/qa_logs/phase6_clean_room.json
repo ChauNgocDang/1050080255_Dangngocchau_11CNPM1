@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "executed_at_utc": "2026-12-07T09:18:46.273517+00:00",
+  "python_executable": "venv_python",
+  "reference_e1_path": "results/raw/e1_core_models.json",
+  "copied_clean_items": [
+    "src/",
+    "scripts/",
+    "tests/",
+    "configs/",
+    "pyproject.toml",
+    "requirements.txt",
+    "data/manifest.json",
+    "data/sboms/",
+    "data/processed/"
+  ],
+  "copy_elapsed_s": 0.162,
+  "pipeline_run": {
+    "returncode": 0,
+    "elapsed_s": 3.817,
+    "stdout_tail": [
+      "│ v17_node_slim       │ language_runtimes  │   282 │          20 │        0 │     23.93 │     77.41 │   #13 -> #17   │",
+      "│ v09_mongo           │ databases          │   176 │          55 │        0 │      2.35 │     77.26 │   #20 -> #18   │",
+      "│ v18_golang_alpine   │ language_runtimes  │    38 │          47 │        0 │      4.22 │     69.13 │   #18 -> #19   │",
+      "│ v07_mysql           │ databases          │   149 │          39 │        0 │      7.51 │     52.16 │   #15 -> #20   │",
+      "└─────────────────────┴────────────────────┴───────┴─────────────┴──────────┴───────────┴───────────┴────────────────┘"
+    ]
+  },
+  "determinism_comparison": {
+    "vendor_count_ref": 20,
+    "vendor_count_clean": 20,
+    "max_abs_diff": 0.0,
+    "rank_mismatches": 0,
+    "per_model_max_diff": {
+      "H_VRS_Full": 0.0,
+      "B0_CVSS_Sum": 0.0,
+      "B1_CVSS_Mean": 0.0,
+      "A1_No_EPSS": 0.0,
+      "A2_No_PatchAge": 0.0,
+      "A3_No_Density": 0.0
+    },
+    "t_assessment_match": true
+  },
+  "pytest_run": {
+    "returncode": 0,
+    "elapsed_s": 2.299,
+    "summary_line": "======================== 29 passed, 1 warning in 1.78s ========================",
+    "test_lines": [
+      "tests/test_demo_api.py::test_overview_endpoint PASSED                    [  3%]",
+      "tests/test_demo_api.py::test_vendors_list_and_filtering PASSED           [  6%]",
+      "tests/test_demo_api.py::test_vendor_detail_and_404 PASSED                [ 10%]",
+      "tests/test_demo_api.py::test_evaluation_endpoint PASSED                  [ 13%]",
+      "tests/test_demo_api.py::test_what_if_simulator_and_validation PASSED     [ 17%]",
+      "tests/test_integration_pipeline.py::test_golden_end_to_end_fixture PASSED [ 20%]",
+      "tests/test_integration_pipeline.py::test_real_3_vendor_smoke_integration PASSED [ 24%]",
+      "tests/test_negative_security.py::test_malformed_or_empty_sbom_rejected PASSED [ 27%]",
+      "tests/test_negative_security.py::test_zero_cpe_package_flagged_explicitly PASSED [ 31%]",
+      "tests/test_negative_security.py::test_corrupted_feed_checksum_fails PASSED [ 34%]",
+      "tests/test_negative_security.py::test_missing_cvss_and_epss_not_silent_zero PASSED [ 37%]",
+      "tests/test_negative_security.py::test_cpe_version_range_boundary_enforcement PASSED [ 41%]",
+      "tests/test_negative_security.py::test_duplicate_packages_and_cves_deduplicated PASSED [ 44%]",
+      "tests/test_negative_security.py::test_boundary_zero_vuln_and_negative_age_guard PASSED [ 48%]",
+      "tests/test_negative_security.py::test_additive_explainability_and_config_lock PASSED [ 51%]",
+      "tests/test_negative_security.py::test_no_absolute_path_or_secret_in_outputs PASSED [ 55%]",
+      "tests/test_negative_security.py::test_future_cve_rejected_by_t_assessment_guard PASSED [ 58%]",
+      "tests/test_unit_scoring_and_matching.py::test_parse_cpe23_handles_escaped_colons PASSED [ 62%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[v1.22.5-1.22.5] PASSED [ 65%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[1:3.0.11-1~deb12u2-3.0.11] PASSED [ 68%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[3.1.4-r2-3.1.4] PASSED [ 72%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[2.4.58-1.el9-2.4.58] PASSED [ 75%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[1.2.3+dfsg1-1.2.3] PASSED [ 79%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[1.1.1w-1.1.1w] PASSED [ 82%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[*-] PASSED [ 86%]",
+      "tests/test_unit_scoring_and_matching.py::test_normalize_version_ecosystems[--] PASSED [ 89%]",
+      "tests/test_unit_scoring_and_matching.py::test_compare_versions_ordering PASSED [ 93%]",
+      "tests/test_unit_scoring_and_matching.py::test_matches_cpe_rule_exact_and_ranges PASSED [ 96%]",
+      "tests/test_unit_scoring_and_matching.py::test_patch_age_and_scoring_closed_form_math PASSED [100%]"
+    ]
+  },
+  "scoring_config_sha256": "57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7",
+  "isolated_temp_dir_cleaned": true,
+  "total_elapsed_s": 6.343,
+  "status": "PASS"
+}

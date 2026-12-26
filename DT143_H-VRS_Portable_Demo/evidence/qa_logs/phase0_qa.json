@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "Phase 0",
+  "project": "DT143-HVRS",
+  "executed_at_utc": "2026-12-06T19:49:22.441287+00:00",
+  "overall_status": "PASS",
+  "passed_count": 10,
+  "total_checks": 10,
+  "checks": [
+    {
+      "check_id": "P0-CHK-01",
+      "name": "Directory Structure",
+      "passed": true,
+      "details": "14/14 directories present"
+    },
+    {
+      "check_id": "P0-CHK-02",
+      "name": "Repo Scaffolding & Lockfile",
+      "passed": true,
+      "details": "Core files OK; requirements.txt contains 22 pinned packages"
+    },
+    {
+      "check_id": "P0-CHK-03",
+      "name": "Reference PDF (tyaf020.pdf)",
+      "passed": true,
+      "details": "Readable PDF, 10 pages, DOI verified on page 1"
+    },
+    {
+      "check_id": "P0-CHK-04",
+      "name": "configs/tools_lock.json Schema",
+      "passed": true,
+      "details": "syft=v1.57.2 digest=sha256:e97e20b6e6d1..."
+    },
+    {
+      "check_id": "P0-CHK-05",
+      "name": "artifacts/env_snapshot.json Schema",
+      "passed": true,
+      "details": "OS=Windows 11, Python=3.12.3, Docker=29.0.1, Syft=1.57.2"
+    },
+    {
+      "check_id": "P0-CHK-06",
+      "name": "configs/vendors_lock.json Schema",
+      "passed": true,
+      "details": "20 vendors across 4 groups ({'web_proxy': 5, 'databases': 5, 'infra_observability': 5, 'language_runtimes': 5})"
+    },
+    {
+      "check_id": "P0-CHK-07",
+      "name": "docs/replication_sheet.md Completeness",
+      "passed": true,
+      "details": "7/7 sections=True, DOI=True, CSMPA=True, limitations=6 (>=5)"
+    },
+    {
+      "check_id": "P0-CHK-08",
+      "name": "docs/research_scope.md Completeness",
+      "passed": true,
+      "details": "All RQs, hypotheses (H1-H3), and H-VRS math spec present"
+    },
+    {
+      "check_id": "P0-CHK-09",
+      "name": "Docker Syft Execution",
+      "passed": true,
+      "details": "docker run anchore/syft@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a -> syft v1.57.2 (expected 1.57.2)"
+    },
+    {
+      "check_id": "P0-CHK-10",
+      "name": "Screenshot Readability & Resolution",
+      "passed": true,
+      "details": "P0_01_repo_and_env.png:2880x1822, P0_02_replication_summary.png:2880x2100, P0_03_qa_phase0_pass.png:2880x1370"
+    }
+  ]
+}

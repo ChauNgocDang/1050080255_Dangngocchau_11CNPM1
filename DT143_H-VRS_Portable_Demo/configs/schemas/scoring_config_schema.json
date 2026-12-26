@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DT143 Locked Scoring Configuration Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "locked_at_phase",
+    "t_assessment_utc",
+    "random_seeds",
+    "defensive_policies",
+    "hvrs_parameters",
+    "weights",
+    "ablation_variants",
+    "sensitivity_perturbation",
+    "pre_registered_success_criteria"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "project": { "type": "string", "const": "DT143-HVRS" },
+    "locked_at_phase": { "type": "string", "const": "Phase 2" },
+    "t_assessment_utc": { "type": "string", "minLength": 10 },
+    "random_seeds": {
+      "type": "array",
+      "minItems": 5,
+      "items": { "type": "integer" }
+    },
+    "defensive_policies": {
+      "type": "object",
+      "required": [
+        "deduplicate_cves_per_vendor",
+        "missing_cvss_policy",
+        "missing_epss_policy",
+        "epss_priors_by_cvss_band",
+        "patch_age_source_field"
+      ],
+      "properties": {
+        "deduplicate_cves_per_vendor": { "type": "boolean", "const": true },
+        "missing_cvss_policy": { "type": "string", "minLength": 1 },
+        "missing_epss_policy": { "type": "string", "minLength": 1 },
+        "epss_priors_by_cvss_band": {
+          "type": "object",
+          "required": ["Critical", "High", "Medium", "Low", "Overall"],
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "patch_age_source_field": { "type": "string", "const": "cves.published" }
+      }
+    },
+    "hvrs_parameters": {
+      "type": "object",
+      "required": [
+        "patch_age_tau_days",
+        "exploit_saturation_k",
+        "density_saturation_k",
+        "baseline_sum_saturation_k",
+        "score_scale_max"
+      ],
+      "properties": {
+        "patch_age_tau_days": { "type": "number", "exclusiveMinimum": 0 },
+        "exploit_saturation_k": { "type": "number", "exclusiveMinimum": 0 },
+        "density_saturation_k": { "type": "number", "exclusiveMinimum": 0 },
+        "baseline_sum_saturation_k": { "type": "number", "exclusiveMinimum": 0 },
+        "score_scale_max": { "type": "number", "const": 100.0 }
+      }
+    },
+    "weights": {
+      "type": "object",
+      "required": ["w1_exploit", "w2_patch_age", "w3_density"],
+      "properties": {
+        "w1_exploit": { "type": "number", "minimum": 0, "maximum": 1 },
+        "w2_patch_age": { "type": "number", "minimum": 0, "maximum": 1 },
+        "w3_density": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "ablation_variants": {
+      "type": "object",
+      "required": ["A1_No_EPSS", "A2_No_PatchAge", "A3_No_Density"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description", "w1_exploit", "w2_patch_age", "w3_density", "use_epss", "use_patch_age", "use_density_norm"],
+        "properties": {
+          "description": { "type": "string" },
+          "w1_exploit": { "type": "number", "minimum": 0, "maximum": 1 },
+          "w2_patch_age": { "type": "number", "minimum": 0, "maximum": 1 },
+          "w3_density": { "type": "number", "minimum": 0, "maximum": 1 },
+          "use_epss": { "type": "boolean" },
+          "use_patch_age": { "type": "boolean" },
+          "use_density_norm": { "type": "boolean" }
+        }
+      }
+    },
+    "sensitivity_perturbation": {
+      "type": "object",
+      "required": ["weight_delta", "bootstrap_resamples"]
+    },
+    "pre_registered_success_criteria": {
+      "type": "object",
+      "required": [
+        "spearman_rho_min",
+        "kendall_tau_min",
+        "explainability_max_abs_err",
+        "max_runtime_seconds",
+        "max_peak_ram_mb"
+      ]
+    }
+  }
+}

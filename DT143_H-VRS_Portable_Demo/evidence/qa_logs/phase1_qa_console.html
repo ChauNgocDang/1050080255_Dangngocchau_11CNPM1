@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span style="color: #008080; text-decoration-color: #008080">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> <span style="color: #008080; text-decoration-color: #008080; font-weight: bold">DT143 (H-VRS) — Phase 1 Automated QA Audit</span>                                 <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> Timestamp (UTC): <span style="color: #c0c0c0; text-decoration-color: #c0c0c0">2026-12-06T20:20:00.998010+00:00</span>   |   Status: <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS (7/7)</span> <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">└────────────────────────────────────────────────────────────────────────────┘</span>
+┌────────────┬────────────────────────────────────┬──────────┬─────────────────────────────────────────────────────────────────────┐
+│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> ID         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Check Name                         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold">  Status  </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Verification Details                                                </span>│
+├────────────┼────────────────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────┤
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P1-CHK-01  </span>│ Vendors Lock Schema &amp; Digests      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 20/20 vendors locked with pinned_tag + sha256 repo_digest; schema   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ valid                                                               │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P1-CHK-02  </span>│ 20 Syft-JSON SBOM Files            │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 20/20 valid syft-json files, total raw artifacts=5,153              │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P1-CHK-03  </span>│ NVD .meta SHA-256 &amp; EPSS Header    │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 12/12 NVD feeds (2015-2026) match .meta SHA-256; EPSS v2026.06.15   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ (2026-12-06T12:03:03Z)                                              │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P1-CHK-04  </span>│ Manifest &amp; Quality Schemas +       │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ Schemas valid; 35/35 manifest files match disk SHA-256              │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ SHA-256                            │          │                                                                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P1-CHK-05  </span>│ SQLite Store &amp; Parquet Integrity   │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ cves=349,188 (0 dup, 0 REJECTED), cpe_matches=1,773,784,            │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ epss=419,895 (0 dup), sbom=3,614 across 20 vendors, 6/6 indexes OK  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P1-CHK-06  </span>│ Secret &amp; Path Hygiene (No Abs      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 7/7 tracked JSON artifacts free of local absolute paths             │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Paths)                             │          │                                                                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P1-CHK-07  </span>│ Screenshot Readability &amp;           │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P1_01_data_manifest_checksums.png:2880x1710,                        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Resolution                         │          │ P1_02_sbom_20_vendors.png:2880x1600,                                │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P1_03_data_quality_stats.png:2880x1224,                             │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P1_04_qa_phase1_pass.png:2880x1206                                  │
+└────────────┴────────────────────────────────────┴──────────┴─────────────────────────────────────────────────────────────────────┘
+<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">QA JSON log saved: evidence/qa_logs/phase1_qa.json</span>
+</code></pre>
+</body>
+</html>

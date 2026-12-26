@@ -1,0 +1,161 @@
+schema_version: "1.0.0"
+project: "DT143-HVRS-CrossDataset"
+random_seeds: [42, 101, 202, 303, 404]
+
+container_datasets:
+  DS01_micro_hardened:
+    label: "DS01: Micro & Hardened (Distroless / Chainguard / Alpine / BusyBox)"
+    short_label: "DS01 Micro"
+    samples:
+      - id: "ds01_distroless_static"
+        image_ref: "gcr.io/distroless/static-debian12:latest"
+      - id: "ds01_distroless_java21"
+        image_ref: "gcr.io/distroless/java21-debian12:latest"
+      - id: "ds01_chainguard_nginx"
+        image_ref: "cgr.dev/chainguard/nginx:latest"
+      - id: "ds01_alpine_3_20"
+        image_ref: "alpine:3.20"
+      - id: "ds01_busybox"
+        image_ref: "busybox:latest"
+
+  DS02_ai_ml_heavy:
+    label: "DS02: AI/ML & Data Engineering Heavy Images"
+    short_label: "DS02 AI/ML"
+    samples:
+      - id: "ds02_pytorch_cpu"
+        image_ref: "pytorch/pytorch:2.4.0-cpu"
+        fallback_refs: ["pytorch/pytorch:latest"]
+      - id: "ds02_tensorflow"
+        image_ref: "tensorflow/tensorflow:2.17.0"
+        fallback_refs: ["tensorflow/tensorflow:latest"]
+      - id: "ds02_jupyter_scipy"
+        image_ref: "jupyter/scipy-notebook:latest"
+      - id: "ds02_airflow"
+        image_ref: "apache/airflow:2.10.0"
+        fallback_refs: ["apache/airflow:latest"]
+      - id: "ds02_mlflow"
+        image_ref: "ghcr.io/mlflow/mlflow:latest"
+
+  DS03_enterprise_devops:
+    label: "DS03: Enterprise DevOps & Security Tooling"
+    short_label: "DS03 DevOps"
+    samples:
+      - id: "ds03_jenkins_lts"
+        image_ref: "jenkins/jenkins:lts"
+      - id: "ds03_sonarqube"
+        image_ref: "sonarqube:lts-community"
+        fallback_refs: ["sonarqube:community", "sonarqube:latest"]
+      - id: "ds03_keycloak"
+        image_ref: "quay.io/keycloak/keycloak:latest"
+      - id: "ds03_vault"
+        image_ref: "hashicorp/vault:latest"
+      - id: "ds03_argocd"
+        image_ref: "quay.io/argoproj/argocd:latest"
+
+  DS04_web_apps_cms:
+    label: "DS04: Web Applications & CMS Stacks"
+    short_label: "DS04 Web/CMS"
+    samples:
+      - id: "ds04_wordpress"
+        image_ref: "wordpress:latest"
+      - id: "ds04_drupal"
+        image_ref: "drupal:latest"
+      - id: "ds04_nextcloud"
+        image_ref: "nextcloud:latest"
+      - id: "ds04_ghost"
+        image_ref: "ghost:latest"
+      - id: "ds04_tomcat"
+        image_ref: "tomcat:10-jdk21"
+
+  DS05_legacy_outdated:
+    label: "DS05: Legacy / EOL-Era Container Tags"
+    short_label: "DS05 Legacy"
+    samples:
+      - id: "ds05_ubuntu_2004"
+        image_ref: "ubuntu:20.04"
+      - id: "ds05_debian_10"
+        image_ref: "debian:10"
+      - id: "ds05_node_16"
+        image_ref: "node:16"
+      - id: "ds05_python_38"
+        image_ref: "python:3.8"
+      - id: "ds05_mysql_57"
+        image_ref: "mysql:5.7"
+      - id: "ds05_postgres_12"
+        image_ref: "postgres:12"
+
+  DS06_base_os_distros:
+    label: "DS06: Multi-Distro Base OS Images"
+    short_label: "DS06 Base OS"
+    samples:
+      - id: "ds06_ubuntu_2404"
+        image_ref: "ubuntu:24.04"
+      - id: "ds06_debian_12"
+        image_ref: "debian:12"
+      - id: "ds06_rockylinux_9"
+        image_ref: "rockylinux:9"
+      - id: "ds06_almalinux_9"
+        image_ref: "almalinux:9"
+      - id: "ds06_fedora_40"
+        image_ref: "fedora:40"
+      - id: "ds06_opensuse_leap_156"
+        image_ref: "opensuse/leap:15.6"
+
+DS07_source_repo_sbom:
+  label: "DS07: Open-Source Lockfiles (App-Only, No OS Layer)"
+  short_label: "DS07 Lockfiles"
+  samples:
+    - id: "ds07_prometheus_gomod"
+      project_name: "prometheus/prometheus"
+      ecosystem: "go-module"
+      filename: "go.mod"
+      url: "https://raw.githubusercontent.com/prometheus/prometheus/main/go.mod"
+    - id: "ds07_spring_petclinic_pom"
+      project_name: "spring-projects/spring-petclinic"
+      ecosystem: "java-archive"
+      filename: "pom.xml"
+      url: "https://raw.githubusercontent.com/spring-projects/spring-petclinic/main/pom.xml"
+    - id: "ds07_superset_reqs"
+      project_name: "apache/superset"
+      ecosystem: "python"
+      filename: "requirements.txt"
+      url: "https://raw.githubusercontent.com/apache/superset/master/requirements/base.txt"
+    - id: "ds07_axios_npm"
+      project_name: "axios/axios"
+      ecosystem: "npm"
+      filename: "package-lock.json"
+      url: "https://raw.githubusercontent.com/axios/axios/v1.x/package-lock.json"
+    - id: "ds07_npm_cli"
+      project_name: "npm/cli"
+      ecosystem: "npm"
+      filename: "package-lock.json"
+      url: "https://raw.githubusercontent.com/npm/cli/latest/package-lock.json"
+
+external_datasets:
+  DS08_cisa_kev:
+    label: "DS08: CISA Known Exploited Vulnerabilities (KEV)"
+    url: "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+    mirror_official_page: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    local_path: "data/cross_dataset/external/known_exploited_vulnerabilities.json"
+
+  DS09_osv_purl:
+    label: "DS09: OSV.dev PURL Vulnerability Grounding (Original 20 Vendors)"
+    batch_api: "https://api.osv.dev/v1/querybatch"
+    vuln_api_prefix: "https://api.osv.dev/v1/vulns/"
+    cache_path: "data/cross_dataset/external/osv_cache.json"
+
+  DS10_temporal_snapshots:
+    label: "DS10: Multi-Year Temporal EPSS + NVD Cutoff Snapshots"
+    snapshots:
+      - id: "T1_2024_12_06"
+        cutoff_utc: "2024-12-06T23:59:59+00:00"
+        epss_url: "https://epss.empiricalsecurity.com/epss_scores-2024-12-06.csv.gz"
+        local_path: "data/cross_dataset/external/epss_scores-2024-12-06.csv.gz"
+      - id: "T2_2025_12_06"
+        cutoff_utc: "2025-12-06T23:59:59+00:00"
+        epss_url: "https://epss.empiricalsecurity.com/epss_scores-2025-12-06.csv.gz"
+        local_path: "data/cross_dataset/external/epss_scores-2025-12-06.csv.gz"
+      - id: "T3_2026_12_06"
+        cutoff_utc: "2026-12-06T20:01:32.427176+00:00"
+        epss_url: "local_current_snapshot"
+        local_path: "data/raw/epss/epss_scores-current.csv.gz"

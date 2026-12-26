@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at_utc": "2026-12-26T14:52:49.947628+00:00",
+  "scanned_extensions": [
+    ".html",
+    ".json",
+    ".md",
+    ".py",
+    ".txt",
+    ".yaml",
+    ".yml"
+  ],
+  "excluded_dirs": [
+    ".git",
+    ".pytest_cache",
+    ".venv",
+    "__pycache__",
+    "dist",
+    "node_modules"
+  ],
+  "excluded_prefixes": [
+    "data/raw/",
+    "data/cross_dataset/external/",
+    "data/cross_dataset/lockfiles/"
+  ],
+  "scanned_files_count": 160,
+  "env_files_detected_outside_ignore": [],
+  "root_env_present": false,
+  "gitignore_blocks_env": true,
+  "scoring_config_sha256": "57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7",
+  "scoring_config_expected_sha256": "57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7",
+  "scoring_config_lock_intact": true,
+  "immutable_upstream_sbom_notes": {
+    "upstream_package_maintainer_emails": 9664,
+    "container_internal_file_uris": 390,
+    "container_upstream_build_paths": 4544
+  },
+  "violations_count": 2,
+  "violations": [
+    {
+      "file": "HUONG_DAN_CHAY_MAY_TRUONG.txt",
+      "line": 8,
+      "category": "absolute_path_windows",
+      "detail": "C:\\dt143-demo"
+    },
+    {
+      "file": "HUONG_DAN_CHAY_MAY_TRUONG.txt",
+      "line": 11,
+      "category": "absolute_path_windows",
+      "detail": "C:\\dt143-demo"
+    }
+  ],
+  "status": "FAIL"
+}

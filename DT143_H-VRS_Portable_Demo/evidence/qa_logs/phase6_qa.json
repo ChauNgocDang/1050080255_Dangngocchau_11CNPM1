@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "phase": 6,
+  "audited_at_utc": "2026-12-07T12:51:07.627803+00:00",
+  "status": "PASS",
+  "checks_passed": 9,
+  "checks_total": 9,
+  "checks": [
+    {
+      "check_id": "QA6-01",
+      "name": "Prior Phase 0-5 QA Gates Passed",
+      "passed": true,
+      "detail": "Phases 0-5 all status=PASS (6/6 QA logs verified)"
+    },
+    {
+      "check_id": "QA6-02",
+      "name": "Locked Scoring Config SHA-256 Unchanged",
+      "passed": true,
+      "detail": "SHA-256=57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7"
+    },
+    {
+      "check_id": "QA6-03",
+      "name": "Secret, PII & Local Path Hygiene Audit",
+      "passed": true,
+      "detail": "scanned=112, violations=0"
+    },
+    {
+      "check_id": "QA6-04",
+      "name": "Clean-Room End-to-End Pipeline & Diff=0.0",
+      "passed": true,
+      "detail": "max_abs_diff=0.0, rank_mismatches=0, pytest='======================== 29 passed, 1 warning in 1.78s ========================'"
+    },
+    {
+      "check_id": "QA6-05",
+      "name": "Full Workspace Pytest Suite (Unit+API+Negative)",
+      "passed": true,
+      "detail": "======================== 29 passed, 1 warning in 1.69s ========================"
+    },
+    {
+      "check_id": "QA6-06",
+      "name": "Derived CSVs & Reproducibility Docs",
+      "passed": true,
+      "detail": "scores=20 rows, top5=71 rows, ablation=16 rows, 3 docs verified"
+    },
+    {
+      "check_id": "QA6-07",
+      "name": "Submission Archive & Manifest Integrity",
+      "passed": true,
+      "detail": "zip_files=152, testzip=None, forbidden=0, size_mb=17.22"
+    },
+    {
+      "check_id": "QA6-08",
+      "name": "Live FastAPI Demo Playwright Zero-Error Check",
+      "passed": true,
+      "detail": "console_errors=0, failed_req=0, mysql_detail=True"
+    },
+    {
+      "check_id": "QA6-09",
+      "name": "Phase 6 High-Res Screenshots Verification",
+      "passed": true,
+      "detail": "P6_01_demo_dashboard_overview.png(2880x3028, 182KB); P6_02_demo_vendor_explainability.png(2880x3028, 185KB); P6_03_clean_room_and_hygiene_audit.png(2880x1800, 76KB); P6_04_qa_phase6_final_pass.png(2880x1800, 63KB)"
+    }
+  ]
+}

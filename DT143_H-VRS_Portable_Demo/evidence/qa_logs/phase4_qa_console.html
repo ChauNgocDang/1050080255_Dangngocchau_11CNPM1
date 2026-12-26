@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span style="color: #008080; text-decoration-color: #008080">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> <span style="color: #008080; text-decoration-color: #008080; font-weight: bold">DT143 (H-VRS) — Phase 4 Automated QA Audit</span>                                 <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> Timestamp (UTC): <span style="color: #c0c0c0; text-decoration-color: #c0c0c0">2026-12-07T07:45:56.254327+00:00</span>   |   Status: <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS (6/6)</span> <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">└────────────────────────────────────────────────────────────────────────────┘</span>
+┌────────────┬──────────────────────────────────────┬──────────┬───────────────────────────────────────────────────────────────────┐
+│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> ID         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Check Name                           </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold">  Status  </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Verification Details                                              </span>│
+├────────────┼──────────────────────────────────────┼──────────┼───────────────────────────────────────────────────────────────────┤
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P4-CHK-01  </span>│ Config Lock &amp; Experiment Matrix      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ scoring_config SHA-256 unchanged; experiment_matrix valid with 5  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Schema                               │          │ seeds [42, 101, 202, 303, 404]                                    │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P4-CHK-02  </span>│ Raw Output Counts &amp; Manifest SHA-256 │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ E1=120 evals, E2=450 runs (15,000 rows), E3=900 injections, E4=20 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                      │          │ runs; 5/5 SHA-256 verified                                        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P4-CHK-03  </span>│ E3 Real SQLite CVE Grounding (Zero   │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 2,272 unique sampled CVEs across E3a/E3b/E3c 100% verified in     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Fabrication)                         │          │ vuln_store.sqlite                                                 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P4-CHK-04  </span>│ Bit-for-Bit Determinism (seed=42)    │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ status=PASS, max_abs_diff=0.0, E2_rows=3000, E3_rows=180          │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P4-CHK-05  </span>│ Path &amp; Secret Hygiene (No Abs Paths) │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 5/5 Phase 4 tracked files free of local absolute paths            │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P4-CHK-06  </span>│ Screenshot Readability &amp; Resolution  │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P4_01_experiment_matrix_manifest.png:2880x1460,                   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                      │          │ P4_02_raw_runs_and_determinism.png:2880x1270,                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                      │          │ P4_03_resource_profiling_summary.png:2880x2098,                   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                      │          │ P4_04_qa_phase4_pass.png:2880x1206                                │
+└────────────┴──────────────────────────────────────┴──────────┴───────────────────────────────────────────────────────────────────┘
+<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">QA JSON log saved: evidence/qa_logs/phase4_qa.json</span>
+</code></pre>
+</body>
+</html>

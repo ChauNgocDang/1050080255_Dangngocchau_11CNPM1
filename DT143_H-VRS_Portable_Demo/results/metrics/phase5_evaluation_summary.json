@@ -1,0 +1,2188 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS",
+  "generated_at_utc": "2026-12-07T08:21:20.445774+00:00",
+  "scoring_config_sha256": "57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7",
+  "pre_registered_criteria_evaluation": {
+    "criterion_1_ranking_stability": {
+      "passed": true,
+      "E2a_rho_tau": [
+        0.998175,
+        0.987228
+      ],
+      "E2b_rho_tau": [
+        0.983789,
+        0.943368
+      ],
+      "E2c_rho_tau": [
+        0.999168,
+        0.994175
+      ]
+    },
+    "criterion_2_false_penalization_reduction": {
+      "passed": true,
+      "E3a_p_holm": 3.7089880334192985e-27,
+      "E3a_diff_mean": -6.850584,
+      "E3b_p_holm": 4.897720344229169e-32,
+      "E3b_diff_mean": -7.376755,
+      "DR_a_HVRS_vs_B0": [
+        8.271,
+        1.0392
+      ],
+      "DR_b_HVRS_vs_B0": [
+        14.2598,
+        1.1569
+      ]
+    },
+    "criterion_3_explainability_fidelity": {
+      "passed": true,
+      "max_additive_error": 7.105427357601002e-15
+    },
+    "criterion_4_runtime_and_memory": {
+      "passed": true,
+      "max_wall_20_vendors_s": 6.3768,
+      "max_process_rss_mb": 167.61
+    }
+  },
+  "M1_ranking_stability": {
+    "thresholds": {
+      "spearman_rho_min": 0.85,
+      "kendall_tau_min": 0.75
+    },
+    "groups": {
+      "E2a_weight_perturbation__H_VRS_Full": {
+        "experiment_id": "E2a_weight_perturbation",
+        "model_name": "H_VRS_Full",
+        "num_runs": 150,
+        "spearman_rho_mean": 0.998175,
+        "spearman_rho_sd": 0.001039,
+        "spearman_rho_min": 0.996992,
+        "spearman_rho_ci95": [
+          0.998015,
+          0.998346
+        ],
+        "kendall_tau_mean": 0.987228,
+        "kendall_tau_sd": 0.007275,
+        "kendall_tau_min": 0.978947,
+        "kendall_tau_ci95": [
+          0.986105,
+          0.988421
+        ],
+        "top5_overlap_mean": 1.0,
+        "top10_overlap_mean": 1.0,
+        "mean_abs_rank_shift": 0.121333,
+        "max_abs_rank_shift_observed": 1,
+        "passes_spearman_threshold": true,
+        "passes_kendall_threshold": true,
+        "per_seed": {
+          "42": {
+            "spearman_rho_mean": 0.997794,
+            "kendall_tau_mean": 0.984561,
+            "top10_overlap_mean": 1.0
+          },
+          "101": {
+            "spearman_rho_mean": 0.997945,
+            "kendall_tau_mean": 0.985614,
+            "top10_overlap_mean": 1.0
+          },
+          "202": {
+            "spearman_rho_mean": 0.998346,
+            "kendall_tau_mean": 0.988421,
+            "top10_overlap_mean": 1.0
+          },
+          "303": {
+            "spearman_rho_mean": 0.998496,
+            "kendall_tau_mean": 0.989474,
+            "top10_overlap_mean": 1.0
+          },
+          "404": {
+            "spearman_rho_mean": 0.998296,
+            "kendall_tau_mean": 0.98807,
+            "top10_overlap_mean": 1.0
+          }
+        }
+      },
+      "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+        "experiment_id": "E2b_cve_bootstrap_subsample",
+        "model_name": "B0_CVSS_Sum",
+        "num_runs": 150,
+        "spearman_rho_mean": 0.994757,
+        "spearman_rho_sd": 0.002909,
+        "spearman_rho_min": 0.986466,
+        "spearman_rho_ci95": [
+          0.994266,
+          0.995198
+        ],
+        "kendall_tau_mean": 0.968421,
+        "kendall_tau_sd": 0.014986,
+        "kendall_tau_min": 0.926316,
+        "kendall_tau_ci95": [
+          0.965965,
+          0.970667
+        ],
+        "top5_overlap_mean": 0.977333,
+        "top10_overlap_mean": 0.954,
+        "mean_abs_rank_shift": 0.290667,
+        "max_abs_rank_shift_observed": 3,
+        "passes_spearman_threshold": true,
+        "passes_kendall_threshold": true,
+        "per_seed": {
+          "42": {
+            "spearman_rho_mean": 0.994737,
+            "kendall_tau_mean": 0.967719,
+            "top10_overlap_mean": 0.946667
+          },
+          "101": {
+            "spearman_rho_mean": 0.994386,
+            "kendall_tau_mean": 0.966667,
+            "top10_overlap_mean": 0.95
+          },
+          "202": {
+            "spearman_rho_mean": 0.994236,
+            "kendall_tau_mean": 0.966316,
+            "top10_overlap_mean": 0.94
+          },
+          "303": {
+            "spearman_rho_mean": 0.994937,
+            "kendall_tau_mean": 0.968772,
+            "top10_overlap_mean": 0.963333
+          },
+          "404": {
+            "spearman_rho_mean": 0.995489,
+            "kendall_tau_mean": 0.972632,
+            "top10_overlap_mean": 0.97
+          }
+        }
+      },
+      "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+        "experiment_id": "E2b_cve_bootstrap_subsample",
+        "model_name": "B1_CVSS_Mean",
+        "num_runs": 150,
+        "spearman_rho_mean": 0.953133,
+        "spearman_rho_sd": 0.052912,
+        "spearman_rho_min": 0.76391,
+        "spearman_rho_ci95": [
+          0.94423,
+          0.961675
+        ],
+        "kendall_tau_mean": 0.890877,
+        "kendall_tau_sd": 0.0582,
+        "kendall_tau_min": 0.663158,
+        "kendall_tau_ci95": [
+          0.881474,
+          0.900211
+        ],
+        "top5_overlap_mean": 0.977333,
+        "top10_overlap_mean": 0.895333,
+        "mean_abs_rank_shift": 0.854,
+        "max_abs_rank_shift_observed": 14,
+        "passes_spearman_threshold": true,
+        "passes_kendall_threshold": true,
+        "per_seed": {
+          "42": {
+            "spearman_rho_mean": 0.951028,
+            "kendall_tau_mean": 0.887368,
+            "top10_overlap_mean": 0.896667
+          },
+          "101": {
+            "spearman_rho_mean": 0.945664,
+            "kendall_tau_mean": 0.884912,
+            "top10_overlap_mean": 0.883333
+          },
+          "202": {
+            "spearman_rho_mean": 0.971028,
+            "kendall_tau_mean": 0.912632,
+            "top10_overlap_mean": 0.92
+          },
+          "303": {
+            "spearman_rho_mean": 0.949825,
+            "kendall_tau_mean": 0.885263,
+            "top10_overlap_mean": 0.883333
+          },
+          "404": {
+            "spearman_rho_mean": 0.94812,
+            "kendall_tau_mean": 0.884211,
+            "top10_overlap_mean": 0.893333
+          }
+        }
+      },
+      "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+        "experiment_id": "E2b_cve_bootstrap_subsample",
+        "model_name": "H_VRS_Full",
+        "num_runs": 150,
+        "spearman_rho_mean": 0.983789,
+        "spearman_rho_sd": 0.017644,
+        "spearman_rho_min": 0.930827,
+        "spearman_rho_ci95": [
+          0.980912,
+          0.986496
+        ],
+        "kendall_tau_mean": 0.943368,
+        "kendall_tau_sd": 0.03137,
+        "kendall_tau_min": 0.852632,
+        "kendall_tau_ci95": [
+          0.938314,
+          0.94807
+        ],
+        "top5_overlap_mean": 0.977333,
+        "top10_overlap_mean": 0.983333,
+        "mean_abs_rank_shift": 0.487333,
+        "max_abs_rank_shift_observed": 8,
+        "passes_spearman_threshold": true,
+        "passes_kendall_threshold": true,
+        "per_seed": {
+          "42": {
+            "spearman_rho_mean": 0.984561,
+            "kendall_tau_mean": 0.944912,
+            "top10_overlap_mean": 0.983333
+          },
+          "101": {
+            "spearman_rho_mean": 0.985714,
+            "kendall_tau_mean": 0.945614,
+            "top10_overlap_mean": 0.983333
+          },
+          "202": {
+            "spearman_rho_mean": 0.986366,
+            "kendall_tau_mean": 0.948421,
+            "top10_overlap_mean": 0.99
+          },
+          "303": {
+            "spearman_rho_mean": 0.985414,
+            "kendall_tau_mean": 0.946316,
+            "top10_overlap_mean": 0.986667
+          },
+          "404": {
+            "spearman_rho_mean": 0.976892,
+            "kendall_tau_mean": 0.931579,
+            "top10_overlap_mean": 0.973333
+          }
+        }
+      },
+      "E2c_epss_daily_jitter__H_VRS_Full": {
+        "experiment_id": "E2c_epss_daily_jitter",
+        "model_name": "H_VRS_Full",
+        "num_runs": 150,
+        "spearman_rho_mean": 0.999168,
+        "spearman_rho_sd": 0.000863,
+        "spearman_rho_min": 0.996992,
+        "spearman_rho_ci95": [
+          0.999028,
+          0.999298
+        ],
+        "kendall_tau_mean": 0.994175,
+        "kendall_tau_sd": 0.006041,
+        "kendall_tau_min": 0.978947,
+        "kendall_tau_ci95": [
+          0.993193,
+          0.995088
+        ],
+        "top5_overlap_mean": 1.0,
+        "top10_overlap_mean": 1.0,
+        "mean_abs_rank_shift": 0.055333,
+        "max_abs_rank_shift_observed": 1,
+        "passes_spearman_threshold": true,
+        "passes_kendall_threshold": true,
+        "per_seed": {
+          "42": {
+            "spearman_rho_mean": 0.999449,
+            "kendall_tau_mean": 0.99614,
+            "top10_overlap_mean": 1.0
+          },
+          "101": {
+            "spearman_rho_mean": 0.999248,
+            "kendall_tau_mean": 0.994737,
+            "top10_overlap_mean": 1.0
+          },
+          "202": {
+            "spearman_rho_mean": 0.999048,
+            "kendall_tau_mean": 0.993333,
+            "top10_overlap_mean": 1.0
+          },
+          "303": {
+            "spearman_rho_mean": 0.999148,
+            "kendall_tau_mean": 0.994035,
+            "top10_overlap_mean": 1.0
+          },
+          "404": {
+            "spearman_rho_mean": 0.998947,
+            "kendall_tau_mean": 0.992632,
+            "top10_overlap_mean": 1.0
+          }
+        }
+      }
+    }
+  },
+  "M2_false_penalization_and_true_risk": {
+    "scenarios": {
+      "E3a_FP_HighCVSS_LowEPSS": {
+        "pooled": {
+          "B0_CVSS_Sum": {
+            "n": 300,
+            "score_drop_mean": 10.6956,
+            "score_drop_median": 7.7746,
+            "score_drop_sd": 11.0866,
+            "score_drop_ci95": [
+              9.4487,
+              11.9424
+            ],
+            "rank_drop_mean": 1.3567,
+            "rank_drop_median": 1.0,
+            "rank_drop_sd": 1.3841,
+            "rank_drop_ci95": [
+              1.1933,
+              1.5233
+            ]
+          },
+          "B1_CVSS_Mean": {
+            "n": 300,
+            "score_drop_mean": 24.6714,
+            "score_drop_median": 3.0326,
+            "score_drop_sd": 38.0942,
+            "score_drop_ci95": [
+              20.3336,
+              29.0302
+            ],
+            "rank_drop_mean": 5.72,
+            "rank_drop_median": 3.0,
+            "rank_drop_sd": 6.7726,
+            "rank_drop_ci95": [
+              4.9267,
+              6.4767
+            ]
+          },
+          "H_VRS_Full": {
+            "n": 300,
+            "score_drop_mean": 3.845,
+            "score_drop_median": 2.989,
+            "score_drop_sd": 3.2356,
+            "score_drop_ci95": [
+              3.4777,
+              4.2248
+            ],
+            "rank_drop_mean": 2.05,
+            "rank_drop_median": 1.0,
+            "rank_drop_sd": 2.1282,
+            "rank_drop_ci95": [
+              1.8233,
+              2.3033
+            ]
+          }
+        },
+        "by_k": {
+          "1": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 4.0343,
+              "score_drop_median": 3.3665,
+              "score_drop_sd": 3.3222,
+              "score_drop_ci95": [
+                3.3923,
+                4.7125
+              ],
+              "rank_drop_mean": 0.97,
+              "rank_drop_median": 0.0,
+              "rank_drop_ci95": [
+                0.72,
+                1.25
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 23.5659,
+              "score_drop_median": 1.2238,
+              "score_drop_sd": 39.0444,
+              "score_drop_ci95": [
+                16.7009,
+                31.5675
+              ],
+              "rank_drop_mean": 4.87,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                3.63,
+                6.31
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 1.4056,
+              "score_drop_median": 1.1701,
+              "score_drop_sd": 1.1493,
+              "score_drop_ci95": [
+                1.1879,
+                1.657
+              ],
+              "rank_drop_mean": 1.04,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                0.81,
+                1.28
+              ]
+            }
+          },
+          "3": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 11.1187,
+              "score_drop_median": 9.0687,
+              "score_drop_sd": 9.0943,
+              "score_drop_ci95": [
+                9.3735,
+                12.9995
+              ],
+              "rank_drop_mean": 1.3,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                1.05,
+                1.57
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 24.8351,
+              "score_drop_median": 3.3622,
+              "score_drop_sd": 38.1438,
+              "score_drop_ci95": [
+                18.0148,
+                32.6919
+              ],
+              "rank_drop_mean": 5.72,
+              "rank_drop_median": 2.5,
+              "rank_drop_ci95": [
+                4.4697,
+                7.1502
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 3.952,
+              "score_drop_median": 3.2442,
+              "score_drop_sd": 2.6605,
+              "score_drop_ci95": [
+                3.4496,
+                4.5104
+              ],
+              "rank_drop_mean": 2.17,
+              "rank_drop_median": 2.0,
+              "rank_drop_ci95": [
+                1.78,
+                2.6
+              ]
+            }
+          },
+          "5": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 16.9337,
+              "score_drop_median": 13.7044,
+              "score_drop_sd": 13.8985,
+              "score_drop_ci95": [
+                14.2782,
+                19.7688
+              ],
+              "rank_drop_mean": 1.8,
+              "rank_drop_median": 2.0,
+              "rank_drop_ci95": [
+                1.57,
+                2.05
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 25.6133,
+              "score_drop_median": 4.5075,
+              "score_drop_sd": 37.4333,
+              "score_drop_ci95": [
+                18.9968,
+                33.1687
+              ],
+              "rank_drop_mean": 6.57,
+              "rank_drop_median": 4.0,
+              "rank_drop_ci95": [
+                5.3795,
+                7.9
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 6.1773,
+              "score_drop_median": 5.7395,
+              "score_drop_sd": 3.4209,
+              "score_drop_ci95": [
+                5.508,
+                6.8887
+              ],
+              "rank_drop_mean": 2.94,
+              "rank_drop_median": 3.0,
+              "rank_drop_ci95": [
+                2.48,
+                3.43
+              ]
+            }
+          }
+        }
+      },
+      "E3b_FP_FreshCVE_LowAge": {
+        "pooled": {
+          "B0_CVSS_Sum": {
+            "n": 300,
+            "score_drop_mean": 9.6069,
+            "score_drop_median": 7.0114,
+            "score_drop_sd": 10.0137,
+            "score_drop_ci95": [
+              8.4876,
+              10.7217
+            ],
+            "rank_drop_mean": 1.2233,
+            "rank_drop_median": 1.0,
+            "rank_drop_sd": 1.3661,
+            "rank_drop_ci95": [
+              1.0633,
+              1.3834
+            ]
+          },
+          "B1_CVSS_Mean": {
+            "n": 300,
+            "score_drop_mean": 20.6534,
+            "score_drop_median": 1.1076,
+            "score_drop_sd": 34.3995,
+            "score_drop_ci95": [
+              16.7826,
+              24.6135
+            ],
+            "rank_drop_mean": 4.54,
+            "rank_drop_median": 1.0,
+            "rank_drop_sd": 6.3125,
+            "rank_drop_ci95": [
+              3.8033,
+              5.2534
+            ]
+          },
+          "H_VRS_Full": {
+            "n": 300,
+            "score_drop_mean": 2.2302,
+            "score_drop_median": 1.5797,
+            "score_drop_sd": 2.2139,
+            "score_drop_ci95": [
+              1.9818,
+              2.4873
+            ],
+            "rank_drop_mean": 1.36,
+            "rank_drop_median": 1.0,
+            "rank_drop_sd": 1.6732,
+            "rank_drop_ci95": [
+              1.1833,
+              1.5567
+            ]
+          }
+        },
+        "by_k": {
+          "1": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 3.5733,
+              "score_drop_median": 2.7255,
+              "score_drop_sd": 2.9758,
+              "score_drop_ci95": [
+                3.0082,
+                4.1709
+              ],
+              "rank_drop_mean": 0.74,
+              "rank_drop_median": 0.0,
+              "rank_drop_ci95": [
+                0.52,
+                0.9902
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 20.2554,
+              "score_drop_median": 0.3571,
+              "score_drop_sd": 35.0504,
+              "score_drop_ci95": [
+                14.2444,
+                27.5969
+              ],
+              "rank_drop_mean": 4.09,
+              "rank_drop_median": 0.0,
+              "rank_drop_ci95": [
+                2.9498,
+                5.45
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 0.8332,
+              "score_drop_median": 0.5757,
+              "score_drop_sd": 0.8929,
+              "score_drop_ci95": [
+                0.6627,
+                1.0298
+              ],
+              "rank_drop_mean": 0.79,
+              "rank_drop_median": 0.0,
+              "rank_drop_ci95": [
+                0.58,
+                1.01
+              ]
+            }
+          },
+          "3": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 9.976,
+              "score_drop_median": 8.5336,
+              "score_drop_sd": 8.2,
+              "score_drop_ci95": [
+                8.4065,
+                11.6545
+              ],
+              "rank_drop_mean": 1.26,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                1.01,
+                1.53
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 20.8093,
+              "score_drop_median": 1.1066,
+              "score_drop_sd": 34.3494,
+              "score_drop_ci95": [
+                14.7308,
+                27.9008
+              ],
+              "rank_drop_mean": 4.64,
+              "rank_drop_median": 2.0,
+              "rank_drop_ci95": [
+                3.51,
+                5.97
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 2.2993,
+              "score_drop_median": 1.7688,
+              "score_drop_sd": 1.9758,
+              "score_drop_ci95": [
+                1.9288,
+                2.7285
+              ],
+              "rank_drop_mean": 1.41,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                1.08,
+                1.7602
+              ]
+            }
+          },
+          "5": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 15.2715,
+              "score_drop_median": 11.847,
+              "score_drop_sd": 12.5471,
+              "score_drop_ci95": [
+                12.8611,
+                17.8213
+              ],
+              "rank_drop_mean": 1.67,
+              "rank_drop_median": 2.0,
+              "rank_drop_ci95": [
+                1.43,
+                1.9302
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 20.8956,
+              "score_drop_median": 1.6595,
+              "score_drop_sd": 34.1356,
+              "score_drop_ci95": [
+                14.8655,
+                27.9135
+              ],
+              "rank_drop_mean": 4.89,
+              "rank_drop_median": 2.0,
+              "rank_drop_ci95": [
+                3.76,
+                6.19
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 3.5581,
+              "score_drop_median": 2.7673,
+              "score_drop_sd": 2.5189,
+              "score_drop_ci95": [
+                3.0748,
+                4.098
+              ],
+              "rank_drop_mean": 1.88,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                1.53,
+                2.26
+              ]
+            }
+          }
+        }
+      },
+      "E3c_TP_HighRisk_Control": {
+        "pooled": {
+          "B0_CVSS_Sum": {
+            "n": 300,
+            "score_drop_mean": 11.1145,
+            "score_drop_median": 7.9755,
+            "score_drop_sd": 11.5422,
+            "score_drop_ci95": [
+              9.8148,
+              12.3894
+            ],
+            "rank_drop_mean": 1.4467,
+            "rank_drop_median": 1.0,
+            "rank_drop_sd": 1.4494,
+            "rank_drop_ci95": [
+              1.2767,
+              1.6167
+            ]
+          },
+          "B1_CVSS_Mean": {
+            "n": 300,
+            "score_drop_mean": 26.254,
+            "score_drop_median": 3.6496,
+            "score_drop_sd": 39.676,
+            "score_drop_ci95": [
+              21.7245,
+              30.7483
+            ],
+            "rank_drop_mean": 5.99,
+            "rank_drop_median": 3.0,
+            "rank_drop_sd": 6.7435,
+            "rank_drop_ci95": [
+              5.1866,
+              6.7567
+            ]
+          },
+          "H_VRS_Full": {
+            "n": 300,
+            "score_drop_mean": 31.8019,
+            "score_drop_median": 32.2204,
+            "score_drop_sd": 15.925,
+            "score_drop_ci95": [
+              29.9748,
+              33.64
+            ],
+            "rank_drop_mean": 8.19,
+            "rank_drop_median": 8.0,
+            "rank_drop_sd": 5.3737,
+            "rank_drop_ci95": [
+              7.5832,
+              8.79
+            ]
+          }
+        },
+        "by_k": {
+          "1": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 4.1674,
+              "score_drop_median": 3.401,
+              "score_drop_sd": 3.4405,
+              "score_drop_ci95": [
+                3.5162,
+                4.8639
+              ],
+              "rank_drop_mean": 0.95,
+              "rank_drop_median": 0.0,
+              "rank_drop_ci95": [
+                0.7,
+                1.23
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 24.6053,
+              "score_drop_median": 1.2564,
+              "score_drop_sd": 40.5341,
+              "score_drop_ci95": [
+                17.3855,
+                32.9752
+              ],
+              "rank_drop_mean": 4.93,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                3.66,
+                6.4
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 14.3312,
+              "score_drop_median": 13.4126,
+              "score_drop_sd": 4.9367,
+              "score_drop_ci95": [
+                13.3805,
+                15.4043
+              ],
+              "rank_drop_mean": 6.26,
+              "rank_drop_median": 6.0,
+              "rank_drop_ci95": [
+                5.48,
+                7.0702
+              ]
+            }
+          },
+          "3": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 11.5642,
+              "score_drop_median": 9.2828,
+              "score_drop_sd": 9.5255,
+              "score_drop_ci95": [
+                9.7377,
+                13.5199
+              ],
+              "rank_drop_mean": 1.3,
+              "rank_drop_median": 1.0,
+              "rank_drop_ci95": [
+                1.05,
+                1.57
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 26.5433,
+              "score_drop_median": 4.0075,
+              "score_drop_sd": 39.9825,
+              "score_drop_ci95": [
+                19.5146,
+                34.7754
+              ],
+              "rank_drop_mean": 5.92,
+              "rank_drop_median": 3.0,
+              "rank_drop_ci95": [
+                4.6797,
+                7.34
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 34.1936,
+              "score_drop_median": 33.2278,
+              "score_drop_sd": 9.2021,
+              "score_drop_ci95": [
+                32.3414,
+                35.9689
+              ],
+              "rank_drop_mean": 8.81,
+              "rank_drop_median": 9.0,
+              "rank_drop_ci95": [
+                7.78,
+                9.9
+              ]
+            }
+          },
+          "5": {
+            "B0_CVSS_Sum": {
+              "n": 100,
+              "score_drop_mean": 17.6118,
+              "score_drop_median": 14.121,
+              "score_drop_sd": 14.4288,
+              "score_drop_ci95": [
+                14.8603,
+                20.5757
+              ],
+              "rank_drop_mean": 2.09,
+              "rank_drop_median": 2.0,
+              "rank_drop_ci95": [
+                1.84,
+                2.35
+              ]
+            },
+            "B1_CVSS_Mean": {
+              "n": 100,
+              "score_drop_mean": 27.6132,
+              "score_drop_median": 5.9226,
+              "score_drop_sd": 38.8337,
+              "score_drop_ci95": [
+                20.6829,
+                35.5159
+              ],
+              "rank_drop_mean": 7.12,
+              "rank_drop_median": 5.0,
+              "rank_drop_ci95": [
+                5.92,
+                8.4
+              ]
+            },
+            "H_VRS_Full": {
+              "n": 100,
+              "score_drop_mean": 46.8808,
+              "score_drop_median": 46.5396,
+              "score_drop_sd": 10.6363,
+              "score_drop_ci95": [
+                44.7592,
+                48.9666
+              ],
+              "rank_drop_mean": 9.5,
+              "rank_drop_median": 9.5,
+              "rank_drop_ci95": [
+                8.4298,
+                10.61
+              ]
+            }
+          }
+        }
+      }
+    },
+    "wilcoxon_paired_tests": [
+      {
+        "n_total": 300,
+        "n_nonzero": 300,
+        "w_stat": 6044.0,
+        "p_raw": 4.121097814910332e-28,
+        "rank_biserial_r": -0.73227,
+        "cliffs_delta": -0.313956,
+        "diff_mean": -6.850584,
+        "diff_ci95": [
+          -7.913988,
+          -5.788607
+        ],
+        "scenario": "E3a_FP_HighCVSS_LowEPSS",
+        "k_scope": "pooled_1_3_5",
+        "metric": "score_drop",
+        "comparison": "H_VRS_Full_minus_B0_CVSS_Sum",
+        "p_holm": 3.7089880334192985e-27,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 300,
+        "w_stat": 16102.0,
+        "p_raw": 1.6730782311907936e-05,
+        "rank_biserial_r": -0.286733,
+        "cliffs_delta": -0.084711,
+        "diff_mean": -20.826465,
+        "diff_ci95": [
+          -25.174044,
+          -16.561857
+        ],
+        "scenario": "E3a_FP_HighCVSS_LowEPSS",
+        "k_scope": "pooled_1_3_5",
+        "metric": "score_drop",
+        "comparison": "H_VRS_Full_minus_B1_CVSS_Mean",
+        "p_holm": 6.692312924763174e-05,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 176,
+        "w_stat": 3584.0,
+        "p_raw": 1.6803574924789568e-10,
+        "rank_biserial_r": 0.539805,
+        "cliffs_delta": 0.153889,
+        "diff_mean": 0.693333,
+        "diff_ci95": [
+          0.49,
+          0.906667
+        ],
+        "scenario": "E3a_FP_HighCVSS_LowEPSS",
+        "k_scope": "pooled_1_3_5",
+        "metric": "rank_drop",
+        "comparison": "H_VRS_Full_minus_B0_CVSS_Sum",
+        "p_holm": 1.008214495487374e-09,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 256,
+        "w_stat": 6671.0,
+        "p_raw": 1.232346635451012e-16,
+        "rank_biserial_r": -0.594419,
+        "cliffs_delta": -0.228156,
+        "diff_mean": -3.67,
+        "diff_ci95": [
+          -4.383333,
+          -2.939833
+        ],
+        "scenario": "E3a_FP_HighCVSS_LowEPSS",
+        "k_scope": "pooled_1_3_5",
+        "metric": "rank_drop",
+        "comparison": "H_VRS_Full_minus_B1_CVSS_Mean",
+        "p_holm": 9.858773083608096e-16,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 300,
+        "w_stat": 4570.0,
+        "p_raw": 4.897720344229169e-33,
+        "rank_biserial_r": -0.797564,
+        "cliffs_delta": -0.467089,
+        "diff_mean": -7.376755,
+        "diff_ci95": [
+          -8.398982,
+          -6.357682
+        ],
+        "scenario": "E3b_FP_FreshCVE_LowAge",
+        "k_scope": "pooled_1_3_5",
+        "metric": "score_drop",
+        "comparison": "H_VRS_Full_minus_B0_CVSS_Sum",
+        "p_holm": 4.897720344229169e-32,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 300,
+        "w_stat": 18144.0,
+        "p_raw": 0.0032125274287704343,
+        "rank_biserial_r": -0.196279,
+        "cliffs_delta": 0.063644,
+        "diff_mean": -18.423261,
+        "diff_ci95": [
+          -22.401346,
+          -14.554042
+        ],
+        "scenario": "E3b_FP_FreshCVE_LowAge",
+        "k_scope": "pooled_1_3_5",
+        "metric": "score_drop",
+        "comparison": "H_VRS_Full_minus_B1_CVSS_Mean",
+        "p_holm": 0.009637582286311303,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 146,
+        "w_stat": 4990.5,
+        "p_raw": 0.4352851458418999,
+        "rank_biserial_r": -0.069891,
+        "cliffs_delta": 0.012667,
+        "diff_mean": 0.136667,
+        "diff_ci95": [
+          -0.033333,
+          0.326667
+        ],
+        "scenario": "E3b_FP_FreshCVE_LowAge",
+        "k_scope": "pooled_1_3_5",
+        "metric": "rank_drop",
+        "comparison": "H_VRS_Full_minus_B0_CVSS_Sum",
+        "p_holm": 0.4352851458418999,
+        "significant_holm_0_05": false
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 220,
+        "w_stat": 4971.5,
+        "p_raw": 2.3344463113827396e-14,
+        "rank_biserial_r": -0.590991,
+        "cliffs_delta": -0.136433,
+        "diff_mean": -3.18,
+        "diff_ci95": [
+          -3.860083,
+          -2.479917
+        ],
+        "scenario": "E3b_FP_FreshCVE_LowAge",
+        "k_scope": "pooled_1_3_5",
+        "metric": "rank_drop",
+        "comparison": "H_VRS_Full_minus_B1_CVSS_Mean",
+        "p_holm": 1.6341124179679178e-13,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 300,
+        "w_stat": 0.0,
+        "p_raw": 6.083483725138431e-51,
+        "rank_biserial_r": 1.0,
+        "cliffs_delta": 0.727778,
+        "diff_mean": 20.687382,
+        "diff_ci95": [
+          19.436105,
+          22.006124
+        ],
+        "scenario": "E3c_TP_HighRisk_Control",
+        "k_scope": "pooled_1_3_5",
+        "metric": "score_drop",
+        "comparison": "H_VRS_Full_minus_B0_CVSS_Sum",
+        "p_holm": 7.3001804701661175e-50,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 300,
+        "w_stat": 18575.0,
+        "p_raw": 0.007813654719596415,
+        "rank_biserial_r": 0.177187,
+        "cliffs_delta": 0.487778,
+        "diff_mean": 5.547914,
+        "diff_ci95": [
+          1.126332,
+          9.941198
+        ],
+        "scenario": "E3c_TP_HighRisk_Control",
+        "k_scope": "pooled_1_3_5",
+        "metric": "score_drop",
+        "comparison": "H_VRS_Full_minus_B1_CVSS_Mean",
+        "p_holm": 0.01562730943919283,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 281,
+        "w_stat": 187.5,
+        "p_raw": 4.581980010879473e-47,
+        "rank_biserial_r": 0.990535,
+        "cliffs_delta": 0.758078,
+        "diff_mean": 6.743333,
+        "diff_ci95": [
+          6.2265,
+          7.256667
+        ],
+        "scenario": "E3c_TP_HighRisk_Control",
+        "k_scope": "pooled_1_3_5",
+        "metric": "rank_drop",
+        "comparison": "H_VRS_Full_minus_B0_CVSS_Sum",
+        "p_holm": 5.04017801196742e-46,
+        "significant_holm_0_05": true
+      },
+      {
+        "n_total": 300,
+        "n_nonzero": 261,
+        "w_stat": 9447.5,
+        "p_raw": 3.497869431093259e-10,
+        "rank_biserial_r": 0.447369,
+        "cliffs_delta": 0.275489,
+        "diff_mean": 2.2,
+        "diff_ci95": [
+          1.583333,
+          2.836833
+        ],
+        "scenario": "E3c_TP_HighRisk_Control",
+        "k_scope": "pooled_1_3_5",
+        "metric": "rank_drop",
+        "comparison": "H_VRS_Full_minus_B1_CVSS_Mean",
+        "p_holm": 1.7489347155466296e-09,
+        "significant_holm_0_05": true
+      }
+    ],
+    "discrimination_ratios": {
+      "B0_CVSS_Sum": {
+        "DR_a_E3c_over_E3a": 1.0392,
+        "DR_a_ci95": [
+          0.88,
+          1.2194
+        ],
+        "DR_b_E3c_over_E3b": 1.1569,
+        "DR_b_ci95": [
+          0.9701,
+          1.3514
+        ]
+      },
+      "B1_CVSS_Mean": {
+        "DR_a_E3c_over_E3a": 1.0641,
+        "DR_a_ci95": [
+          0.8363,
+          1.3582
+        ],
+        "DR_b_E3c_over_E3b": 1.2712,
+        "DR_b_ci95": [
+          0.9998,
+          1.6263
+        ]
+      },
+      "H_VRS_Full": {
+        "DR_a_E3c_over_E3a": 8.271,
+        "DR_a_ci95": [
+          7.4044,
+          9.2374
+        ],
+        "DR_b_E3c_over_E3b": 14.2598,
+        "DR_b_ci95": [
+          12.5072,
+          16.2464
+        ]
+      }
+    }
+  },
+  "M3_explainability_fidelity": {
+    "max_additive_error": 7.105427357601002e-15,
+    "all_vendors_under_1e6": true,
+    "vulnerable_vendor_count": 15,
+    "mean_penalties_vulnerable_vendors": {
+      "exploit": 5.4197,
+      "patch_age": 9.5349,
+      "density": 2.1399,
+      "total_penalty": 17.0945,
+      "share_pct_exploit": 31.7,
+      "share_pct_patch_age": 55.78,
+      "share_pct_density": 12.52
+    },
+    "by_group": {
+      "databases": {
+        "vendor_count": 5,
+        "hvrs_mean": 81.4228,
+        "b0_mean": 33.349,
+        "mean_penalty_exploit": 7.3461,
+        "mean_penalty_patch": 9.9879,
+        "mean_penalty_density": 1.2433
+      },
+      "infra_observability": {
+        "vendor_count": 5,
+        "hvrs_mean": 88.4945,
+        "b0_mean": 48.9735,
+        "mean_penalty_exploit": 2.6981,
+        "mean_penalty_patch": 6.6201,
+        "mean_penalty_density": 2.1874
+      },
+      "language_runtimes": {
+        "vendor_count": 5,
+        "hvrs_mean": 84.2603,
+        "b0_mean": 29.2171,
+        "mean_penalty_exploit": 4.8065,
+        "mean_penalty_patch": 8.5642,
+        "mean_penalty_density": 2.369
+      },
+      "web_proxy": {
+        "vendor_count": 5,
+        "hvrs_mean": 94.539,
+        "b0_mean": 75.0877,
+        "mean_penalty_exploit": 1.4085,
+        "mean_penalty_patch": 3.4326,
+        "mean_penalty_density": 0.6199
+      }
+    },
+    "case_studies": {
+      "v19_temurin_jre": {
+        "group": "language_runtimes",
+        "dedup_packages": 153,
+        "cpe_coverage_pct": 98.69,
+        "unique_cves": 45,
+        "b0_score": 4.788275,
+        "b0_rank": 17,
+        "hvrs_score": 85.196154,
+        "hvrs_rank": 11,
+        "rank_shift_b0_to_hvrs": 6,
+        "penalty_exploit": 4.446149,
+        "penalty_patch": 9.841597,
+        "penalty_density": 0.5161,
+        "top5_cves": [
+          {
+            "cve_id": "CVE-2026-45447",
+            "cvss": 8.8,
+            "epss": 0.04002,
+            "epss_missing": false,
+            "patch_age_days": 180.11,
+            "affected_packages": [
+              "openssl@3.5.5-1ubuntu3.7"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 13.44,
+            "patch_share_pct": 3.85,
+            "estimated_penalty_points": 0.9763
+          },
+          {
+            "cve_id": "CVE-2026-34182",
+            "cvss": 9.1,
+            "epss": 0.01057,
+            "epss_missing": false,
+            "patch_age_days": 180.11,
+            "affected_packages": [
+              "openssl@3.5.5-1ubuntu3.7"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 3.67,
+            "patch_share_pct": 3.66,
+            "estimated_penalty_points": 0.5239
+          },
+          {
+            "cve_id": "CVE-2026-31789",
+            "cvss": 9.8,
+            "epss": 0.00272,
+            "epss_missing": false,
+            "patch_age_days": 242.91,
+            "affected_packages": [
+              "openssl@3.5.5-1ubuntu3.7"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 1.02,
+            "patch_share_pct": 4.81,
+            "estimated_penalty_points": 0.5188
+          },
+          {
+            "cve_id": "CVE-2026-28387",
+            "cvss": 8.1,
+            "epss": 0.00746,
+            "epss_missing": false,
+            "patch_age_days": 242.91,
+            "affected_packages": [
+              "openssl@3.5.5-1ubuntu3.7"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 2.31,
+            "patch_share_pct": 4.03,
+            "estimated_penalty_points": 0.4995
+          },
+          {
+            "cve_id": "CVE-2026-31790",
+            "cvss": 7.5,
+            "epss": 0.00994,
+            "epss_missing": false,
+            "patch_age_days": 242.91,
+            "affected_packages": [
+              "openssl@3.5.5-1ubuntu3.7"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 2.85,
+            "patch_share_pct": 3.76,
+            "estimated_penalty_points": 0.4967
+          }
+        ]
+      },
+      "v07_mysql": {
+        "group": "databases",
+        "dedup_packages": 149,
+        "cpe_coverage_pct": 100.0,
+        "unique_cves": 39,
+        "b0_score": 7.50951,
+        "b0_rank": 15,
+        "hvrs_score": 52.16308,
+        "hvrs_rank": 20,
+        "rank_shift_b0_to_hvrs": -5,
+        "penalty_exploit": 24.880416,
+        "penalty_patch": 20.444315,
+        "penalty_density": 2.51219,
+        "top5_cves": [
+          {
+            "cve_id": "CVE-2024-26256",
+            "cvss": 7.8,
+            "epss": 0.87896,
+            "epss_missing": false,
+            "patch_age_days": 971.12,
+            "affected_packages": [
+              "libarchive@3.5.3-11.el9_8"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 34.0,
+            "patch_share_pct": 10.0,
+            "estimated_penalty_points": 10.5032
+          },
+          {
+            "cve_id": "CVE-2023-48795",
+            "cvss": 5.9,
+            "epss": 0.94375,
+            "epss_missing": false,
+            "patch_age_days": 1084.16,
+            "affected_packages": [
+              "libssh@0.10.4-19.el9_8"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 27.61,
+            "patch_share_pct": 8.13,
+            "estimated_penalty_points": 8.5317
+          },
+          {
+            "cve_id": "CVE-2018-25032",
+            "cvss": 7.5,
+            "epss": 0.51733,
+            "epss_missing": false,
+            "patch_age_days": 1717.45,
+            "affected_packages": [
+              "zlib@1.2.11-40.el9"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 19.24,
+            "patch_share_pct": 7.19,
+            "estimated_penalty_points": 6.2569
+          },
+          {
+            "cve_id": "CVE-2022-37434",
+            "cvss": 9.8,
+            "epss": 0.19243,
+            "epss_missing": false,
+            "patch_age_days": 1584.53,
+            "affected_packages": [
+              "zlib@1.2.11-40.el9"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 9.35,
+            "patch_share_pct": 5.78,
+            "estimated_penalty_points": 3.509
+          },
+          {
+            "cve_id": "CVE-2023-45853",
+            "cvss": 9.8,
+            "epss": 0.03448,
+            "epss_missing": false,
+            "patch_age_days": 1149.74,
+            "affected_packages": [
+              "zlib@1.2.11-40.el9"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 1.68,
+            "patch_share_pct": 3.92,
+            "estimated_penalty_points": 1.2191
+          }
+        ]
+      },
+      "v12_nats": {
+        "group": "infra_observability",
+        "dedup_packages": 11,
+        "cpe_coverage_pct": 100.0,
+        "unique_cves": 1,
+        "b0_score": 92.219369,
+        "b0_rank": 6,
+        "hvrs_score": 90.965756,
+        "hvrs_rank": 9,
+        "rank_shift_b0_to_hvrs": -3,
+        "penalty_exploit": 0.916419,
+        "penalty_patch": 2.020703,
+        "penalty_density": 6.097121,
+        "top5_cves": [
+          {
+            "cve_id": "CVE-2017-3204",
+            "cvss": 8.1,
+            "epss": 0.03156,
+            "epss_missing": false,
+            "patch_age_days": 3533.21,
+            "affected_packages": [
+              "golang.org/x/crypto@v0.58.0"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 100.0,
+            "patch_share_pct": 100.0,
+            "estimated_penalty_points": 2.9371
+          }
+        ]
+      },
+      "v18_golang_alpine": {
+        "group": "language_runtimes",
+        "dedup_packages": 38,
+        "cpe_coverage_pct": 50.0,
+        "unique_cves": 47,
+        "b0_score": 4.217195,
+        "b0_rank": 18,
+        "hvrs_score": 69.128961,
+        "hvrs_rank": 19,
+        "rank_shift_b0_to_hvrs": -1,
+        "penalty_exploit": 4.310246,
+        "penalty_patch": 19.687904,
+        "penalty_density": 6.872889,
+        "top5_cves": [
+          {
+            "cve_id": "CVE-2025-61726",
+            "cvss": 7.5,
+            "epss": 0.02292,
+            "epss_missing": false,
+            "patch_age_days": 311.99,
+            "affected_packages": [
+              "go@1.22.12"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 9.32,
+            "patch_share_pct": 2.53,
+            "estimated_penalty_points": 0.9007
+          },
+          {
+            "cve_id": "CVE-2025-68121",
+            "cvss": 10.0,
+            "epss": 0.00902,
+            "epss_missing": false,
+            "patch_age_days": 304.07,
+            "affected_packages": [
+              "go@1.22.12"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 4.89,
+            "patch_share_pct": 3.19,
+            "estimated_penalty_points": 0.8398
+          },
+          {
+            "cve_id": "CVE-2025-4674",
+            "cvss": 8.6,
+            "epss": 0.00475,
+            "epss_missing": false,
+            "patch_age_days": 494.91,
+            "affected_packages": [
+              "go@1.22.12"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 2.21,
+            "patch_share_pct": 3.56,
+            "estimated_penalty_points": 0.7969
+          },
+          {
+            "cve_id": "CVE-2026-33814",
+            "cvss": 7.5,
+            "epss": 0.02227,
+            "epss_missing": false,
+            "patch_age_days": 212.99,
+            "affected_packages": [
+              "go@1.22.12"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 9.06,
+            "patch_share_pct": 1.95,
+            "estimated_penalty_points": 0.7735
+          },
+          {
+            "cve_id": "CVE-2025-26519",
+            "cvss": 7.0,
+            "epss": 0.0035,
+            "epss_missing": false,
+            "patch_age_days": 660.66,
+            "affected_packages": [
+              "musl@1.2.5-r8"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 1.33,
+            "patch_share_pct": 3.26,
+            "estimated_penalty_points": 0.6982
+          }
+        ]
+      },
+      "v14_grafana": {
+        "group": "infra_observability",
+        "dedup_packages": 785,
+        "cpe_coverage_pct": 93.5,
+        "unique_cves": 22,
+        "b0_score": 21.805673,
+        "b0_rank": 14,
+        "hvrs_score": 84.623341,
+        "hvrs_rank": 13,
+        "rank_shift_b0_to_hvrs": 1,
+        "penalty_exploit": 3.612333,
+        "penalty_patch": 9.826527,
+        "penalty_density": 1.937798,
+        "top5_cves": [
+          {
+            "cve_id": "CVE-2015-5237",
+            "cvss": 8.8,
+            "epss": 0.04963,
+            "epss_missing": false,
+            "patch_age_days": 3359.11,
+            "affected_packages": [
+              "google.golang.org/protobuf@v1.36.12"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 15.66,
+            "patch_share_pct": 7.67,
+            "estimated_penalty_points": 1.3191
+          },
+          {
+            "cve_id": "CVE-2017-3204",
+            "cvss": 8.1,
+            "epss": 0.03156,
+            "epss_missing": false,
+            "patch_age_days": 3533.21,
+            "affected_packages": [
+              "golang.org/x/crypto@v0.57.0",
+              "golang.org/x/crypto@v0.58.0",
+              "golang.org/x/crypto@v0.59.0"
+            ],
+            "affected_package_count": 3,
+            "exploit_share_pct": 9.16,
+            "patch_share_pct": 6.73,
+            "estimated_penalty_points": 0.9919
+          },
+          {
+            "cve_id": "CVE-2018-17075",
+            "cvss": 7.5,
+            "epss": 0.02774,
+            "epss_missing": false,
+            "patch_age_days": 3003.73,
+            "affected_packages": [
+              "golang.org/x/net@v0.58.0",
+              "golang.org/x/net@v0.60.0",
+              "golang.org/x/net@v0.61.0",
+              "golang.org/x/net@v0.62.0",
+              "golang.org/x/net@v0.63.0"
+            ],
+            "affected_package_count": 5,
+            "exploit_share_pct": 7.46,
+            "patch_share_pct": 6.16,
+            "estimated_penalty_points": 0.8748
+          },
+          {
+            "cve_id": "CVE-2018-17143",
+            "cvss": 7.5,
+            "epss": 0.02772,
+            "epss_missing": false,
+            "patch_age_days": 3002.23,
+            "affected_packages": [
+              "golang.org/x/net@v0.58.0",
+              "golang.org/x/net@v0.60.0",
+              "golang.org/x/net@v0.61.0",
+              "golang.org/x/net@v0.62.0",
+              "golang.org/x/net@v0.63.0"
+            ],
+            "affected_package_count": 5,
+            "exploit_share_pct": 7.45,
+            "patch_share_pct": 6.16,
+            "estimated_penalty_points": 0.8746
+          },
+          {
+            "cve_id": "CVE-2018-17846",
+            "cvss": 7.5,
+            "epss": 0.02515,
+            "epss_missing": false,
+            "patch_age_days": 2988.48,
+            "affected_packages": [
+              "golang.org/x/net@v0.58.0",
+              "golang.org/x/net@v0.60.0",
+              "golang.org/x/net@v0.61.0",
+              "golang.org/x/net@v0.62.0",
+              "golang.org/x/net@v0.63.0"
+            ],
+            "affected_package_count": 5,
+            "exploit_share_pct": 6.76,
+            "patch_share_pct": 6.12,
+            "estimated_penalty_points": 0.8453
+          }
+        ]
+      },
+      "v17_node_slim": {
+        "group": "language_runtimes",
+        "dedup_packages": 282,
+        "cpe_coverage_pct": 100.0,
+        "unique_cves": 20,
+        "b0_score": 23.930892,
+        "b0_rank": 13,
+        "hvrs_score": 77.406249,
+        "hvrs_rank": 17,
+        "rank_shift_b0_to_hvrs": -4,
+        "penalty_exploit": 14.180682,
+        "penalty_patch": 6.522657,
+        "penalty_density": 1.890413,
+        "top5_cves": [
+          {
+            "cve_id": "CVE-2026-111497",
+            "cvss": 9.8,
+            "epss": 0.99998,
+            "epss_missing": false,
+            "patch_age_days": 45.24,
+            "affected_packages": [
+              "node@20.20.2"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 91.72,
+            "patch_share_pct": 6.54,
+            "estimated_penalty_points": 13.433
+          },
+          {
+            "cve_id": "CVE-2025-64756",
+            "cvss": 7.5,
+            "epss": 0.03493,
+            "epss_missing": false,
+            "patch_age_days": 384.07,
+            "affected_packages": [
+              "glob@10.4.2"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 2.45,
+            "patch_share_pct": 7.72,
+            "estimated_penalty_points": 0.8512
+          },
+          {
+            "cve_id": "CVE-2026-24842",
+            "cvss": 8.2,
+            "epss": 0.00608,
+            "epss_missing": false,
+            "patch_age_days": 312.78,
+            "affected_packages": [
+              "tar@6.2.1"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 0.47,
+            "patch_share_pct": 6.88,
+            "estimated_penalty_points": 0.5149
+          },
+          {
+            "cve_id": "CVE-2026-24001",
+            "cvss": 7.5,
+            "epss": 0.00616,
+            "epss_missing": false,
+            "patch_age_days": 318.7,
+            "affected_packages": [
+              "diff@5.2.0"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 0.43,
+            "patch_share_pct": 6.37,
+            "estimated_penalty_points": 0.4767
+          },
+          {
+            "cve_id": "CVE-2026-27903",
+            "cvss": 7.5,
+            "epss": 0.00638,
+            "epss_missing": false,
+            "patch_age_days": 283.74,
+            "affected_packages": [
+              "minimatch@9.0.5"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 0.45,
+            "patch_share_pct": 5.91,
+            "estimated_penalty_points": 0.4492
+          }
+        ]
+      },
+      "v09_mongo": {
+        "group": "databases",
+        "dedup_packages": 176,
+        "cpe_coverage_pct": 98.86,
+        "unique_cves": 55,
+        "b0_score": 2.349424,
+        "b0_rank": 20,
+        "hvrs_score": 77.260772,
+        "hvrs_rank": 18,
+        "rank_shift_b0_to_hvrs": 2,
+        "penalty_exploit": 6.57059,
+        "penalty_patch": 14.430652,
+        "penalty_density": 1.737986,
+        "top5_cves": [
+          {
+            "cve_id": "CVE-2017-3204",
+            "cvss": 8.1,
+            "epss": 0.03156,
+            "epss_missing": false,
+            "patch_age_days": 3533.21,
+            "affected_packages": [
+              "golang.org/x/crypto@v0.58.0"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 6.26,
+            "patch_share_pct": 5.37,
+            "estimated_penalty_points": 1.1862
+          },
+          {
+            "cve_id": "CVE-2018-17075",
+            "cvss": 7.5,
+            "epss": 0.02774,
+            "epss_missing": false,
+            "patch_age_days": 3003.73,
+            "affected_packages": [
+              "golang.org/x/net@v0.61.0"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 5.09,
+            "patch_share_pct": 4.92,
+            "estimated_penalty_points": 1.0446
+          },
+          {
+            "cve_id": "CVE-2018-17143",
+            "cvss": 7.5,
+            "epss": 0.02772,
+            "epss_missing": false,
+            "patch_age_days": 3002.23,
+            "affected_packages": [
+              "golang.org/x/net@v0.61.0"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 5.09,
+            "patch_share_pct": 4.92,
+            "estimated_penalty_points": 1.0443
+          },
+          {
+            "cve_id": "CVE-2018-17846",
+            "cvss": 7.5,
+            "epss": 0.02515,
+            "epss_missing": false,
+            "patch_age_days": 2988.48,
+            "affected_packages": [
+              "golang.org/x/net@v0.61.0"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 4.62,
+            "patch_share_pct": 4.88,
+            "estimated_penalty_points": 1.0083
+          },
+          {
+            "cve_id": "CVE-2018-17142",
+            "cvss": 7.5,
+            "epss": 0.02377,
+            "epss_missing": false,
+            "patch_age_days": 3002.23,
+            "affected_packages": [
+              "golang.org/x/net@v0.61.0"
+            ],
+            "affected_package_count": 1,
+            "exploit_share_pct": 4.36,
+            "patch_share_pct": 4.87,
+            "estimated_penalty_points": 0.9889
+          }
+        ]
+      }
+    }
+  },
+  "M4_ablation_study": {
+    "models": [
+      "H_VRS_Full",
+      "A1_No_EPSS",
+      "A2_No_PatchAge",
+      "A3_No_Density",
+      "B0_CVSS_Sum",
+      "B1_CVSS_Mean"
+    ],
+    "spearman_matrix": {
+      "H_VRS_Full": {
+        "H_VRS_Full": 1.0,
+        "A1_No_EPSS": 0.945865,
+        "A2_No_PatchAge": 0.93985,
+        "A3_No_Density": 0.945865,
+        "B0_CVSS_Sum": 0.908271,
+        "B1_CVSS_Mean": 0.383459
+      },
+      "A1_No_EPSS": {
+        "H_VRS_Full": 0.945865,
+        "A1_No_EPSS": 1.0,
+        "A2_No_PatchAge": 0.816541,
+        "A3_No_Density": 0.891729,
+        "B0_CVSS_Sum": 0.944361,
+        "B1_CVSS_Mean": 0.314286
+      },
+      "A2_No_PatchAge": {
+        "H_VRS_Full": 0.93985,
+        "A1_No_EPSS": 0.816541,
+        "A2_No_PatchAge": 1.0,
+        "A3_No_Density": 0.86015,
+        "B0_CVSS_Sum": 0.762406,
+        "B1_CVSS_Mean": 0.469173
+      },
+      "A3_No_Density": {
+        "H_VRS_Full": 0.945865,
+        "A1_No_EPSS": 0.891729,
+        "A2_No_PatchAge": 0.86015,
+        "A3_No_Density": 1.0,
+        "B0_CVSS_Sum": 0.893233,
+        "B1_CVSS_Mean": 0.427068
+      },
+      "B0_CVSS_Sum": {
+        "H_VRS_Full": 0.908271,
+        "A1_No_EPSS": 0.944361,
+        "A2_No_PatchAge": 0.762406,
+        "A3_No_Density": 0.893233,
+        "B0_CVSS_Sum": 1.0,
+        "B1_CVSS_Mean": 0.396992
+      },
+      "B1_CVSS_Mean": {
+        "H_VRS_Full": 0.383459,
+        "A1_No_EPSS": 0.314286,
+        "A2_No_PatchAge": 0.469173,
+        "A3_No_Density": 0.427068,
+        "B0_CVSS_Sum": 0.396992,
+        "B1_CVSS_Mean": 1.0
+      }
+    },
+    "kendall_matrix": {
+      "H_VRS_Full": {
+        "H_VRS_Full": 1.0,
+        "A1_No_EPSS": 0.873684,
+        "A2_No_PatchAge": 0.852632,
+        "A3_No_Density": 0.831579,
+        "B0_CVSS_Sum": 0.778947,
+        "B1_CVSS_Mean": 0.231579
+      },
+      "A1_No_EPSS": {
+        "H_VRS_Full": 0.873684,
+        "A1_No_EPSS": 1.0,
+        "A2_No_PatchAge": 0.726316,
+        "A3_No_Density": 0.789474,
+        "B0_CVSS_Sum": 0.842105,
+        "B1_CVSS_Mean": 0.147368
+      },
+      "A2_No_PatchAge": {
+        "H_VRS_Full": 0.852632,
+        "A1_No_EPSS": 0.726316,
+        "A2_No_PatchAge": 1.0,
+        "A3_No_Density": 0.747368,
+        "B0_CVSS_Sum": 0.631579,
+        "B1_CVSS_Mean": 0.336842
+      },
+      "A3_No_Density": {
+        "H_VRS_Full": 0.831579,
+        "A1_No_EPSS": 0.789474,
+        "A2_No_PatchAge": 0.747368,
+        "A3_No_Density": 1.0,
+        "B0_CVSS_Sum": 0.8,
+        "B1_CVSS_Mean": 0.294737
+      },
+      "B0_CVSS_Sum": {
+        "H_VRS_Full": 0.778947,
+        "A1_No_EPSS": 0.842105,
+        "A2_No_PatchAge": 0.631579,
+        "A3_No_Density": 0.8,
+        "B0_CVSS_Sum": 1.0,
+        "B1_CVSS_Mean": 0.284211
+      },
+      "B1_CVSS_Mean": {
+        "H_VRS_Full": 0.231579,
+        "A1_No_EPSS": 0.147368,
+        "A2_No_PatchAge": 0.336842,
+        "A3_No_Density": 0.294737,
+        "B0_CVSS_Sum": 0.284211,
+        "B1_CVSS_Mean": 1.0
+      }
+    },
+    "comparison_vs_hvrs_full": {
+      "A1_No_EPSS": {
+        "spearman_rho": 0.945865,
+        "kendall_tau": 0.873684,
+        "top5_jaccard": 1.0,
+        "top10_jaccard": 0.8182,
+        "mean_abs_rank_diff": 1.1,
+        "max_abs_rank_diff": 7,
+        "mean_score_diff_hvrs_minus_other": 37.1866,
+        "top3_shifted_vendors": [
+          {
+            "vendor_id": "v17_node_slim",
+            "hvrs_rank": 17,
+            "other_rank": 10,
+            "abs_rank_diff": 7,
+            "signed_shift_from_other": -7,
+            "hvrs_score": 77.406249,
+            "other_score": 34.630011
+          },
+          {
+            "vendor_id": "v12_nats",
+            "hvrs_rank": 9,
+            "other_rank": 6,
+            "abs_rank_diff": 3,
+            "signed_shift_from_other": -3,
+            "hvrs_score": 90.965756,
+            "other_score": 65.513646
+          },
+          {
+            "vendor_id": "v19_temurin_jre",
+            "hvrs_rank": 11,
+            "other_rank": 13,
+            "abs_rank_diff": 2,
+            "signed_shift_from_other": 2,
+            "hvrs_score": 85.196154,
+            "other_score": 29.154757
+          }
+        ]
+      },
+      "A2_No_PatchAge": {
+        "spearman_rho": 0.93985,
+        "kendall_tau": 0.852632,
+        "top5_jaccard": 1.0,
+        "top10_jaccard": 0.8182,
+        "mean_abs_rank_diff": 1.1,
+        "max_abs_rank_diff": 7,
+        "mean_score_diff_hvrs_minus_other": -4.0983,
+        "top3_shifted_vendors": [
+          {
+            "vendor_id": "v12_nats",
+            "hvrs_rank": 9,
+            "other_rank": 16,
+            "abs_rank_diff": 7,
+            "signed_shift_from_other": 7,
+            "hvrs_score": 90.965756,
+            "other_score": 89.209937
+          },
+          {
+            "vendor_id": "v08_mariadb",
+            "hvrs_rank": 16,
+            "other_rank": 13,
+            "abs_rank_diff": 3,
+            "signed_shift_from_other": -3,
+            "hvrs_score": 82.830225,
+            "other_score": 91.197743
+          },
+          {
+            "vendor_id": "v11_rabbitmq",
+            "hvrs_rank": 14,
+            "other_rank": 11,
+            "abs_rank_diff": 3,
+            "signed_shift_from_other": -3,
+            "hvrs_score": 84.038282,
+            "other_score": 91.540817
+          }
+        ]
+      },
+      "A3_No_Density": {
+        "spearman_rho": 0.945865,
+        "kendall_tau": 0.831579,
+        "top5_jaccard": 1.0,
+        "top10_jaccard": 0.8182,
+        "mean_abs_rank_diff": 1.2,
+        "max_abs_rank_diff": 5,
+        "mean_score_diff_hvrs_minus_other": 26.8817,
+        "top3_shifted_vendors": [
+          {
+            "vendor_id": "v18_golang_alpine",
+            "hvrs_rank": 19,
+            "other_rank": 14,
+            "abs_rank_diff": 5,
+            "signed_shift_from_other": -5,
+            "hvrs_score": 69.128961,
+            "other_score": 41.014327
+          },
+          {
+            "vendor_id": "v14_grafana",
+            "hvrs_rank": 13,
+            "other_rank": 17,
+            "abs_rank_diff": 4,
+            "signed_shift_from_other": 4,
+            "hvrs_score": 84.623341,
+            "other_score": 37.059943
+          },
+          {
+            "vendor_id": "v12_nats",
+            "hvrs_rank": 9,
+            "other_rank": 6,
+            "abs_rank_diff": 3,
+            "signed_shift_from_other": -3,
+            "hvrs_score": 90.965756,
+            "other_score": 91.18632
+          }
+        ]
+      },
+      "B0_CVSS_Sum": {
+        "spearman_rho": 0.908271,
+        "kendall_tau": 0.778947,
+        "top5_jaccard": 1.0,
+        "top10_jaccard": 0.8182,
+        "mean_abs_rank_diff": 1.8,
+        "max_abs_rank_diff": 6,
+        "mean_score_diff_hvrs_minus_other": 40.5223,
+        "top3_shifted_vendors": [
+          {
+            "vendor_id": "v19_temurin_jre",
+            "hvrs_rank": 11,
+            "other_rank": 17,
+            "abs_rank_diff": 6,
+            "signed_shift_from_other": 6,
+            "hvrs_score": 85.196154,
+            "other_score": 4.788275
+          },
+          {
+            "vendor_id": "v07_mysql",
+            "hvrs_rank": 20,
+            "other_rank": 15,
+            "abs_rank_diff": 5,
+            "signed_shift_from_other": -5,
+            "hvrs_score": 52.16308,
+            "other_score": 7.50951
+          },
+          {
+            "vendor_id": "v17_node_slim",
+            "hvrs_rank": 17,
+            "other_rank": 13,
+            "abs_rank_diff": 4,
+            "signed_shift_from_other": -4,
+            "hvrs_score": 77.406249,
+            "other_score": 23.930892
+          }
+        ]
+      },
+      "B1_CVSS_Mean": {
+        "spearman_rho": 0.383459,
+        "kendall_tau": 0.231579,
+        "top5_jaccard": 1.0,
+        "top10_jaccard": 0.4286,
+        "mean_abs_rank_diff": 4.2,
+        "max_abs_rank_diff": 14,
+        "mean_score_diff_hvrs_minus_other": 39.9329,
+        "top3_shifted_vendors": [
+          {
+            "vendor_id": "v20_php_fpm",
+            "hvrs_rank": 6,
+            "other_rank": 20,
+            "abs_rank_diff": 14,
+            "signed_shift_from_other": 14,
+            "hvrs_score": 95.707964,
+            "other_score": 15.0
+          },
+          {
+            "vendor_id": "v07_mysql",
+            "hvrs_rank": 20,
+            "other_rank": 7,
+            "abs_rank_diff": 13,
+            "signed_shift_from_other": -13,
+            "hvrs_score": 52.16308,
+            "other_score": 33.615385
+          },
+          {
+            "vendor_id": "v06_postgres",
+            "hvrs_rank": 7,
+            "other_rank": 18,
+            "abs_rank_diff": 11,
+            "signed_shift_from_other": 11,
+            "hvrs_score": 94.859712,
+            "other_score": 22.625
+          }
+        ]
+      }
+    }
+  },
+  "M5_scalability_and_cost": {
+    "regression_by_vendor_count": {
+      "slope_sec_per_vendor": 0.313928,
+      "ms_per_vendor": 313.93,
+      "intercept_sec": -0.73071,
+      "r_squared": 0.941649
+    },
+    "regression_by_package_count": {
+      "slope_sec_per_pkg": 0.001645,
+      "ms_per_100_packages": 164.55,
+      "r_squared": 0.908747
+    },
+    "batch_summary": [
+      {
+        "batch_size": 5,
+        "repeats": 5,
+        "packages_processed": 918,
+        "wall_mean_s": 1.0793,
+        "wall_std_s": 0.0745,
+        "cpu_mean_s": 0.8906,
+        "tracemalloc_peak_max_mb": 2.86,
+        "rss_max_mb": 149.31,
+        "wall_cv_pct": 6.9
+      },
+      {
+        "batch_size": 10,
+        "repeats": 5,
+        "packages_processed": 1640,
+        "wall_mean_s": 2.3602,
+        "wall_std_s": 0.2173,
+        "cpu_mean_s": 2.1156,
+        "tracemalloc_peak_max_mb": 4.07,
+        "rss_max_mb": 151.87,
+        "wall_cv_pct": 9.21
+      },
+      {
+        "batch_size": 15,
+        "repeats": 5,
+        "packages_processed": 2870,
+        "wall_mean_s": 3.3538,
+        "wall_std_s": 0.096,
+        "cpu_mean_s": 2.9344,
+        "tracemalloc_peak_max_mb": 5.12,
+        "rss_max_mb": 155.48,
+        "wall_cv_pct": 2.86
+      },
+      {
+        "batch_size": 20,
+        "repeats": 5,
+        "packages_processed": 3614,
+        "wall_mean_s": 5.9802,
+        "wall_std_s": 0.3098,
+        "cpu_mean_s": 5.2406,
+        "tracemalloc_peak_max_mb": 13.3,
+        "rss_max_mb": 167.61,
+        "wall_cv_pct": 5.18
+      }
+    ],
+    "max_wall_20_vendors_s": 6.3768,
+    "max_tracemalloc_peak_mb": 13.3,
+    "max_process_rss_mb": 167.61,
+    "passes_runtime_criterion": true,
+    "passes_ram_criterion": true,
+    "projected_cicd_runtime_sec": {
+      "100_images": 30.66,
+      "500_images": 156.23
+    }
+  }
+}

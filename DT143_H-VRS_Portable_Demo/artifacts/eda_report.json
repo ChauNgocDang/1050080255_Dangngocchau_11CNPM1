@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS",
+  "t_assessment_utc": "2026-12-06T20:01:32.427176+00:00",
+  "generated_at_utc": "2026-12-07T05:56:49.724649+00:00",
+  "cve_epss_eda": {
+    "total_active_cves": 349188,
+    "cvss_severity_counts": {
+      "Critical (9.0-10.0)": 45297,
+      "High (7.0-8.9)": 134368,
+      "Medium (4.0-6.9)": 144748,
+      "Low (0.0-3.9)": 9003,
+      "Missing": 15772
+    },
+    "cvss_severity_pct": {
+      "Critical (9.0-10.0)": 12.972,
+      "High (7.0-8.9)": 38.48,
+      "Medium (4.0-6.9)": 41.453,
+      "Low (0.0-3.9)": 2.578,
+      "Missing": 4.517
+    },
+    "epss_distribution": {
+      "count": 349188,
+      "mean": 0.020396,
+      "std": 0.080945,
+      "p25": 0.00275,
+      "p50_median": 0.00484,
+      "p75": 0.01079,
+      "p90": 0.025103,
+      "p95": 0.05159,
+      "p99": 0.448908,
+      "max": 0.99999,
+      "lt_0_01_count": 254788,
+      "lt_0_01_pct": 72.966,
+      "lt_0_05_count": 331279,
+      "lt_0_05_pct": 94.871,
+      "gte_0_10_count": 10795,
+      "gte_0_10_pct": 3.091,
+      "gte_0_50_count": 3167,
+      "gte_0_50_pct": 0.907
+    },
+    "false_penalization_zone": {
+      "scored_cves_total": 333416,
+      "high_or_critical_count": 179665,
+      "high_crit_with_epss_lt_0_05_count": 165063,
+      "high_crit_with_epss_lt_0_05_pct_of_scored": 49.507,
+      "high_crit_with_epss_lt_0_05_pct_of_high_crit": 91.873,
+      "high_crit_with_epss_lt_0_01_count": 111855,
+      "high_crit_with_epss_lt_0_01_pct_of_high_crit": 62.258,
+      "critical_with_epss_lt_0_05_count": 38938
+    },
+    "epss_priors_by_cvss_band": {
+      "Critical": 0.01079,
+      "High": 0.00564,
+      "Medium": 0.00385,
+      "Low": 0.00272,
+      "Overall": 0.00484
+    },
+    "missing_cvss_by_year": [
+      {
+        "year": 2015,
+        "total_cves": 5565,
+        "missing_cvss_count": 0,
+        "missing_cvss_pct": 0.0
+      },
+      {
+        "year": 2016,
+        "total_cves": 6319,
+        "missing_cvss_count": 0,
+        "missing_cvss_pct": 0.0
+      },
+      {
+        "year": 2017,
+        "total_cves": 14200,
+        "missing_cvss_count": 0,
+        "missing_cvss_pct": 0.0
+      },
+      {
+        "year": 2018,
+        "total_cves": 16190,
+        "missing_cvss_count": 0,
+        "missing_cvss_pct": 0.0
+      },
+      {
+        "year": 2019,
+        "total_cves": 16614,
+        "missing_cvss_count": 0,
+        "missing_cvss_pct": 0.0
+      },
+      {
+        "year": 2020,
+        "total_cves": 17631,
+        "missing_cvss_count": 0,
+        "missing_cvss_pct": 0.0
+      },
+      {
+        "year": 2021,
+        "total_cves": 20105,
+        "missing_cvss_count": 0,
+        "missing_cvss_pct": 0.0
+      },
+      {
+        "year": 2022,
+        "total_cves": 25006,
+        "missing_cvss_count": 2,
+        "missing_cvss_pct": 0.008
+      },
+      {
+        "year": 2023,
+        "total_cves": 28667,
+        "missing_cvss_count": 1,
+        "missing_cvss_pct": 0.003
+      },
+      {
+        "year": 2024,
+        "total_cves": 39944,
+        "missing_cvss_count": 324,
+        "missing_cvss_pct": 0.811
+      },
+      {
+        "year": 2025,
+        "total_cves": 47966,
+        "missing_cvss_count": 2632,
+        "missing_cvss_pct": 5.487
+      },
+      {
+        "year": 2026,
+        "total_cves": 110981,
+        "missing_cvss_count": 12813,
+        "missing_cvss_pct": 11.545
+      }
+    ],
+    "temporal_exposure_audit": {
+      "t_assessment_utc": "2026-12-06T20:01:32.427176+00:00",
+      "future_published_leakage_count": 0,
+      "invalid_published_count": 0,
+      "age_days_min": 0.57,
+      "age_days_p10": 58.41,
+      "age_days_p25": 208.07,
+      "age_days_median": 846.27,
+      "age_days_mean": 1209.92,
+      "age_days_p75": 1959.95,
+      "age_days_p90": 3072.56,
+      "age_days_max": 4351.0,
+      "within_30d_pct": 5.339,
+      "within_90d_pct": 14.596,
+      "within_180d_pct": 23.082,
+      "within_365d_pct": 33.134
+    }
+  },
+  "sbom_eda": {
+    "vendor_size_skew": {
+      "total_vendors": 20,
+      "dedup_packages_total": 3614,
+      "min_vendor": "v12_nats",
+      "min_packages": 11,
+      "max_vendor": "v14_grafana",
+      "max_packages": 785,
+      "max_to_min_ratio": 71.36,
+      "mean_packages": 180.7,
+      "median_packages": 152.5,
+      "std_packages": 165.79
+    },
+    "group_breakdown": [
+      {
+        "group": "databases",
+        "vendor_count": 5,
+        "pkg_min": 79,
+        "pkg_max": 176,
+        "pkg_mean": 144.4,
+        "pkg_median": 152.0,
+        "mean_cpe_coverage_pct": 99.53,
+        "ecosystems": {
+          "deb": 508,
+          "rpm": 117,
+          "go-module": 67,
+          "python": 21,
+          "npm": 8,
+          "binary": 1
+        }
+      },
+      {
+        "group": "infra_observability",
+        "vendor_count": 5,
+        "pkg_min": 11,
+        "pkg_max": 785,
+        "pkg_mean": 246.0,
+        "pkg_median": 107.0,
+        "mean_cpe_coverage_pct": 96.85,
+        "ecosystems": {
+          "go-module": 1019,
+          "deb": 174,
+          "apk": 29,
+          "binary": 5,
+          "npm": 3
+        }
+      },
+      {
+        "group": "language_runtimes",
+        "vendor_count": 5,
+        "pkg_min": 38,
+        "pkg_max": 282,
+        "pkg_mean": 148.8,
+        "pkg_median": 153.0,
+        "mean_cpe_coverage_pct": 89.74,
+        "ecosystems": {
+          "deb": 487,
+          "npm": 194,
+          "go-module": 31,
+          "apk": 16,
+          "binary": 9,
+          "php-pear": 5,
+          "python": 1,
+          "java-archive": 1
+        }
+      },
+      {
+        "group": "web_proxy",
+        "vendor_count": 5,
+        "pkg_min": 84,
+        "pkg_max": 387,
+        "pkg_mean": 183.6,
+        "pkg_median": 153.0,
+        "mean_cpe_coverage_pct": 97.66,
+        "ecosystems": {
+          "go-module": 518,
+          "deb": 347,
+          "apk": 50,
+          "binary": 2,
+          "java-archive": 1
+        }
+      }
+    ],
+    "cpe_gaps": {
+      "total_packages_without_cpe": 130,
+      "missing_cpe_pct": 3.6,
+      "without_cpe_by_package_type": {
+        "go-module": 130
+      },
+      "without_cpe_by_vendor": {
+        "v14_grafana": 51,
+        "v04_traefik": 24,
+        "v18_golang_alpine": 19,
+        "v15_prometheus": 18,
+        "v03_caddy": 10,
+        "v08_mariadb": 2,
+        "v09_mongo": 2,
+        "v11_rabbitmq": 2,
+        "v19_temurin_jre": 2
+      },
+      "v18_golang_alpine_missing_samples": [
+        {
+          "package_name": "cmd/addr2line",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/asm",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/buildid",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/cgo",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/compile",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/covdata",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/cover",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/doc",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/fix",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/go",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/gofmt",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/link",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/nm",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/objdump",
+          "package_type": "go-module"
+        },
+        {
+          "package_name": "cmd/pack",
+          "package_type": "go-module"
+        }
+      ]
+    },
+    "dry_run_cpe_key_probe": {
+      "unique_sbom_vendor_product_pairs": 5134,
+      "unique_nvd_vendor_product_pairs": 93082,
+      "matched_vendor_product_pairs": 88,
+      "pair_overlap_pct": 1.71,
+      "cpe_bearing_packages_total": 3484,
+      "packages_with_nvd_key_hit": 193,
+      "package_key_hit_pct": 5.54,
+      "by_package_type": {
+        "apk": {
+          "cpe_bearing_packages": 95,
+          "packages_matching_nvd_vp_key": 18,
+          "key_match_rate_pct": 18.95
+        },
+        "binary": {
+          "cpe_bearing_packages": 17,
+          "packages_matching_nvd_vp_key": 14,
+          "key_match_rate_pct": 82.35
+        },
+        "deb": {
+          "cpe_bearing_packages": 1516,
+          "packages_matching_nvd_vp_key": 18,
+          "key_match_rate_pct": 1.19
+        },
+        "go-module": {
+          "cpe_bearing_packages": 1505,
+          "packages_matching_nvd_vp_key": 108,
+          "key_match_rate_pct": 7.18
+        },
+        "java-archive": {
+          "cpe_bearing_packages": 2,
+          "packages_matching_nvd_vp_key": 0,
+          "key_match_rate_pct": 0.0
+        },
+        "npm": {
+          "cpe_bearing_packages": 205,
+          "packages_matching_nvd_vp_key": 19,
+          "key_match_rate_pct": 9.27
+        },
+        "php-pear": {
+          "cpe_bearing_packages": 5,
+          "packages_matching_nvd_vp_key": 0,
+          "key_match_rate_pct": 0.0
+        },
+        "python": {
+          "cpe_bearing_packages": 22,
+          "packages_matching_nvd_vp_key": 8,
+          "key_match_rate_pct": 36.36
+        },
+        "rpm": {
+          "cpe_bearing_packages": 117,
+          "packages_matching_nvd_vp_key": 8,
+          "key_match_rate_pct": 6.84
+        }
+      },
+      "note": "Dry-run key existence probe only (no version matching, scoring, or ranking performed in Phase 2)."
+    }
+  }
+}

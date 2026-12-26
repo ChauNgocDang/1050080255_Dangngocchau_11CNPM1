@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0b1220; color: #e2e8f0; margin: 0; padding: 28px; }
+  .wrap { max-width: 1380px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px 0; color: #f8fafc; }
+  .sub { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .card { background: #111b2e; border: 1px solid #24324d; border-radius: 10px; padding: 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 10px 0; color: #38bdf8; display: flex; justify-content: space-between; }
+  .badge { background: #064e3b; color: #34d399; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .kv { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid #1e293b; }
+  .kv:last-child { border-bottom: none; }
+  .k { color: #94a3b8; }
+  .v { font-weight: 600; color: #f8fafc; }
+  .mono { font-family: Consolas, 'Courier New', monospace; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #1e293b; }
+  th { color: #94a3b8; font-weight: 600; background: #0f172a; }
+  .ok { color: #34d399; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DT143 Phase 6 — Clean-Room Verification, Hygiene Audit &amp; Submission Manifest</h1>
+  <div class="sub">Project H-VRS | Locked Config SHA-256: <span class="mono">57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7</span></div>
+  <div class="grid">
+    <div class="card">
+      <h2>Clean-Room Verification <span class="badge">PASS</span></h2>
+      <div class="kv"><span class="k">Isolated Temp Workspace</span><span class="v">Cleaned = True</span></div>
+      <div class="kv"><span class="k">Pipeline CLI Exit Code</span><span class="v">0 (3.817s)</span></div>
+      <div class="kv"><span class="k">Max Abs Score Diff vs E1</span><span class="v">0.0</span></div>
+      <div class="kv"><span class="k">Rank Mismatches (20x6)</span><span class="v">0</span></div>
+      <div class="kv"><span class="k">Pytest Summary</span><span class="v">29 passed (2.299s)</span></div>
+    </div>
+    <div class="card">
+      <h2>Secret &amp; Path Hygiene Audit <span class="badge">PASS</span></h2>
+      <div class="kv"><span class="k">Tracked Text Files Scanned</span><span class="v">112</span></div>
+      <div class="kv"><span class="k">Violations Found</span><span class="v">0</span></div>
+      <div class="kv"><span class="k">Config Lock Intact</span><span class="v">True</span></div>
+      <div class="kv"><span class="k">.gitignore Blocks .env</span><span class="v">True</span></div>
+      <div class="kv"><span class="k">Root .env Exposed in Archive</span><span class="v">False (Excluded)</span></div>
+    </div>
+    <div class="card">
+      <h2>Submission Package <span class="badge">PACKAGED</span></h2>
+      <div class="kv"><span class="k">Archive Path</span><span class="v mono">dist/DT143_H-VRS_Submission_Package.zip</span></div>
+      <div class="kv"><span class="k">Archived File Count</span><span class="v">152 files</span></div>
+      <div class="kv"><span class="k">Archive Size (Compressed)</span><span class="v">17.15 MB</span></div>
+      <div class="kv"><span class="k">Derived CSV Datasets</span><span class="v">3 CSV + README (71 Top-5 rows)</span></div>
+      <div class="kv"><span class="k">ZIP SHA-256</span><span class="v mono">See dist/PACKAGE_MANIFEST.json</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Isolated Clean-Room Pytest Suite Execution (Sample 14 of 29 tests; +15 more PASSED)</h2>
+    <table>
+      <thead><tr><th>Test Case (Isolated Temp Copy)</th><th>Result</th></tr></thead>
+      <tbody><tr><td class='mono'>tests/test_demo_api.py::test_overview_endpoint</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_demo_api.py::test_vendors_list_and_filtering</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_demo_api.py::test_vendor_detail_and_404</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_demo_api.py::test_evaluation_endpoint</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_demo_api.py::test_what_if_simulator_and_validation</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_integration_pipeline.py::test_golden_end_to_end_fixture</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_integration_pipeline.py::test_real_3_vendor_smoke_integration</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_negative_security.py::test_malformed_or_empty_sbom_rejected</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_negative_security.py::test_zero_cpe_package_flagged_explicitly</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_negative_security.py::test_corrupted_feed_checksum_fails</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_negative_security.py::test_missing_cvss_and_epss_not_silent_zero</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_negative_security.py::test_cpe_version_range_boundary_enforcement</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_negative_security.py::test_duplicate_packages_and_cves_deduplicated</td><td class='ok'>PASSED</td></tr>
+<tr><td class='mono'>tests/test_negative_security.py::test_boundary_zero_vuln_and_negative_age_guard</td><td class='ok'>PASSED</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

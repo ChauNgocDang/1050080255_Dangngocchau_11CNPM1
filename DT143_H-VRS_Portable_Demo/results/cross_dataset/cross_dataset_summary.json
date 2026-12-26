@@ -1,0 +1,3731 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS-CrossDataset",
+  "generated_at_utc": "2026-12-10T19:57:21.855170+00:00",
+  "scoring_config_sha256": "57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7",
+  "t_assessment_utc": "2026-12-06T20:01:32.427176+00:00",
+  "total_eval_runtime_s": 117.24,
+  "datasets": [
+    {
+      "dataset_id": "Orig_20_cohort",
+      "label": "Tập gốc: 20 Official Docker Images",
+      "short_label": "Tập gốc (20)",
+      "kind": "container",
+      "sample_count": 20,
+      "vulnerable_sample_count": 15,
+      "dedup_packages_total": 3614,
+      "mean_packages": 180.7,
+      "mean_cpe_coverage_pct": 95.94,
+      "total_unique_cves": 397,
+      "total_scored_cves": 397,
+      "mean_patch_age_days": 974.2,
+      "hvrs_mean": 87.18,
+      "hvrs_median": 86.41,
+      "hvrs_min": 52.16,
+      "hvrs_max": 100.0,
+      "b0_mean": 46.66,
+      "b1_mean": 47.25,
+      "max_explainability_err": 7.105427357601002e-15,
+      "pillar_share_pct": {
+        "exploit": 31.7,
+        "patch_age": 55.78,
+        "density": 12.52
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.998175,
+          "spearman_rho_min": 0.996992,
+          "spearman_rho_ci95": [
+            0.998015,
+            0.998346
+          ],
+          "kendall_tau_mean": 0.987228,
+          "kendall_tau_min": 0.978947,
+          "kendall_tau_ci95": [
+            0.986105,
+            0.988421
+          ],
+          "mean_abs_rank_shift": 0.121333
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.994757,
+          "spearman_rho_min": 0.986466,
+          "spearman_rho_ci95": [
+            0.994266,
+            0.995198
+          ],
+          "kendall_tau_mean": 0.968421,
+          "kendall_tau_min": 0.926316,
+          "kendall_tau_ci95": [
+            0.965965,
+            0.970667
+          ],
+          "mean_abs_rank_shift": 0.290667
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.953133,
+          "spearman_rho_min": 0.76391,
+          "spearman_rho_ci95": [
+            0.94423,
+            0.961675
+          ],
+          "kendall_tau_mean": 0.890877,
+          "kendall_tau_min": 0.663158,
+          "kendall_tau_ci95": [
+            0.881474,
+            0.900211
+          ],
+          "mean_abs_rank_shift": 0.854
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.983789,
+          "spearman_rho_min": 0.930827,
+          "spearman_rho_ci95": [
+            0.980912,
+            0.986496
+          ],
+          "kendall_tau_mean": 0.943368,
+          "kendall_tau_min": 0.852632,
+          "kendall_tau_ci95": [
+            0.938314,
+            0.94807
+          ],
+          "mean_abs_rank_shift": 0.487333
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.999168,
+          "spearman_rho_min": 0.996992,
+          "spearman_rho_ci95": [
+            0.999028,
+            0.999298
+          ],
+          "kendall_tau_mean": 0.994175,
+          "kendall_tau_min": 0.978947,
+          "kendall_tau_ci95": [
+            0.993193,
+            0.995088
+          ],
+          "mean_abs_rank_shift": 0.055333
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 300,
+            "hvrs_drop_mean": 3.845,
+            "hvrs_drop_ci95": [
+              3.4777,
+              4.2248
+            ],
+            "b0_drop_mean": 10.6956,
+            "b0_drop_ci95": [
+              9.4487,
+              11.9424
+            ],
+            "b1_drop_mean": 24.6714,
+            "wilcoxon_hvrs_vs_b0_p_raw": 4.121097814910332e-28,
+            "wilcoxon_hvrs_vs_b0_p_holm": 4.121097814910332e-28,
+            "significant_holm_0_05": true
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 300,
+            "hvrs_drop_mean": 2.2302,
+            "hvrs_drop_ci95": [
+              1.9818,
+              2.4873
+            ],
+            "b0_drop_mean": 9.6069,
+            "b0_drop_ci95": [
+              8.4876,
+              10.7217
+            ],
+            "b1_drop_mean": 20.6534,
+            "wilcoxon_hvrs_vs_b0_p_raw": 4.897720344229169e-33,
+            "wilcoxon_hvrs_vs_b0_p_holm": 9.795440688458338e-33,
+            "significant_holm_0_05": true
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 300,
+            "hvrs_drop_mean": 31.8019,
+            "hvrs_drop_ci95": [
+              29.9748,
+              33.64
+            ],
+            "b0_drop_mean": 11.1145,
+            "b0_drop_ci95": [
+              9.8148,
+              12.3894
+            ],
+            "b1_drop_mean": 26.254,
+            "wilcoxon_hvrs_vs_b0_p_raw": 6.083483725138431e-51,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.8250451175415294e-50,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 8.271,
+            "DR_b": 14.2597
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.0392,
+            "DR_b": 1.1569
+          }
+        }
+      },
+      "size_bias": {
+        "n": 20,
+        "H_VRS_Full": {
+          "pearson_r": -0.1328,
+          "abs_pearson_r": 0.1328,
+          "p_value": 0.5768181148010376,
+          "spearman_rho": -0.3169
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": -0.3813,
+          "abs_pearson_r": 0.3813,
+          "p_value": 0.09713101509827651,
+          "spearman_rho": -0.3361
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": -0.161,
+          "abs_pearson_r": 0.161,
+          "p_value": 0.49760257740935454,
+          "spearman_rho": -0.437
+        }
+      },
+      "performance": {
+        "wall_seconds": 6.0037,
+        "tracemalloc_peak_mb": 13.63,
+        "process_rss_mb": 235.48
+      }
+    },
+    {
+      "dataset_id": "DS01_micro_hardened",
+      "label": "DS01: Micro & Hardened (Distroless / Chainguard / Alpine / BusyBox)",
+      "short_label": "DS01 Micro",
+      "kind": "container",
+      "sample_count": 5,
+      "vulnerable_sample_count": 4,
+      "dedup_packages_total": 65,
+      "mean_packages": 13.0,
+      "mean_cpe_coverage_pct": 100.0,
+      "total_unique_cves": 14,
+      "total_scored_cves": 14,
+      "mean_patch_age_days": 323.3,
+      "hvrs_mean": 87.2,
+      "hvrs_median": 82.37,
+      "hvrs_min": 76.66,
+      "hvrs_max": 100.0,
+      "b0_mean": 85.75,
+      "b1_mean": 49.25,
+      "max_explainability_err": 3.552713678800501e-15,
+      "pillar_share_pct": {
+        "exploit": 25.0,
+        "patch_age": 20.54,
+        "density": 54.46
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.978667,
+          "spearman_rho_min": 0.9,
+          "spearman_rho_ci95": [
+            0.972,
+            0.985333
+          ],
+          "kendall_tau_mean": 0.957333,
+          "kendall_tau_min": 0.8,
+          "kendall_tau_ci95": [
+            0.944,
+            0.970667
+          ],
+          "mean_abs_rank_shift": 0.085333
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.911333,
+          "spearman_rho_min": 0.3,
+          "spearman_rho_ci95": [
+            0.887317,
+            0.933333
+          ],
+          "kendall_tau_mean": 0.870667,
+          "kendall_tau_min": 0.2,
+          "kendall_tau_ci95": [
+            0.841333,
+            0.898667
+          ],
+          "mean_abs_rank_shift": 0.250667
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.91,
+          "spearman_rho_min": -0.5,
+          "spearman_rho_ci95": [
+            0.860667,
+            0.952667
+          ],
+          "kendall_tau_mean": 0.924,
+          "kendall_tau_min": -0.2,
+          "kendall_tau_ci95": [
+            0.884,
+            0.958667
+          ],
+          "mean_abs_rank_shift": 0.152
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.918,
+          "spearman_rho_min": -0.1,
+          "spearman_rho_ci95": [
+            0.893317,
+            0.938
+          ],
+          "kendall_tau_mean": 0.866667,
+          "kendall_tau_min": 0.0,
+          "kendall_tau_ci95": [
+            0.838667,
+            0.890667
+          ],
+          "mean_abs_rank_shift": 0.264
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.992,
+          "spearman_rho_min": 0.9,
+          "spearman_rho_ci95": [
+            0.987333,
+            0.996
+          ],
+          "kendall_tau_mean": 0.984,
+          "kendall_tau_min": 0.8,
+          "kendall_tau_ci95": [
+            0.974667,
+            0.992
+          ],
+          "mean_abs_rank_shift": 0.032
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 75,
+            "hvrs_drop_mean": 12.4241,
+            "hvrs_drop_ci95": [
+              10.7425,
+              14.1342
+            ],
+            "b0_drop_mean": 19.7001,
+            "b0_drop_ci95": [
+              17.2946,
+              21.939
+            ],
+            "b1_drop_mean": 27.7097,
+            "wilcoxon_hvrs_vs_b0_p_raw": 9.630580824355875e-12,
+            "wilcoxon_hvrs_vs_b0_p_holm": 9.630580824355875e-12,
+            "significant_holm_0_05": true
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 75,
+            "hvrs_drop_mean": 7.6426,
+            "hvrs_drop_ci95": [
+              6.2692,
+              8.9786
+            ],
+            "b0_drop_mean": 17.6713,
+            "b0_drop_ci95": [
+              15.494,
+              19.7116
+            ],
+            "b1_drop_mean": 21.3198,
+            "wilcoxon_hvrs_vs_b0_p_raw": 1.1805297977823537e-12,
+            "wilcoxon_hvrs_vs_b0_p_holm": 2.3610595955647074e-12,
+            "significant_holm_0_05": true
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 75,
+            "hvrs_drop_mean": 54.9486,
+            "hvrs_drop_ci95": [
+              50.4332,
+              59.3367
+            ],
+            "b0_drop_mean": 20.3016,
+            "b0_drop_ci95": [
+              17.8398,
+              22.6354
+            ],
+            "b1_drop_mean": 29.795,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 4.4227,
+            "DR_b": 7.1898
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.0305,
+            "DR_b": 1.1488
+          }
+        }
+      },
+      "size_bias": {
+        "n": 5,
+        "H_VRS_Full": {
+          "pearson_r": 0.3133,
+          "abs_pearson_r": 0.3133,
+          "p_value": 0.6077518904293775,
+          "spearman_rho": 0.4
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": -0.2186,
+          "abs_pearson_r": 0.2186,
+          "p_value": 0.7238910857419981,
+          "spearman_rho": -0.3
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": -0.5717,
+          "abs_pearson_r": 0.5717,
+          "p_value": 0.31395789136288355,
+          "spearman_rho": -0.8
+        }
+      },
+      "performance": {
+        "wall_seconds": 0.5693,
+        "tracemalloc_peak_mb": 3.36,
+        "process_rss_mb": 238.05
+      }
+    },
+    {
+      "dataset_id": "DS02_ai_ml_heavy",
+      "label": "DS02: AI/ML & Data Engineering Heavy Images",
+      "short_label": "DS02 AI/ML",
+      "kind": "container",
+      "sample_count": 5,
+      "vulnerable_sample_count": 5,
+      "dedup_packages_total": 2345,
+      "mean_packages": 469.0,
+      "mean_cpe_coverage_pct": 100.0,
+      "total_unique_cves": 1198,
+      "total_scored_cves": 1198,
+      "mean_patch_age_days": 454.9,
+      "hvrs_mean": 34.59,
+      "hvrs_median": 26.74,
+      "hvrs_min": 20.11,
+      "hvrs_max": 69.59,
+      "b0_mean": 1.29,
+      "b1_mean": 33.82,
+      "max_explainability_err": 0.0,
+      "pillar_share_pct": {
+        "exploit": 51.51,
+        "patch_age": 43.47,
+        "density": 5.03
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.916667,
+          "spearman_rho_min": 0.8,
+          "spearman_rho_ci95": [
+            0.906667,
+            0.926667
+          ],
+          "kendall_tau_mean": 0.833333,
+          "kendall_tau_min": 0.6,
+          "kendall_tau_ci95": [
+            0.813333,
+            0.853333
+          ],
+          "mean_abs_rank_shift": 0.333333
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.996,
+          "spearman_rho_min": 0.9,
+          "spearman_rho_ci95": [
+            0.992667,
+            0.998667
+          ],
+          "kendall_tau_mean": 0.992,
+          "kendall_tau_min": 0.8,
+          "kendall_tau_ci95": [
+            0.985333,
+            0.997333
+          ],
+          "mean_abs_rank_shift": 0.016
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 75,
+            "hvrs_drop_mean": 0.9902,
+            "hvrs_drop_ci95": [
+              0.7695,
+              1.2462
+            ],
+            "b0_drop_mean": 0.2937,
+            "b0_drop_ci95": [
+              0.1466,
+              0.4596
+            ],
+            "b1_drop_mean": 0.578,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 75,
+            "hvrs_drop_mean": 0.6445,
+            "hvrs_drop_ci95": [
+              0.5295,
+              0.7737
+            ],
+            "b0_drop_mean": 0.2691,
+            "b0_drop_ci95": [
+              0.1338,
+              0.4221
+            ],
+            "b1_drop_mean": 0.3345,
+            "wilcoxon_hvrs_vs_b0_p_raw": 3.6566563180644915e-10,
+            "wilcoxon_hvrs_vs_b0_p_holm": 3.6566563180644915e-10,
+            "significant_holm_0_05": true
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 75,
+            "hvrs_drop_mean": 7.7794,
+            "hvrs_drop_ci95": [
+              5.9178,
+              9.9449
+            ],
+            "b0_drop_mean": 0.3115,
+            "b0_drop_ci95": [
+              0.1541,
+              0.4869
+            ],
+            "b1_drop_mean": 0.6999,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 7.8564,
+            "DR_b": 12.0704
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.0606,
+            "DR_b": 1.1576
+          }
+        }
+      },
+      "size_bias": {
+        "n": 5,
+        "H_VRS_Full": {
+          "pearson_r": -0.476,
+          "abs_pearson_r": 0.476,
+          "p_value": 0.4177270849492758,
+          "spearman_rho": -0.3
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": -0.5633,
+          "abs_pearson_r": 0.5633,
+          "p_value": 0.3227699170789637,
+          "spearman_rho": -0.5643
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": -0.3348,
+          "abs_pearson_r": 0.3348,
+          "p_value": 0.5817872034617824,
+          "spearman_rho": -0.5
+        }
+      },
+      "performance": {
+        "wall_seconds": 4.1339,
+        "tracemalloc_peak_mb": 15.54,
+        "process_rss_mb": 238.94
+      }
+    },
+    {
+      "dataset_id": "DS03_enterprise_devops",
+      "label": "DS03: Enterprise DevOps & Security Tooling",
+      "short_label": "DS03 DevOps",
+      "kind": "container",
+      "sample_count": 5,
+      "vulnerable_sample_count": 5,
+      "dedup_packages_total": 2313,
+      "mean_packages": 462.6,
+      "mean_cpe_coverage_pct": 97.36,
+      "total_unique_cves": 485,
+      "total_scored_cves": 485,
+      "mean_patch_age_days": 1434.1,
+      "hvrs_mean": 58.94,
+      "hvrs_median": 60.7,
+      "hvrs_min": 16.22,
+      "hvrs_max": 87.33,
+      "b0_mean": 9.28,
+      "b1_mean": 28.11,
+      "max_explainability_err": 3.552713678800501e-15,
+      "pillar_share_pct": {
+        "exploit": 48.39,
+        "patch_age": 47.41,
+        "density": 4.2
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.820667,
+          "spearman_rho_min": 0.5,
+          "spearman_rho_ci95": [
+            0.79465,
+            0.844667
+          ],
+          "kendall_tau_mean": 0.725333,
+          "kendall_tau_min": 0.2,
+          "kendall_tau_ci95": [
+            0.688,
+            0.7587
+          ],
+          "mean_abs_rank_shift": 0.488
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.993333,
+          "spearman_rho_min": 0.9,
+          "spearman_rho_ci95": [
+            0.989333,
+            0.996667
+          ],
+          "kendall_tau_mean": 0.986667,
+          "kendall_tau_min": 0.8,
+          "kendall_tau_ci95": [
+            0.978667,
+            0.993333
+          ],
+          "mean_abs_rank_shift": 0.026667
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 75,
+            "hvrs_drop_mean": 1.2837,
+            "hvrs_drop_ci95": [
+              1.0642,
+              1.4972
+            ],
+            "b0_drop_mean": 2.1624,
+            "b0_drop_ci95": [
+              1.4221,
+              2.9358
+            ],
+            "b1_drop_mean": 1.3747,
+            "wilcoxon_hvrs_vs_b0_p_raw": 0.4857818297256762,
+            "wilcoxon_hvrs_vs_b0_p_holm": 0.4857818297256762,
+            "significant_holm_0_05": false
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 75,
+            "hvrs_drop_mean": 0.6088,
+            "hvrs_drop_ci95": [
+              0.5184,
+              0.6957
+            ],
+            "b0_drop_mean": 1.9127,
+            "b0_drop_ci95": [
+              1.2582,
+              2.5916
+            ],
+            "b1_drop_mean": 0.5912,
+            "wilcoxon_hvrs_vs_b0_p_raw": 0.0701051035647599,
+            "wilcoxon_hvrs_vs_b0_p_holm": 0.1402102071295198,
+            "significant_holm_0_05": false
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 75,
+            "hvrs_drop_mean": 15.565,
+            "hvrs_drop_ci95": [
+              12.8055,
+              18.2285
+            ],
+            "b0_drop_mean": 2.2013,
+            "b0_drop_ci95": [
+              1.4373,
+              2.9925
+            ],
+            "b1_drop_mean": 1.533,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 12.1251,
+            "DR_b": 25.5667
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.018,
+            "DR_b": 1.1509
+          }
+        }
+      },
+      "size_bias": {
+        "n": 5,
+        "H_VRS_Full": {
+          "pearson_r": 0.3279,
+          "abs_pearson_r": 0.3279,
+          "p_value": 0.5901277879384275,
+          "spearman_rho": 0.1
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": -0.0121,
+          "abs_pearson_r": 0.0121,
+          "p_value": 0.9846217935712206,
+          "spearman_rho": -0.2
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": 0.5423,
+          "abs_pearson_r": 0.5423,
+          "p_value": 0.34502061338066103,
+          "spearman_rho": 0.6
+        }
+      },
+      "performance": {
+        "wall_seconds": 2.652,
+        "tracemalloc_peak_mb": 15.93,
+        "process_rss_mb": 238.88
+      }
+    },
+    {
+      "dataset_id": "DS04_web_apps_cms",
+      "label": "DS04: Web Applications & CMS Stacks",
+      "short_label": "DS04 Web/CMS",
+      "kind": "container",
+      "sample_count": 5,
+      "vulnerable_sample_count": 5,
+      "dedup_packages_total": 2542,
+      "mean_packages": 508.4,
+      "mean_cpe_coverage_pct": 99.76,
+      "total_unique_cves": 96,
+      "total_scored_cves": 96,
+      "mean_patch_age_days": 617.9,
+      "hvrs_mean": 92.19,
+      "hvrs_median": 96.24,
+      "hvrs_min": 84.54,
+      "hvrs_max": 97.88,
+      "b0_mean": 40.38,
+      "b1_mean": 26.95,
+      "max_explainability_err": 7.105427357601002e-15,
+      "pillar_share_pct": {
+        "exploit": 19.46,
+        "patch_age": 74.27,
+        "density": 6.27
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.872667,
+          "spearman_rho_min": 0.6,
+          "spearman_rho_ci95": [
+            0.850667,
+            0.894
+          ],
+          "kendall_tau_mean": 0.805333,
+          "kendall_tau_min": 0.4,
+          "kendall_tau_ci95": [
+            0.774667,
+            0.834667
+          ],
+          "mean_abs_rank_shift": 0.362667
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.961333,
+          "spearman_rho_min": 0.9,
+          "spearman_rho_ci95": [
+            0.953333,
+            0.968667
+          ],
+          "kendall_tau_mean": 0.922667,
+          "kendall_tau_min": 0.8,
+          "kendall_tau_ci95": [
+            0.906667,
+            0.937333
+          ],
+          "mean_abs_rank_shift": 0.154667
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.956667,
+          "spearman_rho_min": 0.7,
+          "spearman_rho_ci95": [
+            0.946,
+            0.966667
+          ],
+          "kendall_tau_mean": 0.916,
+          "kendall_tau_min": 0.6,
+          "kendall_tau_ci95": [
+            0.896,
+            0.934667
+          ],
+          "mean_abs_rank_shift": 0.168
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 75,
+            "hvrs_drop_mean": 2.2976,
+            "hvrs_drop_ci95": [
+              1.9629,
+              2.6281
+            ],
+            "b0_drop_mean": 9.3512,
+            "b0_drop_ci95": [
+              7.5664,
+              11.0705
+            ],
+            "b1_drop_mean": 2.8544,
+            "wilcoxon_hvrs_vs_b0_p_raw": 1.553414859042974e-10,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.553414859042974e-10,
+            "significant_holm_0_05": true
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 75,
+            "hvrs_drop_mean": 0.9301,
+            "hvrs_drop_ci95": [
+              0.7858,
+              1.077
+            ],
+            "b0_drop_mean": 8.2954,
+            "b0_drop_ci95": [
+              6.6712,
+              9.8328
+            ],
+            "b1_drop_mean": 0.3593,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.535223403586969e-12,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.1070446807173938e-11,
+            "significant_holm_0_05": true
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 75,
+            "hvrs_drop_mean": 28.1301,
+            "hvrs_drop_ci95": [
+              25.2086,
+              30.8461
+            ],
+            "b0_drop_mean": 9.584,
+            "b0_drop_ci95": [
+              7.7345,
+              11.3518
+            ],
+            "b1_drop_mean": 3.4409,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 12.2433,
+            "DR_b": 30.2442
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.0249,
+            "DR_b": 1.1553
+          }
+        }
+      },
+      "size_bias": {
+        "n": 5,
+        "H_VRS_Full": {
+          "pearson_r": 0.3821,
+          "abs_pearson_r": 0.3821,
+          "p_value": 0.5256135971823555,
+          "spearman_rho": 0.4
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": 0.3921,
+          "abs_pearson_r": 0.3921,
+          "p_value": 0.5138297466827225,
+          "spearman_rho": 0.6669
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": 0.2911,
+          "abs_pearson_r": 0.2911,
+          "p_value": 0.6346473498824783,
+          "spearman_rho": 0.1539
+        }
+      },
+      "performance": {
+        "wall_seconds": 9.3326,
+        "tracemalloc_peak_mb": 16.32,
+        "process_rss_mb": 240.3
+      }
+    },
+    {
+      "dataset_id": "DS05_legacy_outdated",
+      "label": "DS05: Legacy / EOL-Era Container Tags",
+      "short_label": "DS05 Legacy",
+      "kind": "container",
+      "sample_count": 6,
+      "vulnerable_sample_count": 4,
+      "dedup_packages_total": 1551,
+      "mean_packages": 258.5,
+      "mean_cpe_coverage_pct": 100.0,
+      "total_unique_cves": 1152,
+      "total_scored_cves": 1152,
+      "mean_patch_age_days": 808.7,
+      "hvrs_mean": 55.64,
+      "hvrs_median": 49.39,
+      "hvrs_min": 13.6,
+      "hvrs_max": 100.0,
+      "b0_mean": 33.73,
+      "b1_mean": 55.7,
+      "max_explainability_err": 0.0,
+      "pillar_share_pct": {
+        "exploit": 50.08,
+        "patch_age": 45.54,
+        "density": 4.38
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.982476,
+          "spearman_rho_min": 0.942857,
+          "spearman_rho_ci95": [
+            0.978286,
+            0.986667
+          ],
+          "kendall_tau_mean": 0.959111,
+          "kendall_tau_min": 0.866667,
+          "kendall_tau_ci95": [
+            0.949333,
+            0.968889
+          ],
+          "mean_abs_rank_shift": 0.102222
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 90,
+            "hvrs_drop_mean": 2.4291,
+            "hvrs_drop_ci95": [
+              1.9097,
+              2.9478
+            ],
+            "b0_drop_mean": 7.7756,
+            "b0_drop_ci95": [
+              5.1975,
+              10.274
+            ],
+            "b1_drop_mean": 30.5081,
+            "wilcoxon_hvrs_vs_b0_p_raw": 0.3814910374302972,
+            "wilcoxon_hvrs_vs_b0_p_holm": 0.7629820748605944,
+            "significant_holm_0_05": false
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 90,
+            "hvrs_drop_mean": 1.5066,
+            "hvrs_drop_ci95": [
+              1.2301,
+              1.7731
+            ],
+            "b0_drop_mean": 6.9311,
+            "b0_drop_ci95": [
+              4.642,
+              9.1732
+            ],
+            "b1_drop_mean": 26.6234,
+            "wilcoxon_hvrs_vs_b0_p_raw": 0.3814910374302972,
+            "wilcoxon_hvrs_vs_b0_p_holm": 0.7629820748605944,
+            "significant_holm_0_05": false
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 90,
+            "hvrs_drop_mean": 18.0701,
+            "hvrs_drop_ci95": [
+              14.2989,
+              21.6734
+            ],
+            "b0_drop_mean": 8.0191,
+            "b0_drop_ci95": [
+              5.3878,
+              10.5899
+            ],
+            "b1_drop_mean": 31.8359,
+            "wilcoxon_hvrs_vs_b0_p_raw": 1.7436685425802348e-16,
+            "wilcoxon_hvrs_vs_b0_p_holm": 5.231005627740705e-16,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 7.439,
+            "DR_b": 11.994
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.0313,
+            "DR_b": 1.157
+          }
+        }
+      },
+      "size_bias": {
+        "n": 6,
+        "H_VRS_Full": {
+          "pearson_r": -0.7468,
+          "abs_pearson_r": 0.7468,
+          "p_value": 0.08804453459365352,
+          "spearman_rho": -0.8117
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": -0.7233,
+          "abs_pearson_r": 0.7233,
+          "p_value": 0.10425932300914753,
+          "spearman_rho": -0.971
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": -0.6446,
+          "abs_pearson_r": 0.6446,
+          "p_value": 0.16704188901362585,
+          "spearman_rho": -0.4638
+        }
+      },
+      "performance": {
+        "wall_seconds": 2.6918,
+        "tracemalloc_peak_mb": 7.19,
+        "process_rss_mb": 239.76
+      }
+    },
+    {
+      "dataset_id": "DS06_base_os_distros",
+      "label": "DS06: Multi-Distro Base OS Images",
+      "short_label": "DS06 Base OS",
+      "kind": "container",
+      "sample_count": 6,
+      "vulnerable_sample_count": 4,
+      "dedup_packages_total": 786,
+      "mean_packages": 131.0,
+      "mean_cpe_coverage_pct": 100.0,
+      "total_unique_cves": 81,
+      "total_scored_cves": 81,
+      "mean_patch_age_days": 854.5,
+      "hvrs_mean": 77.52,
+      "hvrs_median": 69.67,
+      "hvrs_min": 62.5,
+      "hvrs_max": 100.0,
+      "b0_mean": 50.97,
+      "b1_mean": 54.18,
+      "max_explainability_err": 3.552713678800501e-15,
+      "pillar_share_pct": {
+        "exploit": 54.15,
+        "patch_age": 40.47,
+        "density": 5.38
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.921905,
+          "spearman_rho_min": 0.771429,
+          "spearman_rho_ci95": [
+            0.908952,
+            0.934486
+          ],
+          "kendall_tau_mean": 0.856889,
+          "kendall_tau_min": 0.6,
+          "kendall_tau_ci95": [
+            0.836444,
+            0.878222
+          ],
+          "mean_abs_rank_shift": 0.322222
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.912762,
+          "spearman_rho_min": 0.771429,
+          "spearman_rho_ci95": [
+            0.89981,
+            0.925333
+          ],
+          "kendall_tau_mean": 0.840889,
+          "kendall_tau_min": 0.6,
+          "kendall_tau_ci95": [
+            0.820422,
+            0.861333
+          ],
+          "mean_abs_rank_shift": 0.355556
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.930667,
+          "spearman_rho_min": 0.485714,
+          "spearman_rho_ci95": [
+            0.916181,
+            0.944762
+          ],
+          "kendall_tau_mean": 0.877333,
+          "kendall_tau_min": 0.333333,
+          "kendall_tau_ci95": [
+            0.856889,
+            0.897778
+          ],
+          "mean_abs_rank_shift": 0.297778
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 0.98781,
+          "spearman_rho_min": 0.942857,
+          "spearman_rho_ci95": [
+            0.984,
+            0.991619
+          ],
+          "kendall_tau_mean": 0.971556,
+          "kendall_tau_min": 0.866667,
+          "kendall_tau_ci95": [
+            0.962667,
+            0.980444
+          ],
+          "mean_abs_rank_shift": 0.071111
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 90,
+            "hvrs_drop_mean": 3.5079,
+            "hvrs_drop_ci95": [
+              3.0365,
+              3.9895
+            ],
+            "b0_drop_mean": 11.751,
+            "b0_drop_ci95": [
+              9.5174,
+              13.936
+            ],
+            "b1_drop_mean": 32.1556,
+            "wilcoxon_hvrs_vs_b0_p_raw": 1.7437900167092118e-16,
+            "wilcoxon_hvrs_vs_b0_p_holm": 5.231005627740705e-16,
+            "significant_holm_0_05": true
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 90,
+            "hvrs_drop_mean": 1.9714,
+            "hvrs_drop_ci95": [
+              1.7102,
+              2.2256
+            ],
+            "b0_drop_mean": 10.4894,
+            "b0_drop_ci95": [
+              8.5001,
+              12.4717
+            ],
+            "b1_drop_mean": 27.4445,
+            "wilcoxon_hvrs_vs_b0_p_raw": 1.7437900167092118e-16,
+            "wilcoxon_hvrs_vs_b0_p_holm": 5.231005627740705e-16,
+            "significant_holm_0_05": true
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 90,
+            "hvrs_drop_mean": 26.7228,
+            "hvrs_drop_ci95": [
+              23.8154,
+              29.6055
+            ],
+            "b0_drop_mean": 12.1147,
+            "b0_drop_ci95": [
+              9.8378,
+              14.3556
+            ],
+            "b1_drop_mean": 33.7311,
+            "wilcoxon_hvrs_vs_b0_p_raw": 1.7436685425802348e-16,
+            "wilcoxon_hvrs_vs_b0_p_holm": 5.231005627740705e-16,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 7.6179,
+            "DR_b": 13.5552
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.031,
+            "DR_b": 1.1549
+          }
+        }
+      },
+      "size_bias": {
+        "n": 6,
+        "H_VRS_Full": {
+          "pearson_r": -0.9642,
+          "abs_pearson_r": 0.9642,
+          "p_value": 0.0018990222263903763,
+          "spearman_rho": -0.8697
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": -0.983,
+          "abs_pearson_r": 0.983,
+          "p_value": 0.0004328761358358872,
+          "spearman_rho": -0.7945
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": -0.9817,
+          "abs_pearson_r": 0.9817,
+          "p_value": 0.0004991233721977601,
+          "spearman_rho": -0.9122
+        }
+      },
+      "performance": {
+        "wall_seconds": 0.8276,
+        "tracemalloc_peak_mb": 2.71,
+        "process_rss_mb": 238.18
+      }
+    },
+    {
+      "dataset_id": "DS07_source_repo_sbom",
+      "label": "DS07: Open-Source Lockfiles (App-Only, No OS Layer)",
+      "short_label": "DS07 Lockfiles",
+      "kind": "lockfile",
+      "sample_count": 5,
+      "vulnerable_sample_count": 2,
+      "dedup_packages_total": 614,
+      "mean_packages": 122.8,
+      "mean_cpe_coverage_pct": 98.66,
+      "total_unique_cves": 17,
+      "total_scored_cves": 17,
+      "mean_patch_age_days": 1182.6,
+      "hvrs_mean": 96.71,
+      "hvrs_median": 100.0,
+      "hvrs_min": 84.99,
+      "hvrs_max": 100.0,
+      "b0_mean": 85.07,
+      "b1_mean": 76.6,
+      "max_explainability_err": 3.552713678800501e-15,
+      "pillar_share_pct": {
+        "exploit": 23.37,
+        "patch_age": 60.93,
+        "density": 15.7
+      },
+      "stability_e2": {
+        "E2a_weight_perturbation__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B0_CVSS_Sum": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__B1_CVSS_Mean": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2b_cve_bootstrap_subsample__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        },
+        "E2c_epss_daily_jitter__H_VRS_Full": {
+          "num_runs": 150,
+          "spearman_rho_mean": 1.0,
+          "spearman_rho_min": 1.0,
+          "spearman_rho_ci95": [
+            1.0,
+            1.0
+          ],
+          "kendall_tau_mean": 1.0,
+          "kendall_tau_min": 1.0,
+          "kendall_tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "mean_abs_rank_shift": 0.0
+        }
+      },
+      "stress_e3": {
+        "scenarios": {
+          "E3a_FP_HighCVSS_LowEPSS": {
+            "n": 75,
+            "hvrs_drop_mean": 6.224,
+            "hvrs_drop_ci95": [
+              5.0562,
+              7.3779
+            ],
+            "b0_drop_mean": 19.5485,
+            "b0_drop_ci95": [
+              16.9339,
+              22.1731
+            ],
+            "b1_drop_mean": 60.1078,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          },
+          "E3b_FP_FreshCVE_LowAge": {
+            "n": 75,
+            "hvrs_drop_mean": 4.0256,
+            "hvrs_drop_ci95": [
+              3.1541,
+              4.8804
+            ],
+            "b0_drop_mean": 17.492,
+            "b0_drop_ci95": [
+              15.1283,
+              19.7917
+            ],
+            "b1_drop_mean": 51.8867,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          },
+          "E3c_TP_HighRisk_Control": {
+            "n": 75,
+            "hvrs_drop_mean": 39.1475,
+            "hvrs_drop_ci95": [
+              34.8114,
+              43.255
+            ],
+            "b0_drop_mean": 20.1513,
+            "b0_drop_ci95": [
+              17.3587,
+              22.8885
+            ],
+            "b1_drop_mean": 62.2317,
+            "wilcoxon_hvrs_vs_b0_p_raw": 5.2803729173201584e-14,
+            "wilcoxon_hvrs_vs_b0_p_holm": 1.5841118751960475e-13,
+            "significant_holm_0_05": true
+          }
+        },
+        "discrimination_ratios": {
+          "H_VRS_Full": {
+            "DR_a": 6.2898,
+            "DR_b": 9.7246
+          },
+          "B0_CVSS_Sum": {
+            "DR_a": 1.0308,
+            "DR_b": 1.152
+          }
+        }
+      },
+      "size_bias": {
+        "n": 5,
+        "H_VRS_Full": {
+          "pearson_r": -0.6019,
+          "abs_pearson_r": 0.6019,
+          "p_value": 0.2828099109845964,
+          "spearman_rho": -0.6708
+        },
+        "B0_CVSS_Sum": {
+          "pearson_r": -0.6155,
+          "abs_pearson_r": 0.6155,
+          "p_value": 0.26910555920024964,
+          "spearman_rho": -0.6708
+        },
+        "B1_CVSS_Mean": {
+          "pearson_r": -0.7174,
+          "abs_pearson_r": 0.7174,
+          "p_value": 0.17252655855402096,
+          "spearman_rho": -0.6708
+        }
+      },
+      "performance": {
+        "wall_seconds": 0.3672,
+        "tracemalloc_peak_mb": 2.06,
+        "process_rss_mb": 243.08
+      }
+    }
+  ],
+  "global_size_bias_containers_52": {
+    "n": 52,
+    "H_VRS_Full": {
+      "pearson_r": -0.3477,
+      "abs_pearson_r": 0.3477,
+      "p_value": 0.01155602866505439,
+      "spearman_rho": -0.4194
+    },
+    "B0_CVSS_Sum": {
+      "pearson_r": -0.5676,
+      "abs_pearson_r": 0.5676,
+      "p_value": 1.1449935454408967e-05,
+      "spearman_rho": -0.623
+    },
+    "B1_CVSS_Mean": {
+      "pearson_r": -0.3186,
+      "abs_pearson_r": 0.3186,
+      "p_value": 0.021329915449774015,
+      "spearman_rho": -0.3856
+    }
+  },
+  "global_size_bias_all_57": {
+    "n": 57,
+    "H_VRS_Full": {
+      "pearson_r": -0.365,
+      "abs_pearson_r": 0.365,
+      "p_value": 0.0052445307639823625,
+      "spearman_rho": -0.4559
+    },
+    "B0_CVSS_Sum": {
+      "pearson_r": -0.5764,
+      "abs_pearson_r": 0.5764,
+      "p_value": 2.707584243748547e-06,
+      "spearman_rho": -0.6401
+    },
+    "B1_CVSS_Mean": {
+      "pearson_r": -0.3663,
+      "abs_pearson_r": 0.3663,
+      "p_value": 0.00507248455935924,
+      "spearman_rho": -0.4391
+    }
+  },
+  "ds08_cisa_kev": {
+    "catalog_version": "2026.12.09",
+    "kev_catalog_size": 1821,
+    "all_samples_57": {
+      "total_samples": 57,
+      "with_kev_count": 4,
+      "no_kev_count": 53,
+      "models": {
+        "H_VRS_Full": {
+          "with_kev_mean": 53.34,
+          "with_kev_median": 57.24,
+          "no_kev_mean": 78.82,
+          "no_kev_median": 85.07,
+          "median_separation_no_kev_minus_kev": 27.84,
+          "mean_separation_no_kev_minus_kev": 25.48,
+          "mann_whitney_u_less_p": 0.015672571399698163,
+          "cliffs_delta": -0.6509
+        },
+        "B0_CVSS_Sum": {
+          "with_kev_mean": 9.04,
+          "with_kev_median": 6.11,
+          "no_kev_mean": 47.44,
+          "no_kev_median": 37.72,
+          "median_separation_no_kev_minus_kev": 31.61,
+          "mean_separation_no_kev_minus_kev": 38.4,
+          "mann_whitney_u_less_p": 0.035311074904456896,
+          "cliffs_delta": -0.5472
+        },
+        "B1_CVSS_Mean": {
+          "with_kev_mean": 29.72,
+          "with_kev_median": 27.66,
+          "no_kev_mean": 48.28,
+          "no_kev_median": 32.47,
+          "median_separation_no_kev_minus_kev": 4.81,
+          "mean_separation_no_kev_minus_kev": 18.56,
+          "mann_whitney_u_less_p": 0.056223902733667376,
+          "cliffs_delta": -0.4811
+        }
+      }
+    },
+    "vulnerable_samples_only": {
+      "total_samples": 44,
+      "with_kev_count": 4,
+      "no_kev_count": 40,
+      "models": {
+        "H_VRS_Full": {
+          "with_kev_mean": 53.34,
+          "with_kev_median": 57.24,
+          "no_kev_mean": 71.93,
+          "no_kev_median": 82.6,
+          "median_separation_no_kev_minus_kev": 25.36,
+          "mean_separation_no_kev_minus_kev": 18.6,
+          "mann_whitney_u_less_p": 0.04136249456725917,
+          "cliffs_delta": -0.5375
+        },
+        "B0_CVSS_Sum": {
+          "with_kev_mean": 9.04,
+          "with_kev_median": 6.11,
+          "no_kev_mean": 30.35,
+          "no_kev_median": 21.33,
+          "median_separation_no_kev_minus_kev": 15.22,
+          "mean_separation_no_kev_minus_kev": 21.32,
+          "mann_whitney_u_less_p": 0.0989793468214416,
+          "cliffs_delta": -0.4
+        },
+        "B1_CVSS_Mean": {
+          "with_kev_mean": 29.72,
+          "with_kev_median": 27.66,
+          "no_kev_mean": 31.47,
+          "no_kev_median": 30.82,
+          "median_separation_no_kev_minus_kev": 3.16,
+          "mean_separation_no_kev_minus_kev": 1.75,
+          "mann_whitney_u_less_p": 0.15851103040730397,
+          "cliffs_delta": -0.3125
+        }
+      }
+    },
+    "kev_positive_vendors": [
+      {
+        "vendor_id": "ds05_node_16",
+        "dataset_id": "DS05_legacy_outdated",
+        "kev_count": 1,
+        "H_VRS_Full": 21.47,
+        "B0_CVSS_Sum": 0.0,
+        "kev_cves": [
+          "CVE-2026-111497"
+        ]
+      },
+      {
+        "vendor_id": "ds03_keycloak",
+        "dataset_id": "DS03_enterprise_devops",
+        "kev_count": 1,
+        "H_VRS_Full": 53.78,
+        "B0_CVSS_Sum": 0.31,
+        "kev_cves": [
+          "CVE-2023-44487"
+        ]
+      },
+      {
+        "vendor_id": "ds03_jenkins_lts",
+        "dataset_id": "DS03_enterprise_devops",
+        "kev_count": 1,
+        "H_VRS_Full": 60.7,
+        "B0_CVSS_Sum": 11.91,
+        "kev_cves": [
+          "CVE-2023-44487"
+        ]
+      },
+      {
+        "vendor_id": "v17_node_slim",
+        "dataset_id": "Orig_20_cohort",
+        "kev_count": 1,
+        "H_VRS_Full": 77.41,
+        "B0_CVSS_Sum": 23.93,
+        "kev_cves": [
+          "CVE-2026-111497"
+        ]
+      }
+    ]
+  },
+  "ds09_osv_purl": {
+    "unique_purls_queried": 2152,
+    "purls_with_osv_vulns": 95,
+    "spearman_rho_nvd_vs_osv": -0.2153,
+    "nvd_mean_hvrs": 87.18,
+    "osv_mean_hvrs": 74.25,
+    "nvd_total_matched_cves": 397,
+    "osv_total_matched_vulns": 1832,
+    "vendors": [
+      {
+        "vendor_id": "v01_nginx",
+        "group": "web_proxy",
+        "dedup_packages": 153,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 0,
+        "osv_total_vulns": 207,
+        "osv_scored_cves": 198,
+        "osv_unscored_cves": 9,
+        "hvrs_nvd_cpe": 100.0,
+        "hvrs_osv_purl": 56.11,
+        "score_diff_osv_minus_nvd": -43.89,
+        "rank_nvd": 1,
+        "rank_osv": 17
+      },
+      {
+        "vendor_id": "v02_httpd",
+        "group": "web_proxy",
+        "dedup_packages": 113,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 0,
+        "osv_total_vulns": 128,
+        "osv_scored_cves": 121,
+        "osv_unscored_cves": 7,
+        "hvrs_nvd_cpe": 100.0,
+        "hvrs_osv_purl": 67.06,
+        "score_diff_osv_minus_nvd": -32.94,
+        "rank_nvd": 2,
+        "rank_osv": 16
+      },
+      {
+        "vendor_id": "v03_caddy",
+        "group": "web_proxy",
+        "dedup_packages": 181,
+        "nvd_cpe_coverage_pct": 94.48,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 14,
+        "osv_total_vulns": 10,
+        "osv_scored_cves": 6,
+        "osv_unscored_cves": 4,
+        "hvrs_nvd_cpe": 85.07,
+        "hvrs_osv_purl": 96.45,
+        "score_diff_osv_minus_nvd": 11.38,
+        "rank_nvd": 12,
+        "rank_osv": 4
+      },
+      {
+        "vendor_id": "v04_traefik",
+        "group": "web_proxy",
+        "dedup_packages": 387,
+        "nvd_cpe_coverage_pct": 93.8,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 14,
+        "osv_total_vulns": 1,
+        "osv_scored_cves": 0,
+        "osv_unscored_cves": 1,
+        "hvrs_nvd_cpe": 87.62,
+        "hvrs_osv_purl": 100.0,
+        "score_diff_osv_minus_nvd": 12.38,
+        "rank_nvd": 10,
+        "rank_osv": 1
+      },
+      {
+        "vendor_id": "v05_haproxy",
+        "group": "web_proxy",
+        "dedup_packages": 84,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 0,
+        "osv_total_vulns": 102,
+        "osv_scored_cves": 95,
+        "osv_unscored_cves": 7,
+        "hvrs_nvd_cpe": 100.0,
+        "hvrs_osv_purl": 67.7,
+        "score_diff_osv_minus_nvd": -32.3,
+        "rank_nvd": 3,
+        "rank_osv": 15
+      },
+      {
+        "vendor_id": "v06_postgres",
+        "group": "databases",
+        "dedup_packages": 152,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 8,
+        "osv_total_vulns": 229,
+        "osv_scored_cves": 220,
+        "osv_unscored_cves": 9,
+        "hvrs_nvd_cpe": 94.86,
+        "hvrs_osv_purl": 51.64,
+        "score_diff_osv_minus_nvd": -43.22,
+        "rank_nvd": 7,
+        "rank_osv": 18
+      },
+      {
+        "vendor_id": "v07_mysql",
+        "group": "databases",
+        "dedup_packages": 149,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 39,
+        "osv_total_vulns": 66,
+        "osv_scored_cves": 62,
+        "osv_unscored_cves": 4,
+        "hvrs_nvd_cpe": 52.16,
+        "hvrs_osv_purl": 78.91,
+        "score_diff_osv_minus_nvd": 26.74,
+        "rank_nvd": 20,
+        "rank_osv": 8
+      },
+      {
+        "vendor_id": "v08_mariadb",
+        "group": "databases",
+        "dedup_packages": 166,
+        "nvd_cpe_coverage_pct": 98.8,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 50,
+        "osv_total_vulns": 98,
+        "osv_scored_cves": 93,
+        "osv_unscored_cves": 5,
+        "hvrs_nvd_cpe": 82.83,
+        "hvrs_osv_purl": 72.86,
+        "score_diff_osv_minus_nvd": -9.97,
+        "rank_nvd": 16,
+        "rank_osv": 10
+      },
+      {
+        "vendor_id": "v09_mongo",
+        "group": "databases",
+        "dedup_packages": 176,
+        "nvd_cpe_coverage_pct": 98.86,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 55,
+        "osv_total_vulns": 103,
+        "osv_scored_cves": 97,
+        "osv_unscored_cves": 6,
+        "hvrs_nvd_cpe": 77.26,
+        "hvrs_osv_purl": 71.41,
+        "score_diff_osv_minus_nvd": -5.85,
+        "rank_nvd": 18,
+        "rank_osv": 12
+      },
+      {
+        "vendor_id": "v10_redis",
+        "group": "databases",
+        "dedup_packages": 79,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 0,
+        "osv_total_vulns": 33,
+        "osv_scored_cves": 28,
+        "osv_unscored_cves": 5,
+        "hvrs_nvd_cpe": 100.0,
+        "hvrs_osv_purl": 85.43,
+        "score_diff_osv_minus_nvd": -14.57,
+        "rank_nvd": 4,
+        "rank_osv": 7
+      },
+      {
+        "vendor_id": "v11_rabbitmq",
+        "group": "infra_observability",
+        "dedup_packages": 107,
+        "nvd_cpe_coverage_pct": 98.13,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 45,
+        "osv_total_vulns": 88,
+        "osv_scored_cves": 84,
+        "osv_unscored_cves": 4,
+        "hvrs_nvd_cpe": 84.04,
+        "hvrs_osv_purl": 72.13,
+        "score_diff_osv_minus_nvd": -11.91,
+        "rank_nvd": 14,
+        "rank_osv": 11
+      },
+      {
+        "vendor_id": "v12_nats",
+        "group": "infra_observability",
+        "dedup_packages": 11,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 1,
+        "osv_total_vulns": 1,
+        "osv_scored_cves": 0,
+        "osv_unscored_cves": 1,
+        "hvrs_nvd_cpe": 90.97,
+        "hvrs_osv_purl": 100.0,
+        "score_diff_osv_minus_nvd": 9.03,
+        "rank_nvd": 9,
+        "rank_osv": 2
+      },
+      {
+        "vendor_id": "v13_memcached",
+        "group": "infra_observability",
+        "dedup_packages": 83,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 0,
+        "osv_total_vulns": 33,
+        "osv_scored_cves": 28,
+        "osv_unscored_cves": 5,
+        "hvrs_nvd_cpe": 100.0,
+        "hvrs_osv_purl": 85.76,
+        "score_diff_osv_minus_nvd": -14.24,
+        "rank_nvd": 5,
+        "rank_osv": 6
+      },
+      {
+        "vendor_id": "v14_grafana",
+        "group": "infra_observability",
+        "dedup_packages": 785,
+        "nvd_cpe_coverage_pct": 93.5,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 22,
+        "osv_total_vulns": 92,
+        "osv_scored_cves": 90,
+        "osv_unscored_cves": 2,
+        "hvrs_nvd_cpe": 84.62,
+        "hvrs_osv_purl": 31.8,
+        "score_diff_osv_minus_nvd": -52.83,
+        "rank_nvd": 13,
+        "rank_osv": 20
+      },
+      {
+        "vendor_id": "v15_prometheus",
+        "group": "infra_observability",
+        "dedup_packages": 244,
+        "nvd_cpe_coverage_pct": 92.62,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 20,
+        "osv_total_vulns": 9,
+        "osv_scored_cves": 8,
+        "osv_unscored_cves": 1,
+        "hvrs_nvd_cpe": 82.85,
+        "hvrs_osv_purl": 96.45,
+        "score_diff_osv_minus_nvd": 13.61,
+        "rank_nvd": 15,
+        "rank_osv": 3
+      },
+      {
+        "vendor_id": "v16_python_slim",
+        "group": "language_runtimes",
+        "dedup_packages": 90,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 98.89,
+        "nvd_scored_cves": 11,
+        "osv_total_vulns": 106,
+        "osv_scored_cves": 95,
+        "osv_unscored_cves": 11,
+        "hvrs_nvd_cpe": 93.86,
+        "hvrs_osv_purl": 69.0,
+        "score_diff_osv_minus_nvd": -24.87,
+        "rank_nvd": 8,
+        "rank_osv": 14
+      },
+      {
+        "vendor_id": "v17_node_slim",
+        "group": "language_runtimes",
+        "dedup_packages": 282,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 20,
+        "osv_total_vulns": 109,
+        "osv_scored_cves": 73,
+        "osv_unscored_cves": 36,
+        "hvrs_nvd_cpe": 77.41,
+        "hvrs_osv_purl": 74.87,
+        "score_diff_osv_minus_nvd": -2.53,
+        "rank_nvd": 17,
+        "rank_osv": 9
+      },
+      {
+        "vendor_id": "v18_golang_alpine",
+        "group": "language_runtimes",
+        "dedup_packages": 38,
+        "nvd_cpe_coverage_pct": 50.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 47,
+        "osv_total_vulns": 67,
+        "osv_scored_cves": 67,
+        "osv_unscored_cves": 0,
+        "hvrs_nvd_cpe": 69.13,
+        "hvrs_osv_purl": 70.58,
+        "score_diff_osv_minus_nvd": 1.45,
+        "rank_nvd": 19,
+        "rank_osv": 13
+      },
+      {
+        "vendor_id": "v19_temurin_jre",
+        "group": "language_runtimes",
+        "dedup_packages": 153,
+        "nvd_cpe_coverage_pct": 98.69,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 45,
+        "osv_total_vulns": 32,
+        "osv_scored_cves": 27,
+        "osv_unscored_cves": 5,
+        "hvrs_nvd_cpe": 85.2,
+        "hvrs_osv_purl": 91.65,
+        "score_diff_osv_minus_nvd": 6.45,
+        "rank_nvd": 11,
+        "rank_osv": 5
+      },
+      {
+        "vendor_id": "v20_php_fpm",
+        "group": "language_runtimes",
+        "dedup_packages": 181,
+        "nvd_cpe_coverage_pct": 100.0,
+        "osv_purl_coverage_pct": 100.0,
+        "nvd_scored_cves": 6,
+        "osv_total_vulns": 318,
+        "osv_scored_cves": 305,
+        "osv_unscored_cves": 13,
+        "hvrs_nvd_cpe": 95.71,
+        "hvrs_osv_purl": 45.16,
+        "score_diff_osv_minus_nvd": -50.55,
+        "rank_nvd": 6,
+        "rank_osv": 19
+      }
+    ]
+  },
+  "ds10_temporal_snapshots": {
+    "snapshots": {
+      "T1_2024_12_06": {
+        "cutoff_utc": "2024-12-06T23:59:59+00:00",
+        "epss_records_loaded": 268752,
+        "mean_hvrs": 96.31,
+        "mean_b0": 82.29,
+        "total_matched_cves": 73,
+        "vendors": [
+          {
+            "vendor_id": "v01_nginx",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 1
+          },
+          {
+            "vendor_id": "v02_httpd",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 2
+          },
+          {
+            "vendor_id": "v03_caddy",
+            "scored_cves": 10,
+            "hvrs_score": 91.22,
+            "b0_score": 47.28,
+            "hvrs_rank": 17
+          },
+          {
+            "vendor_id": "v04_traefik",
+            "scored_cves": 10,
+            "hvrs_score": 92.76,
+            "b0_score": 47.28,
+            "hvrs_rank": 15
+          },
+          {
+            "vendor_id": "v05_haproxy",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 3
+          },
+          {
+            "vendor_id": "v06_postgres",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 4
+          },
+          {
+            "vendor_id": "v07_mysql",
+            "scored_cves": 16,
+            "hvrs_score": 78.12,
+            "b0_score": 32.86,
+            "hvrs_rank": 20
+          },
+          {
+            "vendor_id": "v08_mariadb",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 5
+          },
+          {
+            "vendor_id": "v09_mongo",
+            "scored_cves": 7,
+            "hvrs_score": 93.31,
+            "b0_score": 58.8,
+            "hvrs_rank": 14
+          },
+          {
+            "vendor_id": "v10_redis",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 6
+          },
+          {
+            "vendor_id": "v11_rabbitmq",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 7
+          },
+          {
+            "vendor_id": "v12_nats",
+            "scored_cves": 1,
+            "hvrs_score": 91.97,
+            "b0_score": 92.22,
+            "hvrs_rank": 16
+          },
+          {
+            "vendor_id": "v13_memcached",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 8
+          },
+          {
+            "vendor_id": "v14_grafana",
+            "scored_cves": 14,
+            "hvrs_score": 90.77,
+            "b0_score": 36.31,
+            "hvrs_rank": 18
+          },
+          {
+            "vendor_id": "v15_prometheus",
+            "scored_cves": 14,
+            "hvrs_score": 89.11,
+            "b0_score": 36.31,
+            "hvrs_rank": 19
+          },
+          {
+            "vendor_id": "v16_python_slim",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 9
+          },
+          {
+            "vendor_id": "v17_node_slim",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 10
+          },
+          {
+            "vendor_id": "v18_golang_alpine",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 11
+          },
+          {
+            "vendor_id": "v19_temurin_jre",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 12
+          },
+          {
+            "vendor_id": "v20_php_fpm",
+            "scored_cves": 1,
+            "hvrs_score": 99.04,
+            "b0_score": 94.65,
+            "hvrs_rank": 13
+          }
+        ]
+      },
+      "T2_2025_12_06": {
+        "cutoff_utc": "2025-12-06T23:59:59+00:00",
+        "epss_records_loaded": 304201,
+        "mean_hvrs": 94.41,
+        "mean_b0": 75.07,
+        "total_matched_cves": 117,
+        "vendors": [
+          {
+            "vendor_id": "v01_nginx",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 1
+          },
+          {
+            "vendor_id": "v02_httpd",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 2
+          },
+          {
+            "vendor_id": "v03_caddy",
+            "scored_cves": 12,
+            "hvrs_score": 89.73,
+            "b0_score": 42.87,
+            "hvrs_rank": 17
+          },
+          {
+            "vendor_id": "v04_traefik",
+            "scored_cves": 12,
+            "hvrs_score": 91.6,
+            "b0_score": 42.87,
+            "hvrs_rank": 15
+          },
+          {
+            "vendor_id": "v05_haproxy",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 3
+          },
+          {
+            "vendor_id": "v06_postgres",
+            "scored_cves": 2,
+            "hvrs_score": 98.23,
+            "b0_score": 87.72,
+            "hvrs_rank": 11
+          },
+          {
+            "vendor_id": "v07_mysql",
+            "scored_cves": 30,
+            "hvrs_score": 59.73,
+            "b0_score": 13.17,
+            "hvrs_rank": 20
+          },
+          {
+            "vendor_id": "v08_mariadb",
+            "scored_cves": 1,
+            "hvrs_score": 99.07,
+            "b0_score": 91.94,
+            "hvrs_rank": 10
+          },
+          {
+            "vendor_id": "v09_mongo",
+            "scored_cves": 8,
+            "hvrs_score": 92.16,
+            "b0_score": 55.77,
+            "hvrs_rank": 13
+          },
+          {
+            "vendor_id": "v10_redis",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 4
+          },
+          {
+            "vendor_id": "v11_rabbitmq",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 5
+          },
+          {
+            "vendor_id": "v12_nats",
+            "scored_cves": 1,
+            "hvrs_score": 91.43,
+            "b0_score": 92.22,
+            "hvrs_rank": 16
+          },
+          {
+            "vendor_id": "v13_memcached",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 6
+          },
+          {
+            "vendor_id": "v14_grafana",
+            "scored_cves": 16,
+            "hvrs_score": 89.59,
+            "b0_score": 32.92,
+            "hvrs_rank": 18
+          },
+          {
+            "vendor_id": "v15_prometheus",
+            "scored_cves": 14,
+            "hvrs_score": 88.0,
+            "b0_score": 36.31,
+            "hvrs_rank": 19
+          },
+          {
+            "vendor_id": "v16_python_slim",
+            "scored_cves": 2,
+            "hvrs_score": 99.11,
+            "b0_score": 89.76,
+            "hvrs_rank": 9
+          },
+          {
+            "vendor_id": "v17_node_slim",
+            "scored_cves": 1,
+            "hvrs_score": 99.67,
+            "b0_score": 92.77,
+            "hvrs_rank": 8
+          },
+          {
+            "vendor_id": "v18_golang_alpine",
+            "scored_cves": 16,
+            "hvrs_score": 91.74,
+            "b0_score": 36.02,
+            "hvrs_rank": 14
+          },
+          {
+            "vendor_id": "v19_temurin_jre",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 7
+          },
+          {
+            "vendor_id": "v20_php_fpm",
+            "scored_cves": 2,
+            "hvrs_score": 98.11,
+            "b0_score": 87.02,
+            "hvrs_rank": 12
+          }
+        ]
+      },
+      "T3_2026_12_06": {
+        "cutoff_utc": "2026-12-06T20:01:32.427176+00:00",
+        "epss_records_loaded": 419895,
+        "mean_hvrs": 87.18,
+        "mean_b0": 46.66,
+        "total_matched_cves": 397,
+        "vendors": [
+          {
+            "vendor_id": "v01_nginx",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 1
+          },
+          {
+            "vendor_id": "v02_httpd",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 2
+          },
+          {
+            "vendor_id": "v03_caddy",
+            "scored_cves": 14,
+            "hvrs_score": 85.07,
+            "b0_score": 37.72,
+            "hvrs_rank": 12
+          },
+          {
+            "vendor_id": "v04_traefik",
+            "scored_cves": 14,
+            "hvrs_score": 87.62,
+            "b0_score": 37.72,
+            "hvrs_rank": 10
+          },
+          {
+            "vendor_id": "v05_haproxy",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 3
+          },
+          {
+            "vendor_id": "v06_postgres",
+            "scored_cves": 8,
+            "hvrs_score": 94.86,
+            "b0_score": 53.85,
+            "hvrs_rank": 7
+          },
+          {
+            "vendor_id": "v07_mysql",
+            "scored_cves": 39,
+            "hvrs_score": 52.16,
+            "b0_score": 7.51,
+            "hvrs_rank": 20
+          },
+          {
+            "vendor_id": "v08_mariadb",
+            "scored_cves": 50,
+            "hvrs_score": 82.83,
+            "b0_score": 3.04,
+            "hvrs_rank": 16
+          },
+          {
+            "vendor_id": "v09_mongo",
+            "scored_cves": 55,
+            "hvrs_score": 77.26,
+            "b0_score": 2.35,
+            "hvrs_rank": 18
+          },
+          {
+            "vendor_id": "v10_redis",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 4
+          },
+          {
+            "vendor_id": "v11_rabbitmq",
+            "scored_cves": 45,
+            "hvrs_score": 84.04,
+            "b0_score": 4.79,
+            "hvrs_rank": 14
+          },
+          {
+            "vendor_id": "v12_nats",
+            "scored_cves": 1,
+            "hvrs_score": 90.97,
+            "b0_score": 92.22,
+            "hvrs_rank": 9
+          },
+          {
+            "vendor_id": "v13_memcached",
+            "scored_cves": 0,
+            "hvrs_score": 100.0,
+            "b0_score": 100.0,
+            "hvrs_rank": 5
+          },
+          {
+            "vendor_id": "v14_grafana",
+            "scored_cves": 22,
+            "hvrs_score": 84.62,
+            "b0_score": 21.81,
+            "hvrs_rank": 13
+          },
+          {
+            "vendor_id": "v15_prometheus",
+            "scored_cves": 20,
+            "hvrs_score": 82.85,
+            "b0_score": 26.05,
+            "hvrs_rank": 15
+          },
+          {
+            "vendor_id": "v16_python_slim",
+            "scored_cves": 11,
+            "hvrs_score": 93.86,
+            "b0_score": 53.1,
+            "hvrs_rank": 8
+          },
+          {
+            "vendor_id": "v17_node_slim",
+            "scored_cves": 20,
+            "hvrs_score": 77.41,
+            "b0_score": 23.93,
+            "hvrs_rank": 17
+          },
+          {
+            "vendor_id": "v18_golang_alpine",
+            "scored_cves": 47,
+            "hvrs_score": 69.13,
+            "b0_score": 4.22,
+            "hvrs_rank": 19
+          },
+          {
+            "vendor_id": "v19_temurin_jre",
+            "scored_cves": 45,
+            "hvrs_score": 85.2,
+            "b0_score": 4.79,
+            "hvrs_rank": 11
+          },
+          {
+            "vendor_id": "v20_php_fpm",
+            "scored_cves": 6,
+            "hvrs_score": 95.71,
+            "b0_score": 60.05,
+            "hvrs_rank": 6
+          }
+        ]
+      }
+    },
+    "spearman_T1_vs_T3": 0.4062,
+    "spearman_T2_vs_T3": 0.6022,
+    "trajectories": [
+      {
+        "vendor_id": "v01_nginx",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 1,
+        "T2_score": 100.0,
+        "T2_cves": 0,
+        "T2_rank": 1,
+        "T3_score": 100.0,
+        "T3_cves": 0,
+        "T3_rank": 1,
+        "delta_T1_to_T3": 0.0
+      },
+      {
+        "vendor_id": "v02_httpd",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 2,
+        "T2_score": 100.0,
+        "T2_cves": 0,
+        "T2_rank": 2,
+        "T3_score": 100.0,
+        "T3_cves": 0,
+        "T3_rank": 2,
+        "delta_T1_to_T3": 0.0
+      },
+      {
+        "vendor_id": "v03_caddy",
+        "T1_score": 91.22,
+        "T1_cves": 10,
+        "T1_rank": 17,
+        "T2_score": 89.73,
+        "T2_cves": 12,
+        "T2_rank": 17,
+        "T3_score": 85.07,
+        "T3_cves": 14,
+        "T3_rank": 12,
+        "delta_T1_to_T3": -6.15
+      },
+      {
+        "vendor_id": "v04_traefik",
+        "T1_score": 92.76,
+        "T1_cves": 10,
+        "T1_rank": 15,
+        "T2_score": 91.6,
+        "T2_cves": 12,
+        "T2_rank": 15,
+        "T3_score": 87.62,
+        "T3_cves": 14,
+        "T3_rank": 10,
+        "delta_T1_to_T3": -5.14
+      },
+      {
+        "vendor_id": "v05_haproxy",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 3,
+        "T2_score": 100.0,
+        "T2_cves": 0,
+        "T2_rank": 3,
+        "T3_score": 100.0,
+        "T3_cves": 0,
+        "T3_rank": 3,
+        "delta_T1_to_T3": 0.0
+      },
+      {
+        "vendor_id": "v06_postgres",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 4,
+        "T2_score": 98.23,
+        "T2_cves": 2,
+        "T2_rank": 11,
+        "T3_score": 94.86,
+        "T3_cves": 8,
+        "T3_rank": 7,
+        "delta_T1_to_T3": -5.14
+      },
+      {
+        "vendor_id": "v07_mysql",
+        "T1_score": 78.12,
+        "T1_cves": 16,
+        "T1_rank": 20,
+        "T2_score": 59.73,
+        "T2_cves": 30,
+        "T2_rank": 20,
+        "T3_score": 52.16,
+        "T3_cves": 39,
+        "T3_rank": 20,
+        "delta_T1_to_T3": -25.96
+      },
+      {
+        "vendor_id": "v08_mariadb",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 5,
+        "T2_score": 99.07,
+        "T2_cves": 1,
+        "T2_rank": 10,
+        "T3_score": 82.83,
+        "T3_cves": 50,
+        "T3_rank": 16,
+        "delta_T1_to_T3": -17.17
+      },
+      {
+        "vendor_id": "v09_mongo",
+        "T1_score": 93.31,
+        "T1_cves": 7,
+        "T1_rank": 14,
+        "T2_score": 92.16,
+        "T2_cves": 8,
+        "T2_rank": 13,
+        "T3_score": 77.26,
+        "T3_cves": 55,
+        "T3_rank": 18,
+        "delta_T1_to_T3": -16.05
+      },
+      {
+        "vendor_id": "v10_redis",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 6,
+        "T2_score": 100.0,
+        "T2_cves": 0,
+        "T2_rank": 4,
+        "T3_score": 100.0,
+        "T3_cves": 0,
+        "T3_rank": 4,
+        "delta_T1_to_T3": 0.0
+      },
+      {
+        "vendor_id": "v11_rabbitmq",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 7,
+        "T2_score": 100.0,
+        "T2_cves": 0,
+        "T2_rank": 5,
+        "T3_score": 84.04,
+        "T3_cves": 45,
+        "T3_rank": 14,
+        "delta_T1_to_T3": -15.96
+      },
+      {
+        "vendor_id": "v12_nats",
+        "T1_score": 91.97,
+        "T1_cves": 1,
+        "T1_rank": 16,
+        "T2_score": 91.43,
+        "T2_cves": 1,
+        "T2_rank": 16,
+        "T3_score": 90.97,
+        "T3_cves": 1,
+        "T3_rank": 9,
+        "delta_T1_to_T3": -1.0
+      },
+      {
+        "vendor_id": "v13_memcached",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 8,
+        "T2_score": 100.0,
+        "T2_cves": 0,
+        "T2_rank": 6,
+        "T3_score": 100.0,
+        "T3_cves": 0,
+        "T3_rank": 5,
+        "delta_T1_to_T3": 0.0
+      },
+      {
+        "vendor_id": "v14_grafana",
+        "T1_score": 90.77,
+        "T1_cves": 14,
+        "T1_rank": 18,
+        "T2_score": 89.59,
+        "T2_cves": 16,
+        "T2_rank": 18,
+        "T3_score": 84.62,
+        "T3_cves": 22,
+        "T3_rank": 13,
+        "delta_T1_to_T3": -6.15
+      },
+      {
+        "vendor_id": "v15_prometheus",
+        "T1_score": 89.11,
+        "T1_cves": 14,
+        "T1_rank": 19,
+        "T2_score": 88.0,
+        "T2_cves": 14,
+        "T2_rank": 19,
+        "T3_score": 82.85,
+        "T3_cves": 20,
+        "T3_rank": 15,
+        "delta_T1_to_T3": -6.26
+      },
+      {
+        "vendor_id": "v16_python_slim",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 9,
+        "T2_score": 99.11,
+        "T2_cves": 2,
+        "T2_rank": 9,
+        "T3_score": 93.86,
+        "T3_cves": 11,
+        "T3_rank": 8,
+        "delta_T1_to_T3": -6.14
+      },
+      {
+        "vendor_id": "v17_node_slim",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 10,
+        "T2_score": 99.67,
+        "T2_cves": 1,
+        "T2_rank": 8,
+        "T3_score": 77.41,
+        "T3_cves": 20,
+        "T3_rank": 17,
+        "delta_T1_to_T3": -22.59
+      },
+      {
+        "vendor_id": "v18_golang_alpine",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 11,
+        "T2_score": 91.74,
+        "T2_cves": 16,
+        "T2_rank": 14,
+        "T3_score": 69.13,
+        "T3_cves": 47,
+        "T3_rank": 19,
+        "delta_T1_to_T3": -30.87
+      },
+      {
+        "vendor_id": "v19_temurin_jre",
+        "T1_score": 100.0,
+        "T1_cves": 0,
+        "T1_rank": 12,
+        "T2_score": 100.0,
+        "T2_cves": 0,
+        "T2_rank": 7,
+        "T3_score": 85.2,
+        "T3_cves": 45,
+        "T3_rank": 11,
+        "delta_T1_to_T3": -14.8
+      },
+      {
+        "vendor_id": "v20_php_fpm",
+        "T1_score": 99.04,
+        "T1_cves": 1,
+        "T1_rank": 13,
+        "T2_score": 98.11,
+        "T2_cves": 2,
+        "T2_rank": 12,
+        "T3_score": 95.71,
+        "T3_cves": 6,
+        "T3_rank": 6,
+        "delta_T1_to_T3": -3.33
+      }
+    ]
+  },
+  "combined_57_sample_benchmark": {
+    "sample_count": 57,
+    "total_dedup_packages": 13830,
+    "wall_seconds": 25.5679,
+    "tracemalloc_peak_mb": 47.9,
+    "process_rss_mb": 266.22
+  },
+  "all_sample_rows": [
+    {
+      "vendor_id": "v01_nginx",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "nginx:latest",
+      "dedup_packages": 153,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "v02_httpd",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "httpd:latest",
+      "dedup_packages": 113,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "v03_caddy",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "caddy:latest",
+      "dedup_packages": 181,
+      "cpe_coverage_pct": 94.48,
+      "scored_cve_count": 14,
+      "mean_patch_age_days": 2065.53,
+      "H_VRS_Full": 85.071794,
+      "B0_CVSS_Sum": 37.719235,
+      "B1_CVSS_Mean": 30.357143,
+      "penalty_exploit": 3.750414,
+      "penalty_patch": 9.085568,
+      "penalty_density": 2.092224,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "v04_traefik",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "traefik:latest",
+      "dedup_packages": 387,
+      "cpe_coverage_pct": 93.8,
+      "scored_cve_count": 14,
+      "mean_patch_age_days": 2065.53,
+      "H_VRS_Full": 87.623254,
+      "B0_CVSS_Sum": 37.719235,
+      "B1_CVSS_Mean": 30.357143,
+      "penalty_exploit": 3.292036,
+      "penalty_patch": 8.077371,
+      "penalty_density": 1.007338,
+      "explainability_abs_err": 7.105427357601002e-15
+    },
+    {
+      "vendor_id": "v05_haproxy",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "haproxy:latest",
+      "dedup_packages": 84,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "v06_postgres",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "postgres:latest",
+      "dedup_packages": 152,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 8,
+      "mean_patch_age_days": 331.9,
+      "H_VRS_Full": 94.859712,
+      "B0_CVSS_Sum": 53.848265,
+      "B1_CVSS_Mean": 22.625,
+      "penalty_exploit": 0.498781,
+      "penalty_patch": 3.616097,
+      "penalty_density": 1.02541,
+      "explainability_abs_err": 1.7763568394002505e-15
+    },
+    {
+      "vendor_id": "v07_mysql",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "mysql:latest",
+      "dedup_packages": 149,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 39,
+      "mean_patch_age_days": 834.55,
+      "H_VRS_Full": 52.16308,
+      "B0_CVSS_Sum": 7.50951,
+      "B1_CVSS_Mean": 33.615385,
+      "penalty_exploit": 24.880416,
+      "penalty_patch": 20.444315,
+      "penalty_density": 2.51219,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "v08_mariadb",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "mariadb:latest",
+      "dedup_packages": 166,
+      "cpe_coverage_pct": 98.8,
+      "scored_cve_count": 50,
+      "mean_patch_age_days": 153.98,
+      "H_VRS_Full": 82.830225,
+      "B0_CVSS_Sum": 3.037911,
+      "B1_CVSS_Mean": 30.12,
+      "penalty_exploit": 4.780468,
+      "penalty_patch": 11.448308,
+      "penalty_density": 0.940999,
+      "explainability_abs_err": 7.105427357601002e-15
+    },
+    {
+      "vendor_id": "v09_mongo",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "mongo:latest",
+      "dedup_packages": 176,
+      "cpe_coverage_pct": 98.86,
+      "scored_cve_count": 55,
+      "mean_patch_age_days": 519.48,
+      "H_VRS_Full": 77.260772,
+      "B0_CVSS_Sum": 2.349424,
+      "B1_CVSS_Mean": 31.8,
+      "penalty_exploit": 6.57059,
+      "penalty_patch": 14.430652,
+      "penalty_density": 1.737986,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "v10_redis",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "redis:latest",
+      "dedup_packages": 79,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "v11_rabbitmq",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "rabbitmq:latest",
+      "dedup_packages": 107,
+      "cpe_coverage_pct": 98.13,
+      "scored_cve_count": 45,
+      "mean_patch_age_days": 141.29,
+      "H_VRS_Full": 84.038282,
+      "B0_CVSS_Sum": 4.788275,
+      "B1_CVSS_Mean": 32.466667,
+      "penalty_exploit": 4.764608,
+      "penalty_patch": 10.463249,
+      "penalty_density": 0.733861,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "v12_nats",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "nats:latest",
+      "dedup_packages": 11,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 1,
+      "mean_patch_age_days": 3533.21,
+      "H_VRS_Full": 90.965756,
+      "B0_CVSS_Sum": 92.219369,
+      "B1_CVSS_Mean": 19.0,
+      "penalty_exploit": 0.916419,
+      "penalty_patch": 2.020703,
+      "penalty_density": 6.097121,
+      "explainability_abs_err": 1.7763568394002505e-15
+    },
+    {
+      "vendor_id": "v13_memcached",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "memcached:latest",
+      "dedup_packages": 83,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "v14_grafana",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "grafana/grafana:latest",
+      "dedup_packages": 785,
+      "cpe_coverage_pct": 93.5,
+      "scored_cve_count": 22,
+      "mean_patch_age_days": 1716.19,
+      "H_VRS_Full": 84.623341,
+      "B0_CVSS_Sum": 21.805673,
+      "B1_CVSS_Mean": 30.772727,
+      "penalty_exploit": 3.612333,
+      "penalty_patch": 9.826527,
+      "penalty_density": 1.937798,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "v15_prometheus",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "prom/prometheus:latest",
+      "dedup_packages": 244,
+      "cpe_coverage_pct": 92.62,
+      "scored_cve_count": 20,
+      "mean_patch_age_days": 1835.87,
+      "H_VRS_Full": 82.845013,
+      "B0_CVSS_Sum": 26.053971,
+      "B1_CVSS_Mean": 32.75,
+      "penalty_exploit": 4.196921,
+      "penalty_patch": 10.789773,
+      "penalty_density": 2.168293,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "v16_python_slim",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "python:3.12-slim",
+      "dedup_packages": 90,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 11,
+      "mean_patch_age_days": 257.33,
+      "H_VRS_Full": 93.861937,
+      "B0_CVSS_Sum": 53.099642,
+      "B1_CVSS_Mean": 42.454545,
+      "penalty_exploit": 0.603577,
+      "penalty_patch": 3.83343,
+      "penalty_density": 1.701055,
+      "explainability_abs_err": 1.7763568394002505e-15
+    },
+    {
+      "vendor_id": "v17_node_slim",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "node:20-slim",
+      "dedup_packages": 282,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 20,
+      "mean_patch_age_days": 237.11,
+      "H_VRS_Full": 77.406249,
+      "B0_CVSS_Sum": 23.930892,
+      "B1_CVSS_Mean": 28.5,
+      "penalty_exploit": 14.180682,
+      "penalty_patch": 6.522657,
+      "penalty_density": 1.890413,
+      "explainability_abs_err": 7.105427357601002e-15
+    },
+    {
+      "vendor_id": "v18_golang_alpine",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "golang:1.22-alpine",
+      "dedup_packages": 38,
+      "cpe_coverage_pct": 50.0,
+      "scored_cve_count": 47,
+      "mean_patch_age_days": 320.68,
+      "H_VRS_Full": 69.128961,
+      "B0_CVSS_Sum": 4.217195,
+      "B1_CVSS_Mean": 32.638298,
+      "penalty_exploit": 4.310246,
+      "penalty_patch": 19.687904,
+      "penalty_density": 6.872889,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "v19_temurin_jre",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "eclipse-temurin:21-jre",
+      "dedup_packages": 153,
+      "cpe_coverage_pct": 98.69,
+      "scored_cve_count": 45,
+      "mean_patch_age_days": 141.29,
+      "H_VRS_Full": 85.196154,
+      "B0_CVSS_Sum": 4.788275,
+      "B1_CVSS_Mean": 32.466667,
+      "penalty_exploit": 4.446149,
+      "penalty_patch": 9.841597,
+      "penalty_density": 0.5161,
+      "explainability_abs_err": 7.105427357601002e-15
+    },
+    {
+      "vendor_id": "v20_php_fpm",
+      "dataset_id": "Orig_20_cohort",
+      "image_ref": "php:8.3-fpm",
+      "dedup_packages": 181,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 6,
+      "mean_patch_age_days": 459.32,
+      "H_VRS_Full": 95.707964,
+      "B0_CVSS_Sum": 60.049558,
+      "B1_CVSS_Mean": 15.0,
+      "penalty_exploit": 0.491907,
+      "penalty_patch": 2.935402,
+      "penalty_density": 0.864727,
+      "explainability_abs_err": 5.329070518200751e-15
+    },
+    {
+      "vendor_id": "ds01_distroless_static",
+      "dataset_id": "DS01_micro_hardened",
+      "image_ref": "gcr.io/distroless/static-debian12:latest",
+      "dedup_packages": 5,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds01_distroless_java21",
+      "dataset_id": "DS01_micro_hardened",
+      "image_ref": "gcr.io/distroless/java21-debian12:latest",
+      "dedup_packages": 22,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 1,
+      "mean_patch_age_days": 18.9,
+      "H_VRS_Full": 82.369009,
+      "B0_CVSS_Sum": 92.219369,
+      "B1_CVSS_Mean": 19.0,
+      "penalty_exploit": 14.065289,
+      "penalty_patch": 0.240761,
+      "penalty_density": 3.324942,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds01_chainguard_nginx",
+      "dataset_id": "DS01_micro_hardened",
+      "image_ref": "cgr.dev/chainguard/nginx:latest",
+      "dedup_packages": 23,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 2,
+      "mean_patch_age_days": 222.15,
+      "H_VRS_Full": 95.543408,
+      "B0_CVSS_Sum": 87.109869,
+      "B1_CVSS_Mean": 31.0,
+      "penalty_exploit": 0.117888,
+      "penalty_patch": 1.146103,
+      "penalty_density": 3.192601,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds01_alpine_3_20",
+      "dataset_id": "DS01_micro_hardened",
+      "image_ref": "alpine:3.20",
+      "dedup_packages": 14,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 8,
+      "mean_patch_age_days": 908.17,
+      "H_VRS_Full": 81.426047,
+      "B0_CVSS_Sum": 61.508181,
+      "B1_CVSS_Mean": 39.25,
+      "penalty_exploit": 1.494286,
+      "penalty_patch": 8.374029,
+      "penalty_density": 8.705638,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds01_busybox",
+      "dataset_id": "DS01_micro_hardened",
+      "image_ref": "busybox:latest",
+      "dedup_packages": 1,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 3,
+      "mean_patch_age_days": 143.92,
+      "H_VRS_Full": 76.658375,
+      "B0_CVSS_Sum": 87.897397,
+      "B1_CVSS_Mean": 57.0,
+      "penalty_exploit": 0.324637,
+      "penalty_patch": 3.383301,
+      "penalty_density": 19.633687,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds02_pytorch_cpu",
+      "dataset_id": "DS02_ai_ml_heavy",
+      "image_ref": "pytorch/pytorch:2.4.0-cpu",
+      "dedup_packages": 234,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 375,
+      "mean_patch_age_days": 295.0,
+      "H_VRS_Full": 20.105896,
+      "B0_CVSS_Sum": 0.0,
+      "B1_CVSS_Mean": 36.421333,
+      "penalty_exploit": 41.816519,
+      "penalty_patch": 33.554074,
+      "penalty_density": 4.523511,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds02_tensorflow",
+      "dataset_id": "DS02_ai_ml_heavy",
+      "image_ref": "tensorflow/tensorflow:2.17.0",
+      "dedup_packages": 342,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 115,
+      "mean_patch_age_days": 667.16,
+      "H_VRS_Full": 26.737561,
+      "B0_CVSS_Sum": 0.034087,
+      "B1_CVSS_Mean": 30.573913,
+      "penalty_exploit": 40.24757,
+      "penalty_patch": 30.395934,
+      "penalty_density": 2.618935,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds02_jupyter_scipy",
+      "dataset_id": "DS02_ai_ml_heavy",
+      "image_ref": "jupyter/scipy-notebook:latest",
+      "dedup_packages": 958,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 440,
+      "mean_patch_age_days": 314.98,
+      "H_VRS_Full": 22.85997,
+      "B0_CVSS_Sum": 0.0,
+      "B1_CVSS_Mean": 35.154545,
+      "penalty_exploit": 40.497114,
+      "penalty_patch": 33.637472,
+      "penalty_density": 3.005445,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds02_airflow",
+      "dataset_id": "DS02_ai_ml_heavy",
+      "image_ref": "apache/airflow:2.10.0",
+      "dedup_packages": 606,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 225,
+      "mean_patch_age_days": 409.95,
+      "H_VRS_Full": 33.636666,
+      "B0_CVSS_Sum": 1.7e-05,
+      "B1_CVSS_Mean": 30.804444,
+      "penalty_exploit": 30.502619,
+      "penalty_patch": 31.423885,
+      "penalty_density": 4.436831,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds02_mlflow",
+      "dataset_id": "DS02_ai_ml_heavy",
+      "image_ref": "ghcr.io/mlflow/mlflow:latest",
+      "dedup_packages": 205,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 43,
+      "mean_patch_age_days": 587.58,
+      "H_VRS_Full": 69.59198,
+      "B0_CVSS_Sum": 6.418408,
+      "B1_CVSS_Mean": 36.139535,
+      "penalty_exploit": 15.399453,
+      "penalty_patch": 13.149507,
+      "penalty_density": 1.859059,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds03_jenkins_lts",
+      "dataset_id": "DS03_enterprise_devops",
+      "image_ref": "jenkins/jenkins:lts",
+      "dedup_packages": 301,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 29,
+      "mean_patch_age_days": 1737.27,
+      "H_VRS_Full": 60.696423,
+      "B0_CVSS_Sum": 11.907521,
+      "B1_CVSS_Mean": 26.62069,
+      "penalty_exploit": 21.451231,
+      "penalty_patch": 16.56663,
+      "penalty_density": 1.285716,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds03_sonarqube",
+      "dataset_id": "DS03_enterprise_devops",
+      "image_ref": "sonarqube:lts-community",
+      "dedup_packages": 412,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 297,
+      "mean_patch_age_days": 2349.95,
+      "H_VRS_Full": 16.222484,
+      "B0_CVSS_Sum": 0.0,
+      "B1_CVSS_Mean": 26.79798,
+      "penalty_exploit": 44.963303,
+      "penalty_patch": 34.967766,
+      "penalty_density": 3.846447,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds03_keycloak",
+      "dataset_id": "DS03_enterprise_devops",
+      "image_ref": "quay.io/keycloak/keycloak:latest",
+      "dedup_packages": 547,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 79,
+      "mean_patch_age_days": 642.8,
+      "H_VRS_Full": 53.776433,
+      "B0_CVSS_Sum": 0.308563,
+      "B1_CVSS_Mean": 26.822785,
+      "penalty_exploit": 22.858883,
+      "penalty_patch": 22.36668,
+      "penalty_density": 0.998005,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds03_vault",
+      "dataset_id": "DS03_enterprise_devops",
+      "image_ref": "hashicorp/vault:latest",
+      "dedup_packages": 516,
+      "cpe_coverage_pct": 95.16,
+      "scored_cve_count": 16,
+      "mean_patch_age_days": 1880.52,
+      "H_VRS_Full": 87.327545,
+      "B0_CVSS_Sum": 33.121088,
+      "B1_CVSS_Mean": 30.9375,
+      "penalty_exploit": 3.240221,
+      "penalty_patch": 8.375882,
+      "penalty_density": 1.056351,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds03_argocd",
+      "dataset_id": "DS03_enterprise_devops",
+      "image_ref": "quay.io/argoproj/argocd:latest",
+      "dedup_packages": 537,
+      "cpe_coverage_pct": 91.62,
+      "scored_cve_count": 64,
+      "mean_patch_age_days": 559.74,
+      "H_VRS_Full": 76.682635,
+      "B0_CVSS_Sum": 1.087814,
+      "B1_CVSS_Mean": 29.359375,
+      "penalty_exploit": 6.8355,
+      "penalty_patch": 15.046239,
+      "penalty_density": 1.435626,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds04_wordpress",
+      "dataset_id": "DS04_web_apps_cms",
+      "image_ref": "wordpress:latest",
+      "dedup_packages": 274,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 6,
+      "mean_patch_age_days": 459.32,
+      "H_VRS_Full": 96.240229,
+      "B0_CVSS_Sum": 60.049558,
+      "B1_CVSS_Mean": 15.0,
+      "penalty_exploit": 0.455942,
+      "penalty_patch": 2.72833,
+      "penalty_density": 0.575499,
+      "explainability_abs_err": 2.6645352591003757e-15
+    },
+    {
+      "vendor_id": "ds04_drupal",
+      "dataset_id": "DS04_web_apps_cms",
+      "image_ref": "drupal:latest",
+      "dedup_packages": 287,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 6,
+      "mean_patch_age_days": 459.32,
+      "H_VRS_Full": 96.291005,
+      "B0_CVSS_Sum": 60.049558,
+      "B1_CVSS_Mean": 15.0,
+      "penalty_exploit": 0.452242,
+      "penalty_patch": 2.70696,
+      "penalty_density": 0.549793,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds04_nextcloud",
+      "dataset_id": "DS04_web_apps_cms",
+      "image_ref": "nextcloud:latest",
+      "dedup_packages": 452,
+      "cpe_coverage_pct": 99.78,
+      "scored_cve_count": 32,
+      "mean_patch_age_days": 1832.82,
+      "H_VRS_Full": 84.538466,
+      "B0_CVSS_Sum": 15.834169,
+      "B1_CVSS_Mean": 42.40625,
+      "penalty_exploit": 2.185863,
+      "penalty_patch": 12.58009,
+      "penalty_density": 0.695581,
+      "explainability_abs_err": 7.105427357601002e-15
+    },
+    {
+      "vendor_id": "ds04_ghost",
+      "dataset_id": "DS04_web_apps_cms",
+      "image_ref": "ghost:latest",
+      "dedup_packages": 1325,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 7,
+      "mean_patch_age_days": 196.78,
+      "H_VRS_Full": 97.876513,
+      "B0_CVSS_Sum": 61.201407,
+      "B1_CVSS_Mean": 29.857143,
+      "penalty_exploit": 0.286377,
+      "penalty_patch": 1.597053,
+      "penalty_density": 0.240057,
+      "explainability_abs_err": 8.881784197001252e-16
+    },
+    {
+      "vendor_id": "ds04_tomcat",
+      "dataset_id": "DS04_web_apps_cms",
+      "image_ref": "tomcat:10-jdk21",
+      "dedup_packages": 204,
+      "cpe_coverage_pct": 99.02,
+      "scored_cve_count": 45,
+      "mean_patch_age_days": 141.29,
+      "H_VRS_Full": 86.00163,
+      "B0_CVSS_Sum": 4.788275,
+      "B1_CVSS_Mean": 32.466667,
+      "penalty_exploit": 4.218792,
+      "penalty_patch": 9.39124,
+      "penalty_density": 0.388337,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds05_ubuntu_2004",
+      "dataset_id": "DS05_legacy_outdated",
+      "image_ref": "ubuntu:20.04",
+      "dedup_packages": 92,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds05_debian_10",
+      "dataset_id": "DS05_legacy_outdated",
+      "image_ref": "debian:10",
+      "dedup_packages": 91,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds05_node_16",
+      "dataset_id": "DS05_legacy_outdated",
+      "image_ref": "node:16",
+      "dedup_packages": 624,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 463,
+      "mean_patch_age_days": 618.41,
+      "H_VRS_Full": 21.46954,
+      "B0_CVSS_Sum": 0.0,
+      "B1_CVSS_Mean": 36.935205,
+      "penalty_exploit": 41.772402,
+      "penalty_patch": 34.693126,
+      "penalty_density": 2.064932,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds05_python_38",
+      "dataset_id": "DS05_legacy_outdated",
+      "image_ref": "python:3.8",
+      "dedup_packages": 441,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 393,
+      "mean_patch_age_days": 427.58,
+      "H_VRS_Full": 34.01983,
+      "B0_CVSS_Sum": 0.0,
+      "B1_CVSS_Mean": 37.954198,
+      "penalty_exploit": 30.548925,
+      "penalty_patch": 33.863454,
+      "penalty_density": 1.567791,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds05_mysql_57",
+      "dataset_id": "DS05_legacy_outdated",
+      "image_ref": "mysql:5.7",
+      "dedup_packages": 153,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 243,
+      "mean_patch_age_days": 1832.93,
+      "H_VRS_Full": 13.602156,
+      "B0_CVSS_Sum": 4e-06,
+      "B1_CVSS_Mean": 29.798354,
+      "penalty_exploit": 44.964221,
+      "penalty_patch": 34.945586,
+      "penalty_density": 6.488037,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds05_postgres_12",
+      "dataset_id": "DS05_legacy_outdated",
+      "image_ref": "postgres:12",
+      "dedup_packages": 150,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 53,
+      "mean_patch_age_days": 356.05,
+      "H_VRS_Full": 64.76152,
+      "B0_CVSS_Sum": 2.384931,
+      "B1_CVSS_Mean": 29.509434,
+      "penalty_exploit": 16.001774,
+      "penalty_patch": 17.699033,
+      "penalty_density": 1.537673,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds06_ubuntu_2404",
+      "dataset_id": "DS06_base_os_distros",
+      "image_ref": "ubuntu:24.04",
+      "dedup_packages": 92,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds06_debian_12",
+      "dataset_id": "DS06_base_os_distros",
+      "image_ref": "debian:12",
+      "dedup_packages": 88,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds06_rockylinux_9",
+      "dataset_id": "DS06_base_os_distros",
+      "image_ref": "rockylinux:9",
+      "dedup_packages": 150,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 22,
+      "mean_patch_age_days": 1036.07,
+      "H_VRS_Full": 62.495532,
+      "B0_CVSS_Sum": 21.331187,
+      "B1_CVSS_Mean": 29.772727,
+      "penalty_exploit": 19.101225,
+      "penalty_patch": 15.446119,
+      "penalty_density": 2.957124,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds06_almalinux_9",
+      "dataset_id": "DS06_base_os_distros",
+      "image_ref": "almalinux:9",
+      "dedup_packages": 166,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 22,
+      "mean_patch_age_days": 1036.07,
+      "H_VRS_Full": 63.2688,
+      "B0_CVSS_Sum": 21.331187,
+      "B1_CVSS_Mean": 29.772727,
+      "penalty_exploit": 18.818126,
+      "penalty_patch": 15.220817,
+      "penalty_density": 2.692257,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds06_fedora_40",
+      "dataset_id": "DS06_base_os_distros",
+      "image_ref": "fedora:40",
+      "dedup_packages": 149,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 25,
+      "mean_patch_age_days": 483.96,
+      "H_VRS_Full": 74.250488,
+      "B0_CVSS_Sum": 19.553811,
+      "B1_CVSS_Mean": 34.72,
+      "penalty_exploit": 11.982128,
+      "penalty_patch": 12.721877,
+      "penalty_density": 1.045507,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds06_opensuse_leap_156",
+      "dataset_id": "DS06_base_os_distros",
+      "image_ref": "opensuse/leap:15.6",
+      "dedup_packages": 141,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 12,
+      "mean_patch_age_days": 862.09,
+      "H_VRS_Full": 65.088084,
+      "B0_CVSS_Sum": 43.604929,
+      "B1_CVSS_Mean": 30.833333,
+      "penalty_exploit": 23.145779,
+      "penalty_patch": 11.206734,
+      "penalty_density": 0.559404,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds07_prometheus_gomod",
+      "dataset_id": "DS07_source_repo_sbom",
+      "image_ref": "prometheus/prometheus",
+      "dedup_packages": 253,
+      "cpe_coverage_pct": 93.28,
+      "scored_cve_count": 15,
+      "mean_patch_age_days": 2217.17,
+      "H_VRS_Full": 84.994943,
+      "B0_CVSS_Sum": 33.959553,
+      "B1_CVSS_Mean": 28.0,
+      "penalty_exploit": 3.814367,
+      "penalty_patch": 9.670538,
+      "penalty_density": 1.520151,
+      "explainability_abs_err": 3.552713678800501e-15
+    },
+    {
+      "vendor_id": "ds07_spring_petclinic_pom",
+      "dataset_id": "DS07_source_repo_sbom",
+      "image_ref": "spring-projects/spring-petclinic",
+      "dedup_packages": 23,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds07_superset_reqs",
+      "dataset_id": "DS07_source_repo_sbom",
+      "image_ref": "apache/superset",
+      "dedup_packages": 147,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 2,
+      "mean_patch_age_days": 148.09,
+      "H_VRS_Full": 98.572132,
+      "B0_CVSS_Sum": 91.393119,
+      "B1_CVSS_Mean": 55.0,
+      "penalty_exploit": 0.026381,
+      "penalty_patch": 0.342139,
+      "penalty_density": 1.059348,
+      "explainability_abs_err": 2.886579864025407e-15
+    },
+    {
+      "vendor_id": "ds07_axios_npm",
+      "dataset_id": "DS07_source_repo_sbom",
+      "image_ref": "axios/axios",
+      "dedup_packages": 26,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    },
+    {
+      "vendor_id": "ds07_npm_cli",
+      "dataset_id": "DS07_source_repo_sbom",
+      "image_ref": "npm/cli",
+      "dedup_packages": 165,
+      "cpe_coverage_pct": 100.0,
+      "scored_cve_count": 0,
+      "mean_patch_age_days": 0.0,
+      "H_VRS_Full": 100.0,
+      "B0_CVSS_Sum": 100.0,
+      "B1_CVSS_Mean": 100.0,
+      "penalty_exploit": 0.0,
+      "penalty_patch": 0.0,
+      "penalty_density": 0.0,
+      "explainability_abs_err": 0.0
+    }
+  ]
+}

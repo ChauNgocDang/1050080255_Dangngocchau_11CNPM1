@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "Phase 4",
+  "project": "DT143-HVRS",
+  "executed_at_utc": "2026-12-07T07:46:01.743099+00:00",
+  "overall_status": "PASS",
+  "passed_count": 6,
+  "total_checks": 6,
+  "checks": [
+    {
+      "check_id": "P4-CHK-01",
+      "name": "Config Lock & Experiment Matrix Schema",
+      "passed": true,
+      "details": "scoring_config SHA-256 unchanged; experiment_matrix valid with 5 seeds [42, 101, 202, 303, 404]"
+    },
+    {
+      "check_id": "P4-CHK-02",
+      "name": "Raw Output Counts & Manifest SHA-256",
+      "passed": true,
+      "details": "E1=120 evals, E2=450 runs (15,000 rows), E3=900 injections, E4=20 runs; 5/5 SHA-256 verified"
+    },
+    {
+      "check_id": "P4-CHK-03",
+      "name": "E3 Real SQLite CVE Grounding (Zero Fabrication)",
+      "passed": true,
+      "details": "2,272 unique sampled CVEs across E3a/E3b/E3c 100% verified in vuln_store.sqlite"
+    },
+    {
+      "check_id": "P4-CHK-04",
+      "name": "Bit-for-Bit Determinism (seed=42)",
+      "passed": true,
+      "details": "status=PASS, max_abs_diff=0.0, E2_rows=3000, E3_rows=180"
+    },
+    {
+      "check_id": "P4-CHK-05",
+      "name": "Path & Secret Hygiene (No Abs Paths)",
+      "passed": true,
+      "details": "5/5 Phase 4 tracked files free of local absolute paths"
+    },
+    {
+      "check_id": "P4-CHK-06",
+      "name": "Screenshot Readability & Resolution",
+      "passed": true,
+      "details": "P4_01_experiment_matrix_manifest.png:2880x1460, P4_02_raw_runs_and_determinism.png:2880x1270, P4_03_resource_profiling_summary.png:2880x2098, P4_04_qa_phase4_pass.png:2880x1206"
+    }
+  ]
+}

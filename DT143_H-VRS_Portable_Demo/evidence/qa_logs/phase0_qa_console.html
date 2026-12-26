@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span style="color: #008080; text-decoration-color: #008080">┌──────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> <span style="color: #008080; text-decoration-color: #008080; font-weight: bold">DT143 (H-VRS) — Phase 0 Automated QA Audit</span>                                   <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> Timestamp (UTC): <span style="color: #c0c0c0; text-decoration-color: #c0c0c0">2026-12-06T19:49:18.601823+00:00</span>   |   Status: <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS (10/10)</span> <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">└──────────────────────────────────────────────────────────────────────────────┘</span>
+┌────────────┬────────────────────────────────────┬──────────┬─────────────────────────────────────────────────────────────────┐
+│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> ID         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Check Name                         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold">  Status  </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Verification Details                                            </span>│
+├────────────┼────────────────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────┤
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-01  </span>│ Directory Structure                │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 14/14 directories present                                       │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-02  </span>│ Repo Scaffolding &amp; Lockfile        │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ Core files OK; requirements.txt contains 22 pinned packages     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-03  </span>│ Reference PDF (tyaf020.pdf)        │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ Readable PDF, 10 pages, DOI verified on page 1                  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-04  </span>│ configs/tools_lock.json Schema     │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ syft=v1.57.2 digest=sha256:e97e20b6e6d1...                      │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-05  </span>│ artifacts/env_snapshot.json Schema │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ OS=Windows 11, Python=3.12.3, Docker=29.0.1, Syft=1.57.2        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-06  </span>│ configs/vendors_lock.json Schema   │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 20 vendors across 4 groups ({&#x27;web_proxy&#x27;: 5, &#x27;databases&#x27;: 5,    │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ &#x27;infra_observability&#x27;: 5, &#x27;language_runtimes&#x27;: 5})              │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-07  </span>│ docs/replication_sheet.md          │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 7/7 sections=True, DOI=True, CSMPA=True, limitations=6 (&gt;=5)    │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Completeness                       │          │                                                                 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-08  </span>│ docs/research_scope.md             │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ All RQs, hypotheses (H1-H3), and H-VRS math spec present        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Completeness                       │          │                                                                 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-09  </span>│ Docker Syft Execution              │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ docker run                                                      │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ anchore/syft@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06a… │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ -&gt; syft v1.57.2 (expected 1.57.2)                               │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P0-CHK-10  </span>│ Screenshot Readability &amp;           │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P0_01_repo_and_env.png:2880x1822,                               │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Resolution                         │          │ P0_02_replication_summary.png:2880x2100,                        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P0_03_qa_phase0_pass.png:2880x1370                              │
+└────────────┴────────────────────────────────────┴──────────┴─────────────────────────────────────────────────────────────────┘
+<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">QA JSON log saved: evidence\qa_logs\phase0_qa.json</span>
+</code></pre>
+</body>
+</html>

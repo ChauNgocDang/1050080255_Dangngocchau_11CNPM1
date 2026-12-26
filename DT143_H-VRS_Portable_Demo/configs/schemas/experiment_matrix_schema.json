@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DT143 Experiment Matrix Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "scoring_config_ref",
+    "scoring_config_sha256",
+    "random_seeds",
+    "experiments"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "project": { "type": "string", "const": "DT143-HVRS" },
+    "scoring_config_ref": { "type": "string", "const": "configs/scoring_config.json" },
+    "scoring_config_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "random_seeds": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "type": "integer" }
+    },
+    "experiments": {
+      "type": "object",
+      "required": [
+        "E1_core_ablation",
+        "E2_stability_perturbation",
+        "E3_stress_tests",
+        "E4_scalability_profiling"
+      ]
+    }
+  }
+}

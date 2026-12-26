@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đồ án DT143 — Nguyên mẫu Chấm điểm An ninh Nhà cung cấp Đa chỉ số (H-VRS)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #131c31;
+    --card-alt: #18233c;
+    --border: #28354f;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --blue: #3b82f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 26px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", "Roboto", system-ui, -apple-system, sans-serif;
+    line-height: 1.45;
+  }
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .topbar h1 { margin: 0; font-size: 19px; color: var(--accent); font-weight: 700; }
+  .topbar .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .topbar .convention { font-size: 12px; color: #cbd5e1; margin-top: 8px; }
+  .pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid var(--green);
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+    white-space: nowrap;
+  }
+  .pill-warn {
+    border-color: var(--amber);
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    cursor: help;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+  .kpi .lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .kpi .val { font-size: 21px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+  .kpi .sub { font-size: 11px; color: #cbd5e1; margin-top: 3px; }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.28fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #93c5fd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 12px;
+  }
+  select, button {
+    background: var(--card-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  button.primary {
+    background: #0284c7;
+    border-color: #38bdf8;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 7px 7px; text-align: left; }
+  th { color: #7dd3fc; font-weight: 600; background: #0f172a; white-space: nowrap; }
+  tbody tr { cursor: pointer; transition: background 0.12s; }
+  tbody tr:hover { background: #1e293b; }
+  tbody tr.selected { background: rgba(56, 189, 248, 0.16); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-family: "Cascadia Code", Consolas, monospace; color: #fcd34d; font-size: 11.5px; }
+  .bar-stack {
+    display: flex;
+    height: 18px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+  }
+  .seg-exp { background: var(--red); }
+  .seg-pat { background: var(--amber); }
+  .seg-den { background: var(--blue); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+  .slider-row {
+    display: grid;
+    grid-template-columns: minmax(215px, 1.35fr) 1fr 56px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 12px;
+  }
+  input[type=range] { width: 100%; accent-color: #38bdf8; }
+  .eval-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+  }
+  .mini-bar-row {
+    display: grid;
+    grid-template-columns: minmax(225px, 1.45fr) 1fr 48px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+  }
+  .mini-bar-bg { background: #0f172a; height: 11px; border-radius: 4px; overflow: hidden; }
+  .mini-bar-fill { height: 100%; border-radius: 4px; }
+  .eval-note {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    background: #0f172a;
+    border-left: 3px solid var(--accent);
+    padding: 7px 10px;
+    border-radius: 4px;
+  }
+  footer.scope-note {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .cross-ext-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 16px;
+  }
+  .ext-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .ext-box h3 { margin: 0 0 6px 0; font-size: 12.5px; color: #7dd3fc; }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .chart-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .chart-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .chart-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    cursor: zoom-in;
+    background: #ffffff;
+  }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.88);
+    z-index: 9999;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-content {
+    max-width: 94vw;
+    max-height: 92vh;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-content img {
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 6px;
+  }
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .main-grid, .eval-grid, .cross-ext-grid, .charts-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-row">
+      <div>
+        <h1>Đồ án DT143 — Nguyên mẫu Chấm điểm An ninh Nhà cung cấp Đa chỉ số (H-VRS)</h1>
+        <div class="subtitle" id="meta-line">Đang tải dữ liệu thực nghiệm đã khóa...</div>
+      </div>
+      <span class="pill" id="lock-badge">Đã khóa cấu hình Pha 2</span>
+    </div>
+    <div class="convention">
+      Quy ước: Thang điểm 0–100 (điểm càng cao mức độ an toàn càng tốt). Mô hình H-VRS tổng hợp 3 trụ: Rủi ro khai thác (CVSS × EPSS), Tuổi bản vá (Patch-Age) và Mật độ lỗ hổng theo số gói SBOM.
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="kpi-grid"></div>
+
+  <div class="main-grid">
+    <div>
+      <div class="card">
+        <h2>
+          <span>Bảng xếp hạng 20 nhà cung cấp mẫu &amp; So sánh mô hình</span>
+          <span style="font-size:11.5px; color:var(--muted); font-weight:400;">Chọn một dòng để xem phân rã điểm trừ</span>
+        </h2>
+        <div class="controls">
+          <label>Nhóm chức năng:
+            <select id="group-filter">
+              <option value="">Tất cả 4 nhóm (20)</option>
+              <option value="web_proxy">Web &amp; Reverse Proxy (5)</option>
+              <option value="databases">Cơ sở dữ liệu (5)</option>
+              <option value="infra_observability">Hạ tầng &amp; Giám sát (5)</option>
+              <option value="language_runtimes">Môi trường thực thi (5)</option>
+            </select>
+          </label>
+          <label>Sắp xếp theo:
+            <select id="sort-select">
+              <option value="H_VRS_Full">H-VRS Đầy đủ (Mặc định)</option>
+              <option value="B0_CVSS_Sum">B0 — Tổng CVSS (Baseline)</option>
+              <option value="B1_CVSS_Mean">B1 — Trung bình CVSS (Baseline)</option>
+              <option value="A1_No_EPSS">A1 — Bỏ trọng số EPSS (Ablation)</option>
+              <option value="A2_No_PatchAge">A2 — Bỏ tuổi bản vá (Ablation)</option>
+              <option value="A3_No_Density">A3 — Bỏ chuẩn hóa mật độ (Ablation)</option>
+            </select>
+          </label>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="num">Hạng</th>
+              <th>Nhà cung cấp (Image)</th>
+              <th>Nhóm</th>
+              <th class="num">Số gói (Phủ CPE)</th>
+              <th class="num">Số CVE</th>
+              <th class="num">B0 (CVSS)</th>
+              <th class="num">H-VRS</th>
+              <th class="num">Thử nghiệm</th>
+            </tr>
+          </thead>
+          <tbody id="vendor-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" id="detail-card">
+        <h2>
+          <span>Giải thích phân rã điểm số</span>
+          <span id="detail-badge"></span>
+        </h2>
+        <div id="detail-body">Chọn một dòng nhà cung cấp để xem phân rã điểm trừ theo 3 trụ và 5 CVE tác động lớn nhất.</div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Thử nghiệm độ nhạy trọng số (chỉ tính trong phiên)</span>
+          <button id="reset-btn" class="primary">Về trọng số khóa (Pha 2)</button>
+        </h2>
+        <div class="slider-row">
+          <span>w1 — Rủi ro khai thác (CVSS × EPSS)</span>
+          <input type="range" id="w1-slider" min="0" max="1" step="0.01" value="0.45">
+          <code id="w1-val">0.450</code>
+        </div>
+        <div class="slider-row">
+          <span>w2 — Độ trễ bản vá (Patch-Age)</span>
+          <input type="range" id="w2-slider" min="0" max="1" step="0.01" value="0.35">
+          <code id="w2-val">0.350</code>
+        </div>
+        <div class="slider-row">
+          <span>w3 — Mật độ lỗ hổng theo quy mô gói (Density)</span>
+          <input type="range" id="w3-slider" min="0" max="1" step="0.01" value="0.20">
+          <code id="w3-val">0.200</code>
+        </div>
+        <div id="whatif-status" style="font-size:11.5px; color:var(--muted); margin-top:6px;">
+          Trọng số sau chuẩn hóa: (0.450, 0.350, 0.200) — Chỉ mô phỏng tạm trên bộ nhớ, không thay đổi file cấu hình đã khóa.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tóm tắt kết quả thực nghiệm: Kiểm định phạt sai (E3) &amp; Phân tích lược bỏ thành phần (Ablation)</h2>
+    <div class="eval-grid">
+      <div id="stress-chart"></div>
+      <div id="ablation-table-wrap"></div>
+    </div>
+  </div>
+
+  <div class="card" id="cross-dataset-section">
+    <h2>
+      <span>Kiểm chứng Tổng quát hóa trên 10 Tập dữ liệu &amp; Biểu đồ So sánh (Zero-Tuning Pha 7)</span>
+      <span id="cross-dataset-meta" style="font-size:11.5px; color:var(--muted); font-weight:400;">Đang tải kết quả DS01–DS10...</span>
+    </h2>
+    <div id="cross-dataset-table-wrap"></div>
+    <div id="cross-dataset-ext-wrap" class="cross-ext-grid"></div>
+    <div style="font-size:12.5px; font-weight:600; color:#93c5fd; margin-top:6px;">
+      5 Biểu đồ Đối chứng 300 DPI (nhấp ảnh hoặc nút "Phóng to" để xem chi tiết ngoại tuyến)
+    </div>
+    <div id="cross-charts-grid" class="charts-grid"></div>
+  </div>
+
+  <div id="chart-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <span id="modal-title" style="font-weight:700; color:var(--accent); font-size:14px;"></span>
+        <button id="modal-close" class="primary">Đóng (Esc)</button>
+      </div>
+      <img id="modal-img" src="" alt="Biểu đồ phóng to">
+    </div>
+  </div>
+
+  <footer class="scope-note">
+    Lưu ý phạm vi: Kết quả chỉ đánh giá trên 20 Docker image công khai + NIST NVD 2.0 + FIRST EPSS (và 10 tập kiểm chứng mở rộng Pha 7); không tuyên bố vượt trội trực tiếp mô hình quản trị tổ chức CSMPA của bài báo gốc (Liu et al., 2025).
+  </footer>
+
+<script>
+const GROUP_LABELS = {
+  web_proxy: "Web & Reverse Proxy",
+  databases: "Cơ sở dữ liệu",
+  infra_observability: "Hạ tầng & Giám sát",
+  language_runtimes: "Môi trường thực thi",
+};
+
+const ABLATION_LABELS = {
+  A1_No_EPSS: "A1 — Bỏ EPSS",
+  A2_No_PatchAge: "A2 — Bỏ Patch-Age",
+  A3_No_Density: "A3 — Bỏ Density",
+  B0_CVSS_Sum: "B0 — Tổng CVSS",
+  B1_CVSS_Mean: "B1 — Trung bình CVSS",
+};
+
+const state = {
+  selectedVendor: "v07_mysql",
+  whatIfMap: {},
+  defaultWeights: { w1_exploit: 0.45, w2_patch_age: 0.35, w3_density: 0.20 },
+};
+
+function formatUtcMinute(isoStr) {
+  const m = String(isoStr || "").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+  return m ? `${m[1]} ${m[2]} UTC` : isoStr;
+}
+
+async function fetchJson(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+async function loadOverview() {
+  const ov = await fetchJson("/api/overview");
+  state.defaultWeights = ov.default_weights;
+  document.getElementById("meta-line").textContent =
+    `Mốc khóa dữ liệu (T_assessment): ${formatUtcMinute(ov.t_assessment_utc)} | Mã kiểm toàn cấu hình (SHA-256): ${ov.scoring_config_sha256.slice(0, 8)}...`;
+  const k = ov.kpis;
+  const cards = [
+    ["Đối tượng đánh giá", `${ov.total_vendors}/20`, "4 nhóm chức năng (5 Docker image/nhóm)"],
+    ["Phân tách rủi ro thật / EPSS thấp (DR_a)", `${k.dr_a_hvrs.toFixed(2)}×`, `So với Baseline B0: ${k.dr_a_b0.toFixed(2)}× (Wilcoxon p_holm = 3.71e-27)`],
+    ["Phân tách rủi ro thật / CVE ≤ 7 ngày (DR_b)", `${k.dr_b_hvrs.toFixed(2)}×`, `So với Baseline B0: ${k.dr_b_b0.toFixed(2)}× (Wilcoxon p_holm = 4.90e-32)`],
+    ["Độ ổn định thứ bậc (Spearman ρ)", `${k.spearman_e2a.toFixed(3)}`, `Nhiễu trọng số: ${k.spearman_e2a.toFixed(3)} | Thiếu 10% CVE: ${k.spearman_e2b.toFixed(3)} | Nhiễu EPSS: ${k.spearman_e2c.toFixed(3)}`],
+    ["Sai số giải thích & Hiệu năng", `${k.max_explainability_err.toExponential(2)}`, `Chạy 20 image: tối đa ${k.max_runtime_20_s.toFixed(2)}s | RAM đỉnh: ${k.max_rss_mb.toFixed(1)} MB`],
+  ];
+  document.getElementById("kpi-grid").innerHTML = cards.map(([l, v, s]) =>
+    `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`
+  ).join("");
+}
+
+async function loadVendors() {
+  const g = document.getElementById("group-filter").value;
+  const sort = document.getElementById("sort-select").value;
+  const qs = new URLSearchParams({ sort_by: sort });
+  if (g) qs.set("group", g);
+  const data = await fetchJson(`/api/vendors?${qs.toString()}`);
+
+  const tbody = document.getElementById("vendor-tbody");
+  tbody.innerHTML = data.vendors.map((v) => {
+    const flags = [];
+    if (v.low_cpe_coverage_flag) {
+      flags.push(
+        `<span class="pill pill-warn" title="Cảnh báo điểm mù dữ liệu: 19/38 gói Go stdlib chưa có mã CPE, điểm số có thể lạc quan hơn thực tế.">Phủ CPE ${v.cpe_coverage_pct}%</span>`
+      );
+    }
+    if (v.micro_image_flag) {
+      flags.push(
+        `<span class="pill pill-warn" title="Cảnh báo biên: image rất ít gói (${v.dedup_packages} gói) nên trụ mật độ có thể nhạy hơn khi xuất hiện 1 CVE.">Image nhỏ (${v.dedup_packages} gói)</span>`
+      );
+    }
+    const sim = state.whatIfMap[v.vendor_id];
+    const simCell = sim ? `${sim.simulated_score.toFixed(2)} (#${sim.simulated_rank})` : `${v.scores.H_VRS_Full.toFixed(2)}`;
+    const selCls = v.vendor_id === state.selectedVendor ? "selected" : "";
+    const groupLabel = GROUP_LABELS[v.group] || v.group;
+    return `<tr class="${selCls}" data-vid="${v.vendor_id}">
+      <td class="num"><b>#${v.ranks[sort]}</b></td>
+      <td><code>${v.vendor_id}</code> ${flags.join(" ")}</td>
+      <td>${groupLabel}</td>
+      <td class="num">${v.dedup_packages} (${v.cpe_coverage_pct}%)</td>
+      <td class="num">${v.total_unique_cves}</td>
+      <td class="num">${v.scores.B0_CVSS_Sum.toFixed(2)}</td>
+      <td class="num"><b>${v.scores.H_VRS_Full.toFixed(2)}</b></td>
+      <td class="num" style="color:var(--accent)">${simCell}</td>
+    </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("tr").forEach(tr => {
+    tr.addEventListener("click", () => {
+      state.selectedVendor = tr.dataset.vid;
+      loadVendors();
+      loadVendorDetail(state.selectedVendor);
+    });
+  });
+}
+
+async function loadVendorDetail(vid) {
+  const d = await fetchJson(`/api/vendors/${vid}`);
+  const hv = d.hvrs_explainability;
+  const flags = [];
+  if (d.low_cpe_coverage_flag) {
+    flags.push(
+      `<span class="pill pill-warn" title="Cảnh báo điểm mù dữ liệu: 19/38 gói Go stdlib chưa có mã CPE, điểm số có thể lạc quan hơn thực tế.">Phủ CPE ${d.cpe_coverage_pct}%</span>`
+    );
+  }
+  if (d.micro_image_flag) {
+    flags.push(
+      `<span class="pill pill-warn" title="Cảnh báo biên: image rất ít gói (${d.dedup_packages} gói) nên trụ mật độ có thể nhạy hơn khi xuất hiện 1 CVE.">Image nhỏ (${d.dedup_packages} gói)</span>`
+    );
+  }
+  document.getElementById("detail-badge").innerHTML = flags.join(" ");
+
+  const wE = hv.penalty_exploit.toFixed(2);
+  const wP = hv.penalty_patch.toFixed(2);
+  const wD = hv.penalty_density.toFixed(2);
+  const groupLabel = GROUP_LABELS[d.group] || d.group;
+
+  const cveRows = hv.top5_cves.length
+    ? hv.top5_cves.map(c => `<tr>
+        <td><code>${c.cve_id}</code></td>
+        <td class="num">${c.cvss.toFixed(1)}</td>
+        <td class="num">${c.epss.toFixed(5)}</td>
+        <td class="num">${c.patch_age_days.toFixed(0)}</td>
+        <td><code>${c.affected_packages.slice(0, 2).join(", ")}</code></td>
+        <td class="num">-${c.estimated_penalty_points.toFixed(2)}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="6" style="color:var(--muted); text-align:center;">Không phát hiện CVE khớp dải phiên bản CPE trong cơ sở dữ liệu NVD tại mốc T_assessment.</td></tr>`;
+
+  document.getElementById("detail-body").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;">
+      <div><b>${d.image_ref}</b> (${groupLabel}) &bull; ${d.dedup_packages} gói sau lọc trùng &bull; ${d.total_unique_cves} CVE duy nhất (${d.unscored_cve_count} thiếu CVSS)</div>
+      <div style="white-space:nowrap;"><b>Điểm H-VRS: <span style="color:var(--accent); font-size:15px;">${hv.score.toFixed(2)}</span></b> (Hạng #${d.ranks.H_VRS_Full})</div>
+    </div>
+    <div class="bar-stack" title="Thanh phân rã điểm trừ cộng tính">
+      <div class="seg-exp" style="width:${wE}%"></div>
+      <div class="seg-pat" style="width:${wP}%"></div>
+      <div class="seg-den" style="width:${wD}%"></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--red)"></i>Rủi ro khai thác (Exploit): -${hv.penalty_exploit.toFixed(2)}</span>
+      <span><i class="dot" style="background:var(--amber)"></i>Tuổi bản vá (Patch-Age): -${hv.penalty_patch.toFixed(2)}</span>
+      <span><i class="dot" style="background:var(--blue)"></i>Mật độ gói (Density): -${hv.penalty_density.toFixed(2)}</span>
+      <span>| Tổng trừ: -${hv.total_penalty.toFixed(2)} (sai số cộng tính = ${hv.explainability_abs_err.toExponential(1)})</span>
+    </div>
+    <div style="font-size:12px; font-weight:600; color:#93c5fd; margin-bottom:6px;">5 lỗ hổng (CVE) tác động lớn nhất đến điểm trừ</div>
+    <table>
+      <thead><tr><th>Mã CVE</th><th class="num">CVSS</th><th class="num">EPSS</th><th class="num">Tuổi (ngày)</th><th>Gói bị ảnh hưởng</th><th class="num">Điểm trừ ước tính</th></tr></thead>
+      <tbody>${cveRows}</tbody>
+    </table>`;
+}
+
+async function loadEvaluation() {
+  const ev = await fetchJson("/api/evaluation");
+  const sc = ev.M2_false_penalization_and_true_risk.scenarios;
+  const bars = [
+    ["E3a (CVSS ≥ 8, EPSS < 0.01) — B0", sc.E3a_FP_HighCVSS_LowEPSS.pooled.B0_CVSS_Sum.score_drop_mean, "#64748b"],
+    ["E3a (CVSS ≥ 8, EPSS < 0.01) — H-VRS", sc.E3a_FP_HighCVSS_LowEPSS.pooled.H_VRS_Full.score_drop_mean, "#38bdf8"],
+    ["E3b (CVE mới ≤ 7 ngày) — B0", sc.E3b_FP_FreshCVE_LowAge.pooled.B0_CVSS_Sum.score_drop_mean, "#64748b"],
+    ["E3b (CVE mới ≤ 7 ngày) — H-VRS", sc.E3b_FP_FreshCVE_LowAge.pooled.H_VRS_Full.score_drop_mean, "#38bdf8"],
+    ["E3c (Rủi ro thật: EPSS ≥ 0.5, ≥ 1 năm) — B0", sc.E3c_TP_HighRisk_Control.pooled.B0_CVSS_Sum.score_drop_mean, "#64748b"],
+    ["E3c (Rủi ro thật: EPSS ≥ 0.5, ≥ 1 năm) — H-VRS", sc.E3c_TP_HighRisk_Control.pooled.H_VRS_Full.score_drop_mean, "#10b981"],
+  ];
+  document.getElementById("stress-chart").innerHTML =
+    `<div style="font-size:12px;font-weight:600;color:#93c5fd;margin-bottom:8px;">Mức tụt điểm trung bình khi tiêm CVE thật, n = 300 lượt/kịch bản</div>` +
+    bars.map(([lbl, val, col]) =>
+      `<div class="mini-bar-row"><span>${lbl}</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${Math.min(100, (val / 35) * 100).toFixed(1)}%;background:${col}"></div></div><span class="num">${val.toFixed(2)}</span></div>`
+    ).join("") +
+    `<div class="eval-note">Nhận xét: B0 trừ điểm gần như nhau ở cả 3 kịch bản (9.6–11.1 điểm), trong khi H-VRS hạn chế phạt oan ở E3a/E3b (2.2–3.9 điểm) và phạt mạnh khi gặp rủi ro thật E3c (31.8 điểm).</div>`;
+
+  const ab = ev.M4_ablation_study.comparison_vs_hvrs_full;
+  document.getElementById("ablation-table-wrap").innerHTML =
+    `<div style="font-size:12px;font-weight:600;color:#93c5fd;margin-bottom:8px;">So sánh độ lệch xếp hạng khi lược bỏ từng thành phần so với H-VRS</div>
+    <table>
+      <thead><tr><th>Biến thể mô hình</th><th class="num">Spearman &rho;</th><th class="num">Kendall &tau;</th><th class="num">Lệch hạng tối đa</th></tr></thead>
+      <tbody>${Object.entries(ab).map(([m, v]) =>
+        `<tr><td><code>${ABLATION_LABELS[m] || m}</code></td><td class="num">${v.spearman_rho.toFixed(3)}</td><td class="num">${v.kendall_tau.toFixed(3)}</td><td class="num">${v.max_abs_rank_diff}</td></tr>`
+      ).join("")}</tbody>
+    </table>`;
+}
+
+async function runWhatIf() {
+  const w1 = parseFloat(document.getElementById("w1-slider").value);
+  const w2 = parseFloat(document.getElementById("w2-slider").value);
+  const w3 = parseFloat(document.getElementById("w3-slider").value);
+  document.getElementById("w1-val").textContent = w1.toFixed(3);
+  document.getElementById("w2-val").textContent = w2.toFixed(3);
+  document.getElementById("w3-val").textContent = w3.toFixed(3);
+
+  const res = await fetchJson("/api/what-if", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ w1_exploit: w1, w2_patch_age: w2, w3_density: w3 }),
+  });
+  state.whatIfMap = Object.fromEntries(res.vendors.map(v => [v.vendor_id, v]));
+  const nw = res.normalized_weights;
+  document.getElementById("whatif-status").textContent =
+    `Trọng số sau chuẩn hóa: (${nw.w1_exploit.toFixed(3)}, ${nw.w2_patch_age.toFixed(3)}, ${nw.w3_density.toFixed(3)}) — Chỉ mô phỏng tạm trên bộ nhớ, không thay đổi file cấu hình đã khóa.`;
+  await loadVendors();
+}
+
+document.getElementById("group-filter").addEventListener("change", loadVendors);
+document.getElementById("sort-select").addEventListener("change", loadVendors);
+["w1-slider", "w2-slider", "w3-slider"].forEach(id => {
+  document.getElementById(id).addEventListener("input", runWhatIf);
+});
+document.getElementById("reset-btn").addEventListener("click", () => {
+  document.getElementById("w1-slider").value = state.defaultWeights.w1_exploit;
+  document.getElementById("w2-slider").value = state.defaultWeights.w2_patch_age;
+  document.getElementById("w3-slider").value = state.defaultWeights.w3_density;
+  runWhatIf();
+});
+
+(async () => {
+  await loadOverview();
+  await loadVendors();
+  await loadVendorDetail(state.selectedVendor);
+  await loadEvaluation();
+  await loadCrossDataset();
+})();
+
+function openChartModal(src, title) {
+  document.getElementById("modal-img").src = src;
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("chart-modal").classList.add("open");
+}
+
+function closeChartModal() {
+  document.getElementById("chart-modal").classList.remove("open");
+}
+
+document.getElementById("modal-close").addEventListener("click", closeChartModal);
+document.getElementById("chart-modal").addEventListener("click", (e) => {
+  if (e.target.id === "chart-modal") closeChartModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeChartModal();
+});
+
+async function loadCrossDataset() {
+  const cd = await fetchJson("/api/cross-dataset");
+  if (!cd.available) {
+    document.getElementById("cross-dataset-meta").textContent = "Chưa có dữ liệu Pha 7.";
+    return;
+  }
+  const comb = cd.combined_57_sample_benchmark || {};
+  const sb = cd.global_size_bias_containers_52 || {};
+  document.getElementById("cross-dataset-meta").textContent =
+    `${cd.datasets.length} tập (${comb.sample_count || 57} mẫu, ${(comb.total_dedup_packages || 13830).toLocaleString()} gói) | Chạy gộp: ${comb.wall_seconds}s | Thiên lệch kích thước |r|: H-VRS ${(sb.H_VRS_Full?.abs_pearson_r ?? 0).toFixed(3)} vs B0 ${(sb.B0_CVSS_Sum?.abs_pearson_r ?? 0).toFixed(3)}`;
+
+  document.getElementById("cross-dataset-table-wrap").innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Tập dữ liệu</th>
+          <th class="num">Mẫu</th>
+          <th class="num">Tổng gói</th>
+          <th class="num">Phủ CPE</th>
+          <th class="num">Số CVE</th>
+          <th class="num">B0 TB</th>
+          <th class="num">H-VRS TB</th>
+          <th class="num">DR_a (B0→H-VRS)</th>
+          <th class="num">DR_b (B0→H-VRS)</th>
+          <th class="num">Spearman E2a / E2b</th>
+          <th class="num">Thời gian</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${cd.datasets.map(d => {
+          const dr = d.stress_e3.discrimination_ratios;
+          const e2a = d.stability_e2.E2a_weight_perturbation__H_VRS_Full.spearman_rho_mean;
+          const e2b = d.stability_e2.E2b_cve_bootstrap_subsample__H_VRS_Full.spearman_rho_mean;
+          return `<tr>
+            <td><b>${d.label}</b></td>
+            <td class="num">${d.sample_count}</td>
+            <td class="num">${d.dedup_packages_total.toLocaleString()}</td>
+            <td class="num">${d.mean_cpe_coverage_pct.toFixed(1)}%</td>
+            <td class="num">${d.total_scored_cves.toLocaleString()}</td>
+            <td class="num">${d.b0_mean.toFixed(2)}</td>
+            <td class="num" style="color:var(--accent)"><b>${d.hvrs_mean.toFixed(2)}</b></td>
+            <td class="num">${dr.B0_CVSS_Sum.DR_a.toFixed(2)}× → <b>${dr.H_VRS_Full.DR_a.toFixed(2)}×</b></td>
+            <td class="num">${dr.B0_CVSS_Sum.DR_b.toFixed(2)}× → <b>${dr.H_VRS_Full.DR_b.toFixed(2)}×</b></td>
+            <td class="num">${e2a.toFixed(3)} / ${e2b.toFixed(3)}</td>
+            <td class="num">${d.performance.wall_seconds.toFixed(2)}s</td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>`;
+
+  const kevAll = cd.ds08_cisa_kev?.all_samples_57?.models?.H_VRS_Full || {};
+  const kevVuln = cd.ds08_cisa_kev?.vulnerable_samples_only?.models?.H_VRS_Full || {};
+  const kevB0Vuln = cd.ds08_cisa_kev?.vulnerable_samples_only?.models?.B0_CVSS_Sum || {};
+  const osv = cd.ds09_osv_purl || {};
+  const tmp = cd.ds10_temporal_snapshots || {};
+  const snaps = tmp.snapshots || {};
+
+  document.getElementById("cross-dataset-ext-wrap").innerHTML = `
+    <div class="ext-box">
+      <h3>DS08 — Đối chứng CISA KEV Ground Truth</h3>
+      <div>Danh mục KEV ${cd.ds08_cisa_kev?.catalog_version || ""}: <b>${cd.ds08_cisa_kev?.kev_catalog_size || 0}</b> lỗ hổng bị khai thác thực địa.</div>
+      <div style="margin-top:4px;">Trên 44 mẫu có CVE: chỉ <b>H-VRS</b> tách biệt có ý nghĩa (p = ${(kevVuln.mann_whitney_u_less_p ?? 1).toFixed(4)}, lệch trung vị <b>${(kevVuln.median_separation_no_kev_minus_kev ?? 0).toFixed(2)}</b> điểm; so với B0 p = ${(kevB0Vuln.mann_whitney_u_less_p ?? 1).toFixed(4)}).</div>
+      <div style="margin-top:4px; color:var(--muted);">Trên 57 mẫu toàn phần: p = ${(kevAll.mann_whitney_u_less_p ?? 1).toFixed(4)}, Cliff's δ = ${(kevAll.cliffs_delta ?? 0).toFixed(3)}.</div>
+    </div>
+    <div class="ext-box">
+      <h3>DS09 — Đối sánh OSV.dev PURL vs. NVD CPE</h3>
+      <div>Truy vấn <b>${osv.unique_purls_queried || 0}</b> PURL duy nhất trên 20 vendor gốc; phát hiện <b>${osv.purls_with_osv_vulns || 0}</b> PURL có lỗ hổng.</div>
+      <div style="margin-top:4px;">Tổng lỗ hổng khớp: OSV PURL <b>${osv.osv_total_matched_vulns || 0}</b> vs. NVD CPE <b>${osv.nvd_total_matched_cves || 0}</b> (điểm TB: ${osv.osv_mean_hvrs} vs. ${osv.nvd_mean_hvrs}).</div>
+      <div style="margin-top:4px; color:var(--muted);">Khắc phục điểm mù CPE ở Go/OS distro (v18_golang_alpine: 47 → 67 CVE; v14_grafana: 22 → 92).</div>
+    </div>
+    <div class="ext-box">
+      <h3>DS10 — Dịch chuyển theo Thời gian (2024–2026)</h3>
+      <div>Mốc T1 (2024-12-06): <b>${snaps.T1_2024_12_06?.total_matched_cves || 0}</b> CVE, H-VRS TB <b>${snaps.T1_2024_12_06?.mean_hvrs}</b>.</div>
+      <div style="margin-top:4px;">Mốc T2 (2025-12-06): <b>${snaps.T2_2025_12_06?.total_matched_cves || 0}</b> CVE, H-VRS TB <b>${snaps.T2_2025_12_06?.mean_hvrs}</b>.</div>
+      <div style="margin-top:4px;">Mốc T3 (2026-12-06): <b>${snaps.T3_2026_12_06?.total_matched_cves || 0}</b> CVE, H-VRS TB <b>${snaps.T3_2026_12_06?.mean_hvrs}</b> (ρ T1→T3 = ${tmp.spearman_T1_vs_T3}).</div>
+    </div>
+  `;
+
+  document.getElementById("cross-charts-grid").innerHTML = (cd.charts || []).map(c => {
+    const src = `/api/charts/${encodeURIComponent(c.filename)}`;
+    return `<div class="chart-card">
+      <div class="chart-card-head">
+        <span>${c.title}</span>
+        <button class="primary chart-zoom-btn" data-src="${src}" data-title="${c.title}">Phóng to</button>
+      </div>
+      <img src="${src}" alt="${c.title}" class="chart-thumb" data-src="${src}" data-title="${c.title}">
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll(".chart-zoom-btn, .chart-thumb").forEach(el => {
+    el.addEventListener("click", () => openChartModal(el.dataset.src, el.dataset.title));
+  });
+}
+</script>
+</body>
+</html>

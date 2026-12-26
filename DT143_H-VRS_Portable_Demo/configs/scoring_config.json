@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS",
+  "locked_at_phase": "Phase 2",
+  "locked_at_utc": "2026-12-07T05:56:00Z",
+  "t_assessment_utc": "2026-12-06T20:01:32.427176+00:00",
+  "random_seeds": [42, 101, 202, 303, 404],
+  "defensive_policies": {
+    "deduplicate_cves_per_vendor": true,
+    "missing_cvss_policy": "exclude_from_score_and_report_unscored_metrics",
+    "missing_epss_policy": "flag_and_use_cvss_band_median_prior",
+    "epss_priors_by_cvss_band": {
+      "Critical": 0.01079,
+      "High": 0.00564,
+      "Medium": 0.00385,
+      "Low": 0.00272,
+      "Overall": 0.00484
+    },
+    "patch_age_source_field": "cves.published",
+    "patch_age_missing_policy": "flag_missing_date_and_set_age_zero",
+    "min_package_denominator": 1
+  },
+  "hvrs_parameters": {
+    "patch_age_tau_days": 365.0,
+    "patch_age_base_floor": 0.25,
+    "patch_age_epss_slope": 0.75,
+    "exploit_saturation_k": 0.50,
+    "patch_saturation_k": 1.50,
+    "density_saturation_k": 0.25,
+    "baseline_sum_saturation_k": 10.0,
+    "score_scale_max": 100.0
+  },
+  "weights": {
+    "w1_exploit": 0.45,
+    "w2_patch_age": 0.35,
+    "w3_density": 0.20
+  },
+  "ablation_variants": {
+    "A1_No_EPSS": {
+      "description": "Removes EPSS weighting (sets EPSS_eff = 1.0) while preserving Patch-Age and Density Normalization",
+      "w1_exploit": 0.45,
+      "w2_patch_age": 0.35,
+      "w3_density": 0.20,
+      "use_epss": false,
+      "use_patch_age": true,
+      "use_density_norm": true
+    },
+    "A2_No_PatchAge": {
+      "description": "Removes Time-Decayed Patch-Age pillar (w2 = 0.0) and renormalizes w1, w3 to sum = 1.0",
+      "w1_exploit": 0.6923076923,
+      "w2_patch_age": 0.0,
+      "w3_density": 0.3076923077,
+      "use_epss": true,
+      "use_patch_age": false,
+      "use_density_norm": true
+    },
+    "A3_No_Density": {
+      "description": "Removes logarithmic package-size normalization (S=1.0) and Density pillar (w3 = 0.0), renormalizing w1, w2 to sum = 1.0",
+      "w1_exploit": 0.5625,
+      "w2_patch_age": 0.4375,
+      "w3_density": 0.0,
+      "use_epss": true,
+      "use_patch_age": true,
+      "use_density_norm": false
+    }
+  },
+  "sensitivity_perturbation": {
+    "weight_delta": 0.05,
+    "bootstrap_resamples": 1000,
+    "epss_noise_sigma": 0.01
+  },
+  "pre_registered_success_criteria": {
+    "spearman_rho_min": 0.85,
+    "kendall_tau_min": 0.75,
+    "explainability_max_abs_err": 1e-6,
+    "max_runtime_seconds": 60.0,
+    "max_peak_ram_mb": 1024.0,
+    "false_penalization_p_value_max": 0.05
+  }
+}

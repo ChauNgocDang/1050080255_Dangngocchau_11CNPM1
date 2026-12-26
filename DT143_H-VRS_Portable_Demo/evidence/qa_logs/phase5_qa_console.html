@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span style="color: #008080; text-decoration-color: #008080">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> <span style="color: #008080; text-decoration-color: #008080; font-weight: bold">DT143 (H-VRS) — Phase 5 Automated QA Audit</span>                                 <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> Timestamp (UTC): <span style="color: #c0c0c0; text-decoration-color: #c0c0c0">2026-12-07T08:24:49.896228+00:00</span>   |   Status: <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS (7/7)</span> <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">└────────────────────────────────────────────────────────────────────────────┘</span>
+┌────────────┬────────────────────────────────────┬──────────┬─────────────────────────────────────────────────────────────────────┐
+│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> ID         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Check Name                         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold">  Status  </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Verification Details                                                </span>│
+├────────────┼────────────────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────┤
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P5-CHK-01  </span>│ Locked Config SHA-256 Unchanged    │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ sha256=57b818a9d88418796057... unchanged from Phase 2               │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P5-CHK-02  </span>│ Evaluation Summary JSON (M1-M5)    │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 0 NaN/Inf, 5/5 metric blocks, 4/4 pre-registered criteria PASS, 12  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ Wilcoxon tests w/ Holm-Bonferroni                                   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P5-CHK-03  </span>│ 4 Phase 5 Charts (300 DPI PNG)     │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P5_C01_ranking_comparison_and_explainability.png(4350x2040@300dpi), │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P5_C02_false_penalization_vs_true_risk.png(4260x1740@300dpi),       │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P5_C03_stability_and_ablation.png(4260x1740@300dpi),                │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P5_C04_scalability_cost_curve.png(4050x1560@300dpi)                 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P5-CHK-04  </span>│ Error Analysis &amp; 5 Case Studies    │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 5/5 case studies present, 19 cited CVEs 100% grounded in E1, 7      │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ limitations (&gt;=5)                                                   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P5-CHK-05  </span>│ Paper Mapping &amp; Non-Overclaim      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ Non-overclaim statement=True, 8-dim table + 6-limitation mapping    │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ verified (14 rows)                                                  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P5-CHK-06  </span>│ Path &amp; Secret Hygiene (No Abs      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 3/3 Phase 5 files free of local absolute paths                      │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Paths)                             │          │                                                                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P5-CHK-07  </span>│ Screenshot Readability &amp;           │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P5_01_statistical_summary_and_criteria.png:2880x1502,               │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Resolution                         │          │ P5_02_ablation_and_error_cases.png:2880x1286,                       │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P5_03_paper_mapping_table.png:2880x1180,                            │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P5_04_qa_phase5_pass.png:2880x1282                                  │
+└────────────┴────────────────────────────────────┴──────────┴─────────────────────────────────────────────────────────────────────┘
+<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">QA JSON log saved: evidence/qa_logs/phase5_qa.json</span>
+</code></pre>
+</body>
+</html>

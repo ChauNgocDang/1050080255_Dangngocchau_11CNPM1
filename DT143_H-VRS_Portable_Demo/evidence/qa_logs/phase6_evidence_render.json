@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "live_demo_capture": {
+    "server_url": "http://127.0.0.1:58911",
+    "console_errors_count": 0,
+    "failed_requests_count": 0,
+    "http_errors_count": 0,
+    "overflow_1440": false,
+    "overflow_1280": false,
+    "whatif_status_observed": "Trọng số sau chuẩn hóa: (0.542, 0.292, 0.167) — Chỉ mô phỏng tạm trên bộ nhớ, không thay đổi file cấu hình đã khóa.",
+    "mysql_selected_verified": true,
+    "screenshots": [
+      "evidence/screenshots/P6_01_demo_dashboard_overview.png",
+      "evidence/screenshots/P6_02_demo_vendor_explainability.png"
+    ]
+  },
+  "p6_03_path": "evidence/screenshots/P6_03_clean_room_and_hygiene_audit.png",
+  "status": "PASS"
+}

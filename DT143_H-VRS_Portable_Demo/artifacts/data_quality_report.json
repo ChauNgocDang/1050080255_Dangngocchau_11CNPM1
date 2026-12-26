@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS",
+  "t_assessment_utc": "2026-12-06T20:01:32.427176+00:00",
+  "generated_at_utc": "2026-12-06T20:17:48.640726+00:00",
+  "nvd_stats": {
+    "feeds_processed": 12,
+    "raw_cve_records": 365655,
+    "unique_cves_before_filter": 365655,
+    "duplicate_cves_resolved": 0,
+    "rejected_cve_count": 16467,
+    "active_unique_cves": 349188,
+    "cvss_v31_count": 285229,
+    "cvss_v30_count": 42622,
+    "cvss_v2_count": 5565,
+    "missing_cvss_count": 15772,
+    "missing_cvss_pct": 4.517,
+    "cpe_match_rows": 1773784,
+    "published_min": "2015-01-07T19:59:05.107",
+    "published_max": "2026-12-06T06:17:15.460"
+  },
+  "epss_stats": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-06T12:03:03Z",
+    "raw_rows": 419895,
+    "unique_cves": 419895,
+    "cves_with_epss_count": 349188,
+    "cves_missing_epss_count": 0,
+    "cves_missing_epss_pct": 0.0
+  },
+  "sbom_stats": {
+    "total_vendors": 20,
+    "raw_packages_total": 5153,
+    "dedup_packages_total": 3614,
+    "duplicates_removed": 1539,
+    "packages_with_cpe_total": 3484,
+    "cpe_coverage_pct": 96.4,
+    "ecosystem_counts": {
+      "apk": 95,
+      "binary": 17,
+      "deb": 1516,
+      "go-module": 1635,
+      "java-archive": 2,
+      "npm": 205,
+      "php-pear": 5,
+      "python": 22,
+      "rpm": 117
+    },
+    "per_vendor": [
+      {
+        "vendor_id": "v01_nginx",
+        "group": "web_proxy",
+        "image_ref": "nginx:latest",
+        "raw_packages": 153,
+        "dedup_packages": 153,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 153,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "deb": 152,
+          "java-archive": 1
+        }
+      },
+      {
+        "vendor_id": "v02_httpd",
+        "group": "web_proxy",
+        "image_ref": "httpd:latest",
+        "raw_packages": 113,
+        "dedup_packages": 113,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 113,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "binary": 1,
+          "deb": 112
+        }
+      },
+      {
+        "vendor_id": "v03_caddy",
+        "group": "web_proxy",
+        "image_ref": "caddy:latest",
+        "raw_packages": 181,
+        "dedup_packages": 181,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 171,
+        "cpe_coverage_pct": 94.48,
+        "package_types": {
+          "apk": 32,
+          "go-module": 149
+        }
+      },
+      {
+        "vendor_id": "v04_traefik",
+        "group": "web_proxy",
+        "image_ref": "traefik:latest",
+        "raw_packages": 387,
+        "dedup_packages": 387,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 363,
+        "cpe_coverage_pct": 93.8,
+        "package_types": {
+          "apk": 18,
+          "go-module": 369
+        }
+      },
+      {
+        "vendor_id": "v05_haproxy",
+        "group": "web_proxy",
+        "image_ref": "haproxy:latest",
+        "raw_packages": 84,
+        "dedup_packages": 84,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 84,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "binary": 1,
+          "deb": 83
+        }
+      },
+      {
+        "vendor_id": "v06_postgres",
+        "group": "databases",
+        "image_ref": "postgres:latest",
+        "raw_packages": 152,
+        "dedup_packages": 152,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 152,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "deb": 148,
+          "go-module": 4
+        }
+      },
+      {
+        "vendor_id": "v07_mysql",
+        "group": "databases",
+        "image_ref": "mysql:latest",
+        "raw_packages": 149,
+        "dedup_packages": 149,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 149,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "go-module": 4,
+          "npm": 7,
+          "python": 21,
+          "rpm": 117
+        }
+      },
+      {
+        "vendor_id": "v08_mariadb",
+        "group": "databases",
+        "image_ref": "mariadb:latest",
+        "raw_packages": 166,
+        "dedup_packages": 166,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 164,
+        "cpe_coverage_pct": 98.8,
+        "package_types": {
+          "deb": 151,
+          "go-module": 15
+        }
+      },
+      {
+        "vendor_id": "v09_mongo",
+        "group": "databases",
+        "image_ref": "mongo:latest",
+        "raw_packages": 366,
+        "dedup_packages": 176,
+        "duplicates_removed": 190,
+        "packages_with_cpe": 174,
+        "cpe_coverage_pct": 98.86,
+        "package_types": {
+          "deb": 131,
+          "go-module": 44,
+          "npm": 1
+        }
+      },
+      {
+        "vendor_id": "v10_redis",
+        "group": "databases",
+        "image_ref": "redis:latest",
+        "raw_packages": 79,
+        "dedup_packages": 79,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 79,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "binary": 1,
+          "deb": 78
+        }
+      },
+      {
+        "vendor_id": "v11_rabbitmq",
+        "group": "infra_observability",
+        "image_ref": "rabbitmq:latest",
+        "raw_packages": 107,
+        "dedup_packages": 107,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 105,
+        "cpe_coverage_pct": 98.13,
+        "package_types": {
+          "binary": 2,
+          "deb": 92,
+          "go-module": 13
+        }
+      },
+      {
+        "vendor_id": "v12_nats",
+        "group": "infra_observability",
+        "image_ref": "nats:latest",
+        "raw_packages": 11,
+        "dedup_packages": 11,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 11,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "go-module": 11
+        }
+      },
+      {
+        "vendor_id": "v13_memcached",
+        "group": "infra_observability",
+        "image_ref": "memcached:latest",
+        "raw_packages": 83,
+        "dedup_packages": 83,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 83,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "binary": 1,
+          "deb": 82
+        }
+      },
+      {
+        "vendor_id": "v14_grafana",
+        "group": "infra_observability",
+        "image_ref": "grafana/grafana:latest",
+        "raw_packages": 1902,
+        "dedup_packages": 785,
+        "duplicates_removed": 1117,
+        "packages_with_cpe": 734,
+        "cpe_coverage_pct": 93.5,
+        "package_types": {
+          "apk": 29,
+          "binary": 1,
+          "go-module": 752,
+          "npm": 3
+        }
+      },
+      {
+        "vendor_id": "v15_prometheus",
+        "group": "infra_observability",
+        "image_ref": "prom/prometheus:latest",
+        "raw_packages": 442,
+        "dedup_packages": 244,
+        "duplicates_removed": 198,
+        "packages_with_cpe": 226,
+        "cpe_coverage_pct": 92.62,
+        "package_types": {
+          "binary": 1,
+          "go-module": 243
+        }
+      },
+      {
+        "vendor_id": "v16_python_slim",
+        "group": "language_runtimes",
+        "image_ref": "python:3.12-slim",
+        "raw_packages": 95,
+        "dedup_packages": 90,
+        "duplicates_removed": 5,
+        "packages_with_cpe": 90,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "binary": 2,
+          "deb": 87,
+          "python": 1
+        }
+      },
+      {
+        "vendor_id": "v17_node_slim",
+        "group": "language_runtimes",
+        "image_ref": "node:20-slim",
+        "raw_packages": 293,
+        "dedup_packages": 282,
+        "duplicates_removed": 11,
+        "packages_with_cpe": 282,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "binary": 1,
+          "deb": 88,
+          "npm": 193
+        }
+      },
+      {
+        "vendor_id": "v18_golang_alpine",
+        "group": "language_runtimes",
+        "image_ref": "golang:1.22-alpine",
+        "raw_packages": 56,
+        "dedup_packages": 38,
+        "duplicates_removed": 18,
+        "packages_with_cpe": 19,
+        "cpe_coverage_pct": 50.0,
+        "package_types": {
+          "apk": 16,
+          "binary": 1,
+          "go-module": 20,
+          "npm": 1
+        }
+      },
+      {
+        "vendor_id": "v19_temurin_jre",
+        "group": "language_runtimes",
+        "image_ref": "eclipse-temurin:21-jre",
+        "raw_packages": 153,
+        "dedup_packages": 153,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 151,
+        "cpe_coverage_pct": 98.69,
+        "package_types": {
+          "binary": 1,
+          "deb": 140,
+          "go-module": 11,
+          "java-archive": 1
+        }
+      },
+      {
+        "vendor_id": "v20_php_fpm",
+        "group": "language_runtimes",
+        "image_ref": "php:8.3-fpm",
+        "raw_packages": 181,
+        "dedup_packages": 181,
+        "duplicates_removed": 0,
+        "packages_with_cpe": 181,
+        "cpe_coverage_pct": 100.0,
+        "package_types": {
+          "binary": 4,
+          "deb": 172,
+          "php-pear": 5
+        }
+      }
+    ]
+  }
+}

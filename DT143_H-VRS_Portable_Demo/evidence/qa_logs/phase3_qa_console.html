@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span style="color: #008080; text-decoration-color: #008080">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> <span style="color: #008080; text-decoration-color: #008080; font-weight: bold">DT143 (H-VRS) — Phase 3 Automated QA Audit</span>                                 <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> Timestamp (UTC): <span style="color: #c0c0c0; text-decoration-color: #c0c0c0">2026-12-07T07:18:10.008133+00:00</span>   |   Status: <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS (6/6)</span> <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">└────────────────────────────────────────────────────────────────────────────┘</span>
+┌────────────┬────────────────────────────────────┬──────────┬─────────────────────────────────────────────────────────────────────┐
+│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> ID         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Check Name                         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold">  Status  </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Verification Details                                                </span>│
+├────────────┼────────────────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────┤
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P3-CHK-01  </span>│ Core Src Modules &amp; Test Suite      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 9 src files + 3 test files present                                  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Files                              │          │                                                                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P3-CHK-02  </span>│ Pytest Suite &amp; 10/10 Negative      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 24/24 pytest cases PASSED (0 failed, 0 skipped); 10/10 threats      │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Tests                              │          │ T-01..T-10 covered                                                  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P3-CHK-03  </span>│ 20-Vendor Smoke Pipeline Output    │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 20/20 vendors, 6/6 models, max_explain_err=7.11e-15 (&lt;1e-6),        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ runtime=4.724s (&lt;60s), RSS=121.81 MB (&lt;1024 MB)                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P3-CHK-04  </span>│ Locked Config SHA-256 Unchanged    │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ sha256=57b818a9d88418796057... matches Phase 2 lock                 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P3-CHK-05  </span>│ Path &amp; Secret Hygiene (No Abs      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 2/2 Phase 3 JSON artifacts free of local absolute paths             │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Paths)                             │          │                                                                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P3-CHK-06  </span>│ Screenshot Readability &amp;           │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P3_01_pipeline_architecture_modules.png:2880x872,                   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Resolution                         │          │ P3_02_pytest_suite_pass.png:2880x1284,                              │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P3_03_smoke_run_20_vendors.png:2880x1816,                           │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P3_04_qa_phase3_pass.png:2880x1132                                  │
+└────────────┴────────────────────────────────────┴──────────┴─────────────────────────────────────────────────────────────────────┘
+<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">QA JSON log saved: evidence/qa_logs/phase3_qa.json</span>
+</code></pre>
+</body>
+</html>

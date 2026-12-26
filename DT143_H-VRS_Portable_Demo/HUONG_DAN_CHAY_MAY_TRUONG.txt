@@ -1,0 +1,39 @@
+================================================================================
+HƯỚNG DẪN CHẠY DEMO ĐỒ ÁN DT143 (H-VRS) TRÊN MÁY TRƯỜNG (WINDOWS)
+================================================================================
+
+1. GIẢI NÉN ĐÚNG ĐƯỜNG DẪN
+   - Giải nén tệp DT143_H-VRS_Portable_Demo.zip vào thư mục ngắn, KHÔNG có dấu
+     tiếng Việt và KHÔNG có khoảng trắng, ví dụ:
+         C:\dt143-demo
+
+2. BẤM ĐÚP ĐỂ KHỞI CHẠY (KHÔNG BỊ CHẶN POWERSHELL EXECUTIONPOLICY)
+   - Mở thư mục C:\dt143-demo và bấm đúp tệp:
+         CHAY_DEMO_MAY_TRUONG.bat
+   - Lần chạy đầu tiên: Script sẽ tự tìm Python, tạo thư mục .venv và cài các
+     gói trong requirements.txt (cần kết nối Internet ở bước cài thư viện này).
+   - Từ lần chạy thứ 2 trở đi: Chạy hoàn toàn OFFLINE 100%, không cần Internet,
+     không cần Docker, không cần tải lại NIST NVD hay FIRST EPSS.
+
+3. CHỌN CHỨC NĂNG TRONG MENU
+   - [1] Mở Web Demo tiếng Việt: Tự động kiểm tra cổng 8000 (nếu bận tự chuyển
+         sang 8001) và tự mở trình duyệt tới giao diện Dashboard H-VRS.
+   - [2] Chạy toàn bộ 33 ca kiểm thử tự động (pytest -v).
+   - [3] Chạy chấm điểm lại toàn bộ 20 Docker images từ kho SQLite + SBOM có sẵn.
+   - [4] Mở cửa sổ CMD đã kích hoạt sẵn .venv để gõ lệnh trực tiếp khi bảo vệ.
+
+4. CÁC LỆNH DỰ PHÒNG (KHI GÕ TAY TRONG MỤC [4])
+   - Mở Web Demo ở cổng tùy chọn:
+         python -m src.cli serve-demo --host 127.0.0.1 --port 8080
+   - Chạy kiểm thử nhanh:
+         pytest -q
+   - Kiểm tra khóa cấu hình Pha 2 (SHA-256 phải giữ nguyên 57b818a9...):
+         certutil -hashfile configs\scoring_config.json SHA256
+   - Kiểm toán sạch bảo mật / đường dẫn:
+         python scripts\audit_hygiene.py
+
+LƯU Ý:
+- Toàn bộ dữ liệu chuẩn hóa (vuln_store.sqlite, 20 SBOMs gốc, 10 tập dữ liệu
+  tổng quát hóa Pha 7 và 5 biểu đồ 300 DPI) đã được đóng gói sẵn bên trong.
+- Không sửa tệp configs\scoring_config.json để giữ nguyên mã kiểm toàn Pha 2.
+================================================================================

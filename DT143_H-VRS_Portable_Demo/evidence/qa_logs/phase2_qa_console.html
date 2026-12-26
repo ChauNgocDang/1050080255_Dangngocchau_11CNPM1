@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span style="color: #008080; text-decoration-color: #008080">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> <span style="color: #008080; text-decoration-color: #008080; font-weight: bold">DT143 (H-VRS) — Phase 2 Automated QA Audit</span>                                 <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">│</span> Timestamp (UTC): <span style="color: #c0c0c0; text-decoration-color: #c0c0c0">2026-12-07T05:59:08.930419+00:00</span>   |   Status: <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS (6/6)</span> <span style="color: #008080; text-decoration-color: #008080">│</span>
+<span style="color: #008080; text-decoration-color: #008080">└────────────────────────────────────────────────────────────────────────────┘</span>
+┌────────────┬────────────────────────────────────┬──────────┬─────────────────────────────────────────────────────────────────────┐
+│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> ID         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Check Name                         </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold">  Status  </span>│<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Verification Details                                                </span>│
+├────────────┼────────────────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────┤
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P2-CHK-01  </span>│ EDA Report &amp; Zero Temporal Leakage │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 349,188 CVEs, FP-zone=165,063 (91.873% High/Crit), future_leakage=0 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P2-CHK-02  </span>│ 3 EDA Charts (300 DPI PNG)         │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P2_C01_cvss_epss_imbalance.png(4050x1620@300dpi),                   │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P2_C02_vendor_pkg_cpe_landscape.png(4050x1860@300dpi),              │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P2_C03_temporal_leakage_audit.png(3660x1560@300dpi)                 │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P2-CHK-03  </span>│ Threat Model Completeness          │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ Mermaid 4-zone diagram=True, STRIDE threats=10 (&gt;=8),               │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ Leakage/Imbalance/Privacy OK                                        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P2-CHK-04  </span>│ Locked Config Schema &amp; Weight Sum  │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ Schema valid; H-VRS w=(0.45, 0.35, 0.2) sum=1.0; 3 ablations        │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ sum=1.0; design_spec.md OK                                          │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P2-CHK-05  </span>│ Path &amp; Secret Hygiene (No Abs      │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ 5/5 Phase 2 artifacts free of local absolute paths                  │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Paths)                             │          │                                                                     │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> P2-CHK-06  </span>│ Screenshot Readability &amp;           │   <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">PASS</span>   │ P2_01_eda_findings_summary.png:2880x1066,                           │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│ Resolution                         │          │ P2_02_threat_model_trust_boundary.png:2880x2136,                    │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P2_03_hvrs_design_and_criteria.png:2880x1294,                       │
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">            </span>│                                    │          │ P2_04_qa_phase2_pass.png:2880x1282                                  │
+└────────────┴────────────────────────────────────┴──────────┴─────────────────────────────────────────────────────────────────────┘
+<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">QA JSON log saved: evidence/qa_logs/phase2_qa.json</span>
+</code></pre>
+</body>
+</html>

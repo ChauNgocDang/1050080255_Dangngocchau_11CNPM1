@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS",
+  "executed_at_utc": "2026-12-07T07:44:33.129167+00:00",
+  "t_assessment_utc": "2026-12-06T20:01:32.427176+00:00",
+  "scoring_config_ref": "configs/scoring_config.json",
+  "scoring_config_sha256": "57b818a9d88418796057571abbd418bb5e69b8cdefca0768fbdf227dc8a383f7",
+  "experiment_matrix_ref": "configs/experiment_matrix.yaml",
+  "experiment_matrix_sha256": "a3570fa4864c715c3c1f7eada78905a859637a640ba145f8435a60d34214a407",
+  "env_snapshot_ref": "artifacts/env_snapshot.json",
+  "random_seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "run_counts": {
+    "e1_vendor_model_evaluations": 120,
+    "e2_perturbation_runs": 450,
+    "e2_vendor_rows": 15000,
+    "e3_stress_injections": 900,
+    "e4_scalability_runs": 20
+  },
+  "e3_real_cve_pool_sizes": {
+    "E3a_FP_HighCVSS_LowEPSS": 50844,
+    "E3b_FP_FreshCVE_LowAge": 1444,
+    "E3c_TP_HighRisk_Control": 1801
+  },
+  "determinism_status": "PASS",
+  "determinism_max_abs_diff": 0.0,
+  "total_runtime_seconds": 79.911,
+  "process_rss_end_mb": 170.2,
+  "raw_outputs": [
+    {
+      "file_path": "results/raw/e1_core_models.json",
+      "size_bytes": 217700,
+      "sha256": "3a98dc83406ce37a516c1261a19da041dca2e4fb8b3d206a865b450a86ea5bec"
+    },
+    {
+      "file_path": "results/raw/e2_stability_runs.parquet",
+      "size_bytes": 196289,
+      "sha256": "a46705a111ee4612463dbfbc10c32abdc787edf30493cf1713878ad4c2158e87"
+    },
+    {
+      "file_path": "results/raw/e3_stress_tests.parquet",
+      "size_bytes": 88785,
+      "sha256": "a64c0a4da6e3a6268088bb24bd631062a38299f379a8ac39c68cb8c4e89dcb0a"
+    },
+    {
+      "file_path": "results/raw/e4_resource_profile.json",
+      "size_bytes": 7332,
+      "sha256": "36f6cfe0aaa34549b67b1f2b7613ae1f39aca370cb110563f7f80312d2005a06"
+    },
+    {
+      "file_path": "results/raw/determinism_check.json",
+      "size_bytes": 390,
+      "sha256": "05cbbab877251cbb77c6bb55c6734ec0a2e4e69bd0c9beffaa476c36f73cf0cc"
+    }
+  ]
+}

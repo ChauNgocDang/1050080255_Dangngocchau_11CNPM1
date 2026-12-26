@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DT143 Data Manifest Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "t_assessment_utc",
+    "generated_at_utc",
+    "total_entries",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "project": { "type": "string", "const": "DT143-HVRS" },
+    "t_assessment_utc": { "type": "string", "minLength": 10 },
+    "generated_at_utc": { "type": "string", "minLength": 10 },
+    "total_entries": { "type": "integer", "minimum": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "category",
+          "source_url",
+          "downloaded_at_utc",
+          "version_or_model",
+          "license_and_terms",
+          "file_path",
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": ["nvd_feed", "epss_scores", "docker_sbom", "processed_store"]
+          },
+          "source_url": { "type": "string", "minLength": 1 },
+          "downloaded_at_utc": { "type": "string", "minLength": 10 },
+          "version_or_model": { "type": "string", "minLength": 1 },
+          "license_and_terms": { "type": "string", "minLength": 1 },
+          "file_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![A-Za-z]:)(?!/)[^\\\\]+$"
+          },
+          "size_bytes": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    }
+  }
+}

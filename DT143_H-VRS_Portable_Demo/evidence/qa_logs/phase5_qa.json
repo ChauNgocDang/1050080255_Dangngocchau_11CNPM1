@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "Phase 5",
+  "project": "DT143-HVRS",
+  "executed_at_utc": "2026-12-07T08:24:53.163901+00:00",
+  "overall_status": "PASS",
+  "passed_count": 7,
+  "total_checks": 7,
+  "checks": [
+    {
+      "check_id": "P5-CHK-01",
+      "name": "Locked Config SHA-256 Unchanged",
+      "passed": true,
+      "details": "sha256=57b818a9d88418796057... unchanged from Phase 2"
+    },
+    {
+      "check_id": "P5-CHK-02",
+      "name": "Evaluation Summary JSON (M1-M5)",
+      "passed": true,
+      "details": "0 NaN/Inf, 5/5 metric blocks, 4/4 pre-registered criteria PASS, 12 Wilcoxon tests w/ Holm-Bonferroni"
+    },
+    {
+      "check_id": "P5-CHK-03",
+      "name": "4 Phase 5 Charts (300 DPI PNG)",
+      "passed": true,
+      "details": "P5_C01_ranking_comparison_and_explainability.png(4350x2040@300dpi), P5_C02_false_penalization_vs_true_risk.png(4260x1740@300dpi), P5_C03_stability_and_ablation.png(4260x1740@300dpi), P5_C04_scalability_cost_curve.png(4050x1560@300dpi)"
+    },
+    {
+      "check_id": "P5-CHK-04",
+      "name": "Error Analysis & 5 Case Studies",
+      "passed": true,
+      "details": "5/5 case studies present, 19 cited CVEs 100% grounded in E1, 7 limitations (>=5)"
+    },
+    {
+      "check_id": "P5-CHK-05",
+      "name": "Paper Mapping & Non-Overclaim",
+      "passed": true,
+      "details": "Non-overclaim statement=True, 8-dim table + 6-limitation mapping verified (14 rows)"
+    },
+    {
+      "check_id": "P5-CHK-06",
+      "name": "Path & Secret Hygiene (No Abs Paths)",
+      "passed": true,
+      "details": "3/3 Phase 5 files free of local absolute paths"
+    },
+    {
+      "check_id": "P5-CHK-07",
+      "name": "Screenshot Readability & Resolution",
+      "passed": true,
+      "details": "P5_01_statistical_summary_and_criteria.png:2880x1502, P5_02_ablation_and_error_cases.png:2880x1286, P5_03_paper_mapping_table.png:2880x1180, P5_04_qa_phase5_pass.png:2880x1394"
+    }
+  ]
+}

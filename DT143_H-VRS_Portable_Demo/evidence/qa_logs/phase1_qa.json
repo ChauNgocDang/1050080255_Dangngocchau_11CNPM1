@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "Phase 1",
+  "project": "DT143-HVRS",
+  "executed_at_utc": "2026-12-06T20:20:31.725388+00:00",
+  "overall_status": "PASS",
+  "passed_count": 7,
+  "total_checks": 7,
+  "checks": [
+    {
+      "check_id": "P1-CHK-01",
+      "name": "Vendors Lock Schema & Digests",
+      "passed": true,
+      "details": "20/20 vendors locked with pinned_tag + sha256 repo_digest; schema valid"
+    },
+    {
+      "check_id": "P1-CHK-02",
+      "name": "20 Syft-JSON SBOM Files",
+      "passed": true,
+      "details": "20/20 valid syft-json files, total raw artifacts=5,153"
+    },
+    {
+      "check_id": "P1-CHK-03",
+      "name": "NVD .meta SHA-256 & EPSS Header",
+      "passed": true,
+      "details": "12/12 NVD feeds (2015-2026) match .meta SHA-256; EPSS v2026.06.15 (2026-12-06T12:03:03Z)"
+    },
+    {
+      "check_id": "P1-CHK-04",
+      "name": "Manifest & Quality Schemas + SHA-256",
+      "passed": true,
+      "details": "Schemas valid; 35/35 manifest files match disk SHA-256"
+    },
+    {
+      "check_id": "P1-CHK-05",
+      "name": "SQLite Store & Parquet Integrity",
+      "passed": true,
+      "details": "cves=349,188 (0 dup, 0 REJECTED), cpe_matches=1,773,784, epss=419,895 (0 dup), sbom=3,614 across 20 vendors, 6/6 indexes OK"
+    },
+    {
+      "check_id": "P1-CHK-06",
+      "name": "Secret & Path Hygiene (No Abs Paths)",
+      "passed": true,
+      "details": "7/7 tracked JSON artifacts free of local absolute paths"
+    },
+    {
+      "check_id": "P1-CHK-07",
+      "name": "Screenshot Readability & Resolution",
+      "passed": true,
+      "details": "P1_01_data_manifest_checksums.png:2880x1710, P1_02_sbom_20_vendors.png:2880x1600, P1_03_data_quality_stats.png:2880x1224, P1_04_qa_phase1_pass.png:2880x1320"
+    }
+  ]
+}

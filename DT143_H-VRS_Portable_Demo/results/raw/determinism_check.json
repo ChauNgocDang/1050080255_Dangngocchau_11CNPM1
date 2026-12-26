@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS",
+  "verified_at_utc": "2026-12-07T07:44:33.128164+00:00",
+  "seed_tested": 42,
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "e1_max_abs_diff": 0.0,
+  "e2_seed42_rows_checked": 3000,
+  "e2_max_abs_diff": 0.0,
+  "e2_max_rank_diff": 0,
+  "e3_seed42_rows_checked": 180,
+  "e3_max_abs_diff": 0.0,
+  "e3_max_rank_diff": 0
+}

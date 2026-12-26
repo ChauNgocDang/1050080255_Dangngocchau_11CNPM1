@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DT143 Data Quality Report Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "t_assessment_utc",
+    "generated_at_utc",
+    "nvd_stats",
+    "epss_stats",
+    "sbom_stats"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "project": { "type": "string", "const": "DT143-HVRS" },
+    "t_assessment_utc": { "type": "string", "minLength": 10 },
+    "generated_at_utc": { "type": "string", "minLength": 10 },
+    "nvd_stats": {
+      "type": "object",
+      "required": [
+        "feeds_processed",
+        "raw_cve_records",
+        "rejected_cve_count",
+        "active_unique_cves",
+        "duplicate_cves_resolved",
+        "cvss_v31_count",
+        "cvss_v30_count",
+        "cvss_v2_count",
+        "missing_cvss_count",
+        "missing_cvss_pct",
+        "cpe_match_rows",
+        "published_min",
+        "published_max"
+      ],
+      "properties": {
+        "feeds_processed": { "type": "integer", "minimum": 1 },
+        "raw_cve_records": { "type": "integer", "minimum": 1 },
+        "rejected_cve_count": { "type": "integer", "minimum": 0 },
+        "active_unique_cves": { "type": "integer", "minimum": 1 },
+        "duplicate_cves_resolved": { "type": "integer", "minimum": 0 },
+        "cvss_v31_count": { "type": "integer", "minimum": 0 },
+        "cvss_v30_count": { "type": "integer", "minimum": 0 },
+        "cvss_v2_count": { "type": "integer", "minimum": 0 },
+        "missing_cvss_count": { "type": "integer", "minimum": 0 },
+        "missing_cvss_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "cpe_match_rows": { "type": "integer", "minimum": 1 },
+        "published_min": { "type": "string", "minLength": 10 },
+        "published_max": { "type": "string", "minLength": 10 }
+      }
+    },
+    "epss_stats": {
+      "type": "object",
+      "required": [
+        "model_version",
+        "score_date",
+        "raw_rows",
+        "unique_cves",
+        "cves_with_epss_count",
+        "cves_missing_epss_count",
+        "cves_missing_epss_pct"
+      ],
+      "properties": {
+        "model_version": { "type": "string", "minLength": 1 },
+        "score_date": { "type": "string", "minLength": 10 },
+        "raw_rows": { "type": "integer", "minimum": 1 },
+        "unique_cves": { "type": "integer", "minimum": 1 },
+        "cves_with_epss_count": { "type": "integer", "minimum": 1 },
+        "cves_missing_epss_count": { "type": "integer", "minimum": 0 },
+        "cves_missing_epss_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "sbom_stats": {
+      "type": "object",
+      "required": [
+        "total_vendors",
+        "raw_packages_total",
+        "dedup_packages_total",
+        "duplicates_removed",
+        "packages_with_cpe_total",
+        "cpe_coverage_pct",
+        "ecosystem_counts",
+        "per_vendor"
+      ],
+      "properties": {
+        "total_vendors": { "type": "integer", "const": 20 },
+        "raw_packages_total": { "type": "integer", "minimum": 1 },
+        "dedup_packages_total": { "type": "integer", "minimum": 1 },
+        "duplicates_removed": { "type": "integer", "minimum": 0 },
+        "packages_with_cpe_total": { "type": "integer", "minimum": 0 },
+        "cpe_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ecosystem_counts": { "type": "object" },
+        "per_vendor": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "vendor_id",
+              "group",
+              "image_ref",
+              "raw_packages",
+              "dedup_packages",
+              "duplicates_removed",
+              "packages_with_cpe",
+              "cpe_coverage_pct",
+              "package_types"
+            ],
+            "properties": {
+              "vendor_id": { "type": "string", "minLength": 1 },
+              "group": { "type": "string", "minLength": 1 },
+              "image_ref": { "type": "string", "minLength": 1 },
+              "raw_packages": { "type": "integer", "minimum": 1 },
+              "dedup_packages": { "type": "integer", "minimum": 1 },
+              "duplicates_removed": { "type": "integer", "minimum": 0 },
+              "packages_with_cpe": { "type": "integer", "minimum": 0 },
+              "cpe_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "package_types": { "type": "object" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

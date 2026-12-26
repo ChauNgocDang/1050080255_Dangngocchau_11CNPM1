@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DT143-HVRS",
+  "locked_at_utc": "2026-12-06T19:47:00Z",
+  "tools": {
+    "syft": {
+      "execution_mode": "docker",
+      "image": "anchore/syft",
+      "tag": "v1.57.2",
+      "version": "1.57.2",
+      "repo_digest": "anchore/syft@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
+      "digest": "sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
+      "pinned_ref": "anchore/syft@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
+      "platform": "linux/amd64",
+      "schema_version": "16.1.13",
+      "git_commit": "1a72047fd46c72e0a12ee77e24b23d2316753d08",
+      "build_date": "2026-11-16T19:59:16Z"
+    },
+    "docker": {
+      "engine_version": "29.0.1",
+      "build": "eedd969"
+    }
+  }
+}
